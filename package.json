@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "bun --hot ./src/server.ts",
+    "start": "bun ./src/server.ts",
     "typecheck": "bun check"
   },
   "devDependencies": {
