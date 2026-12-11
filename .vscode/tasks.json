@@ -1,0 +1,46 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "bun",
+			"script": "bun --hot ./src/server.ts",
+			"problemMatcher": {
+				"owner": "bun-server",
+				"pattern": {
+					"kind": "file",
+					"regexp": "^(.+): error: (.+)$",
+					"file": 1,
+					"message": 2
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^(?!.*Servidor rodando em).*",
+					"endsPattern": "Servidor rodando em"
+				}
+			},
+			"isBackground": true,
+			"label": "bun: dev",
+			"detail": "bun run bun --hot ./src/server.ts - package.json"
+		},
+		{
+			"label": "Abrir localhost no Chrome",
+			"type": "process",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Start-Process -FilePath 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' -ArgumentList 'http://localhost:3000'"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Casa Limpa: dev + Chrome",
+			"dependsOrder": "sequence",
+			"dependsOn": ["bun: dev", "Abrir localhost no Chrome"],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		}
+	]
+}

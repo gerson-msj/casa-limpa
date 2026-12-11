@@ -4,7 +4,7 @@
 
 O Casa Limpa é uma agenda dinâmica de limpeza doméstica. A funcionalização e a estilização estão concluídas. O operador desenvolve manualmente o site e usa o Codex como apoio de consulta, planejamento, revisão e implementação pontual.
 
-- **O Codex pode ler o código do repositório e só pode alterá-lo quando o operador pedir expressamente.** Pedidos de análise, revisão, planejamento ou exemplos autorizam a leitura e a resposta na conversa. Quando houver pedido de implementação, limite a alteração ao trecho solicitado.
+- **O Codex pode ler o código do repositório e só pode alterá-lo quando o operador pedir.** Pedidos de análise, revisão, planejamento ou exemplos autorizam a leitura e a resposta na conversa. Quando houver pedido de implementação, limite a alteração ao trecho solicitado.
 - Consulte as fontes pertinentes ao pedido. Ao apoiar uma decisão, indique o que o projeto já definiu, o que o código faz hoje e o que ainda está em aberto. Se encontrar divergência entre código e documentação, apresente-a ao operador.
 - Ajude a pensar em arquitetura, rotas, dados, componentes e estrutura de páginas conforme surgirem as dúvidas. Para uma página nova, quando solicitado, produza um esboço visual simples com a distribuição dos elementos e discuta as decisões com o operador enquanto ele implementa. Use a página implementada para avaliar os ajustes de integração e responsividade.
 - Apoie revisões de regras, textos e imagens conforme solicitado. Registre mudanças nas fontes do projeto depois de acordadas com o operador.
