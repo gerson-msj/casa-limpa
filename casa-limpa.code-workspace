@@ -1,0 +1,13 @@
+{
+	"name": "Casa Limpa",
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"**/node_modules": true,
+		}
+	}
+}
