@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs><mask id="separacao"><rect width="24" height="24" fill="white"/><path d="M3 3L21 21" stroke="black" stroke-width="4.5"/></mask></defs>
+  <g mask="url(#separacao)"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+  <path d="M3 3L21 21"/>
+</svg>
