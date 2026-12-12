@@ -1,0 +1,78 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores gerais */
+    --cor-fundo: #f7f5ef;
+    --cor-superficie: #ffffff;
+    --cor-texto: #303a33;
+    --cor-texto-complementar: #58645b;
+    --cor-identidade: #496b52;
+    --cor-fundo-suave: #e4ede0;
+    --cor-divisoria: #d9dfd5;
+    --cor-contorno: #7c897d;
+
+    /* Interação */
+    --cor-foco: #303a33;
+    --cor-fundo-hover: #f0f4ed;
+    --cor-fundo-botao-indisponivel: #ecede9;
+    --cor-texto-botao-indisponivel: #969e95;
+    --cor-acao-cabecalho-indisponivel: #a5ada5;
+
+    /* Erro e ações destrutivas */
+    --cor-erro: #963f3f;
+    --cor-fundo-erro: #f6e5e2;
+
+    /* Situações de limpeza */
+    --cor-situacao-neutra: #58645b;
+    --cor-situacao-normal: #496b52;
+    --cor-situacao-limpeza-sugerida: #795e35;
+}
+
+@font-face {
+    font-family: "Nunito Sans";
+    src: url("./fontes/nunito-sans.ttf");
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    margin: 0;
+}
+
+.icone {
+    display: inline-block;
+    flex: none;
+    background-color: var(--cor-identidade);
+}
+
+.ilustracao {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    min-height: 72px;
+    border-bottom: 1px solid var(--cor-divisoria);
+    gap: 8px;
+
+    h1 {
+        color: var(--cor-identidade);
+        margin: 0;
+    }
+}
+
+.botoes {
+    display: flex;   
+    flex-direction: row;
+    gap: 8px;
+}

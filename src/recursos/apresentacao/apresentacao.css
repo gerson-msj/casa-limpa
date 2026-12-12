@@ -1,0 +1,43 @@
+.casa-limpa-simbolo {
+    width: 42px;
+    height: 42px;
+    transform: translateY(-9px);
+    mask: url("../../ativos/icones/casa-limpa-simbolo.svg") center / contain no-repeat;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.coluna {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px;
+}
+
+.coluna.center {
+    justify-content: center;
+    align-items: center;
+}
+
+.p1 {
+    font-size: 14pt;
+}
+
+.p3 {
+    color: color-mix(in srgb, var(--cor-texto) 75%, var(--cor-superficie));
+}
+
+p, h2 {
+    margin: 0;
+}
+
+h2 {
+    font-size: 22pt;
+}
+
+.botoes {
+    justify-content: left;
+}

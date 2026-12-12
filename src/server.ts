@@ -1,8 +1,7 @@
-import apresentacao from "./resources/apresentacao/apresentacao.html"
-
+import apresentacao from "./recursos/apresentacao/apresentacao.html"
 
 const server: Bun.Server<unknown> = Bun.serve({
-    hostname: "0.0.0.0",
+    hostname: Bun.env.RENDER ? "0.0.0.0" : "localhost",
     port: Number(Bun.env.PORT ?? 3000),
     routes: {
         "/*": apresentacao,

@@ -2,7 +2,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "bun",
+			"type": "npm",
 			"script": "bun --hot ./src/server.ts",
 			"problemMatcher": {
 				"owner": "bun-server",
@@ -19,6 +19,11 @@
 				}
 			},
 			"isBackground": true,
+
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
 			"label": "bun: dev",
 			"detail": "bun run bun --hot ./src/server.ts - package.json"
 		},
@@ -39,7 +44,7 @@
 			"dependsOn": ["bun: dev", "Abrir localhost no Chrome"],
 			"group": {
 				"kind": "build",
-				"isDefault": true
+				"isDefault": false
 			}
 		}
 	]

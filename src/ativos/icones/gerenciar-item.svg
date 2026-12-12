@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <mask id="prancheta-sem-lapis" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect width="24" height="24" fill="white" stroke="none"/>
+      <path d="m13 19 1-4 5.5-5.5 3 3L17 18l-4 1Z" fill="black" stroke="black" stroke-width="3" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M16 18v2a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m6 0h2a2 2 0 0 1 2 2v3M7 3h6v4H7zM7 11h5m-5 4h3" mask="url(#prancheta-sem-lapis)"/>
+  <path d="m13 19 1-4 5.5-5.5 3 3L17 18l-4 1Z"/>
+</svg>
