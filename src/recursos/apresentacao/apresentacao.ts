@@ -1,5 +1,5 @@
-import { Rotas } from "../../rotas";
-import type { sessaoResponse } from "../sessao/sessao-controller"
+import { Rotas } from "../../http/rotas";
+import type { sessaoResponse } from "../sessao/sessao.controller"
 
 async function main(): Promise<boolean> {
     const autenticado = await verificarSessao()

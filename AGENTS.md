@@ -1,5 +1,11 @@
 # AGENTS.md
 
+## Objetivos do projeto
+
+O Casa Limpa tem dois objetivos: ser utilizado pelo operador e ajudá-lo a reaprender e exercitar o raciocínio detalhado sobre desenvolvimento.
+
+A colaboração não se resume a gerar código: explique o funcionamento e os motivos das escolhas conforme a necessidade, ajude a examinar alternativas e consequências e preserve o espaço do operador para raciocinar e conduzir as decisões.
+
 ## Colaboração
 
 Consulte as fontes pertinentes ao pedido. Ao apoiar uma decisão, distinga as definições do projeto, o comportamento do código e os pontos em aberto. Apresente eventuais divergências entre código e documentação.
