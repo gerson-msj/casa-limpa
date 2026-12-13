@@ -10,27 +10,46 @@
 </head>
 
 <body>
-    <header>
-        <span class="icone casa-limpa-simbolo" aria-hidden="true"></span>
-        <h1>Casa Limpa</h1>
-    </header>
-    <main>
-        <div class="coluna center">
-            <img class="ilustracao" src="../../ativos/ilustracoes/il-01-apresentacao.webp" alt="Apresentação Casa Limpa">
-        </div>
-        <div class="coluna">
-            <p class="p1"><b>Boas-vindas</b></p>
-            <h2>Cuide da sua casa no seu ritmo</h2>
-            <p>Registre as limpezas e lembre-se de quando limpou cada item.</p>
-            <p class="p3">Com o tempo, o Casa Limpa usa seu histórico para sugerir novas limpezas, sem prazos ou cobranças.</p>
-            <div class="botoes">
-                <button>Cadastrar</button>
-                <button>Entrar</button>
+    <div id="carga">
+        <p>
+            Aguarde um momento...
+        </p>
+    </div>
+    <div id="erroCarga" class="nao-exibir">
+        <p>
+            Não foi possível carregar a página.<br />
+            <a href="/">Tente novamente</a>.
+        </p>        
+    </div>
+    <div id="pagina" class="nao-exibir">
+        <header>
+            <div>
+                <span class="icone casa-limpa-simbolo" aria-hidden="true"></span>
+                <h1>Casa Limpa</h1>
             </div>
-        </div>
-    </main>
+        </header>
+        <main>
+            <div class="container">
+                <div class="coluna center">
+                    <img class="ilustracao" src="../../ativos/ilustracoes/il-01-apresentacao.webp"
+                        alt="Apresentação Casa Limpa">
+                </div>
+                <div class="coluna">
+                    <p class="p1"><b>Boas-vindas</b></p>
+                    <h2>Cuide da sua casa no seu ritmo</h2>
+                    <p>Registre as limpezas e lembre-se de quando limpou cada item.</p>
+                    <p class="p3">Com o tempo, o Casa Limpa usa seu histórico para sugerir novas limpezas, sem prazos ou
+                        cobranças.</p>
+                    <div class="botoes">
+                        <button class="secundario">Cadastrar</button>
+                        <button class="primario">Entrar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
-    <script type="module" src="./apressentacao.ts"></script>
+    <script type="module" src="./apresentacao.ts"></script>
 </body>
 
 </html>

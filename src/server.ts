@@ -1,15 +1,20 @@
+import { Rotas } from "./rotas"
+import { consultarSessao } from "./recursos/sessao/sessao-controller"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
+import home from "./recursos/home/home.html"
 
 const server: Bun.Server<unknown> = Bun.serve({
-    hostname: Bun.env.RENDER ? "0.0.0.0" : "localhost",
+    hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
     port: Number(Bun.env.PORT ?? 3000),
     routes: {
-        "/*": apresentacao,
-        "/api/apresentacao": request => {
-            const { method } = request
-            const message = method === "QUERY" ? "Aceitamos QUERY!" : ":("
-            return Response.json({message: `Casa Limpa: ${message}`}, {status: 200})
-        }
+        // Sessão
+        [Rotas.sessao]: consultarSessao,
+
+        // Apresentação
+        [Rotas.apresentacao]: apresentacao,
+
+        // Home
+        [Rotas.home]: home
     }
 })
 

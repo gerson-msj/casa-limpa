@@ -1,0 +1,87 @@
+/* Botões */
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: max-content;
+    gap: 8px;
+}
+
+button {
+    width: auto;
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+    outline: 1px solid transparent;
+    outline-offset: 2px;
+    transition: background-color 150ms ease-in-out, outline-color 100ms ease-out;
+
+    &.primario:active {
+        background-color: color-mix(in srgb, var(--cor-fundo-suave) 80%, var(--cor-identidade) 20%);
+    }
+
+    &.secundario:active {
+        background-color: color-mix(in srgb, var(--cor-fundo) 80%, var(--cor-identidade) 20%);
+    }
+
+    @media (hover: hover) {
+        &.primario:hover {
+            background-color: color-mix(in srgb, var(--cor-fundo-suave) 90%, var(--cor-identidade) 10%);
+        }
+
+        &.secundario:hover {
+            background-color: color-mix(in srgb, var(--cor-fundo) 90%, var(--cor-identidade) 10%);
+        }
+    }
+    
+    &:focus-visible {
+        outline-color: color-mix(in srgb, var(--cor-foco) 30%, var(--cor-fundo) 70%);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button:not(:disabled) {
+        transition: none;
+    }
+}
+
+button.primario {
+    background-color: var(--cor-fundo-suave);
+    color: var(--cor-identidade);
+    border-color: var(--cor-identidade);
+}
+
+button.secundario {
+    background-color: var(--cor-fundo);
+    color: var(--cor-identidade);
+    border-color: var(--cor-identidade);
+}
+
+button.terciario {
+    background-color: transparent;
+    color: var(--cor-identidade);
+    border: none;
+    text-decoration: underline;
+}
+
+button.destrutivo {
+    background-color: var(--cor-fundo-erro);
+    color: var(--cor-erro);
+    border-color: var(--cor-erro);
+}
+
+button:disabled {
+    background-color: var(--cor-fundo-botao-indisponivel);
+    color: var(--cor-texto-botao-indisponivel);
+    border: none;
+    text-decoration: none;
+    cursor: not-allowed;
+}

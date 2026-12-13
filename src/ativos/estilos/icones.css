@@ -1,0 +1,14 @@
+.casa-limpa-simbolo {
+    width: 42px;
+    height: 42px;
+    transform: translateY(-9px);
+    mask: url("../icones/casa-limpa-simbolo.svg") center / contain no-repeat;
+}
+
+@media (width < 600px) {
+    .casa-limpa-simbolo {
+        width: 32px;
+        height: 32px;
+        transform: translateY(-6px);
+    }
+}

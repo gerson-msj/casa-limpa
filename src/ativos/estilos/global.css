@@ -1,3 +1,6 @@
+@import "./form.css";
+@import "./icones.css";
+
 *,
 *::before,
 *::after {
@@ -14,10 +17,13 @@
     --cor-fundo-suave: #e4ede0;
     --cor-divisoria: #d9dfd5;
     --cor-contorno: #7c897d;
+    --cor-link: #3d5d46;
 
     /* Interação */
     --cor-foco: #303a33;
     --cor-fundo-hover: #f0f4ed;
+
+    /* pode não ser utilizada! */
     --cor-fundo-botao-indisponivel: #ecede9;
     --cor-texto-botao-indisponivel: #969e95;
     --cor-acao-cabecalho-indisponivel: #a5ada5;
@@ -30,6 +36,12 @@
     --cor-situacao-neutra: #58645b;
     --cor-situacao-normal: #496b52;
     --cor-situacao-limpeza-sugerida: #795e35;
+
+    /* Dimensões */
+    --largura-maxima: 1200px;
+
+    /* Transições */
+    --delay: 200ms;
 }
 
 @font-face {
@@ -44,6 +56,10 @@ body {
     margin: 0;
 }
 
+.nao-exibir {
+    display: none;
+}
+
 .icone {
     display: inline-block;
     flex: none;
@@ -53,26 +69,79 @@ body {
 .ilustracao {
     display: block;
     width: 100%;
-    max-width: 450px;
     height: auto;
 }
 
 header {
     display: flex;
-    align-items: center;
-    padding: 8px 16px;
+    justify-content: center;
+    padding-inline: 16px;
     min-height: 72px;
     border-bottom: 1px solid var(--cor-divisoria);
-    gap: 8px;
 
-    h1 {
-        color: var(--cor-identidade);
-        margin: 0;
+    & > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transform: translateY(4px);
+        width: 100%;
+        max-width: var(--largura-maxima);
+        padding-block: 8px;
+
+        h1 {
+            color: var(--cor-identidade);
+            margin: 0;
+        }
     }
 }
 
-.botoes {
-    display: flex;   
-    flex-direction: row;
-    gap: 8px;
+@media (width < 600px) {
+    header {
+        padding-inline: 12px;
+        min-height: 46px;
+        
+        & > div {
+            gap: 6px;
+
+            h1 {
+                font-size: 18pt;
+            }
+        }
+    }
+}
+
+/* Carga */
+
+#carga{
+    opacity: 1;
+    transition: opacity var(--delay) ease 3s;
+}
+
+#carga.nao-exibir {
+    opacity: 0;
+    transition: opacity var(--delay) ease-in, display var(--delay) allow-discrete;
+}
+
+#pagina, #erroCarga {
+    opacity: 1;
+    transition: opacity var(--delay) ease-out var(--delay), display 200ms allow-discrete;
+}
+
+#carga,
+#erroCarga {
+    color: var(--cor-texto-complementar);
+    margin-top: 15px;
+    text-align: center;
+
+    a {
+        color: var(--cor-link);
+    }
+}
+
+@starting-style {
+    #carga:not(.nao-exibir),
+    #erroCarga:not(.nao-exibir),
+    #pagina:not(.nao-exibir) {
+        opacity: 0;
+    }
 }

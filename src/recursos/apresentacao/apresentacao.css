@@ -1,25 +1,54 @@
-.casa-limpa-simbolo {
-    width: 42px;
-    height: 42px;
-    transform: translateY(-9px);
-    mask: url("../../ativos/icones/casa-limpa-simbolo.svg") center / contain no-repeat;
+main {
+    display: flex;
+    justify-content: center;
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: var(--largura-maxima);
+        min-height: 400px;
+    }
 }
 
-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+@media (width < 600px) {
+    main {
+        .container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ilustracao {
+        padding-inline: 30px;
+    }
+
+    .coluna:not(.center) {
+        justify-content: flex-start;
+        gap: 20px;
+        text-align: center;
+        padding-block: 0;
+    }
+
+    .botoes {
+        align-self: center;
+    }
 }
 
 .coluna {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 35px;
+    padding-inline: 16px;
+    padding-block: 32px;
 }
 
 .coluna.center {
     justify-content: center;
     align-items: center;
+}
+
+.ilustracao {
+    max-width: 500px;
 }
 
 .p1 {
@@ -30,14 +59,11 @@ main {
     color: color-mix(in srgb, var(--cor-texto) 75%, var(--cor-superficie));
 }
 
-p, h2 {
+p,
+h2 {
     margin: 0;
 }
 
 h2 {
     font-size: 22pt;
-}
-
-.botoes {
-    justify-content: left;
 }
