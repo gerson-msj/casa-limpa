@@ -1,4 +1,4 @@
-import { Rotas } from "../../servicos/http/rotas"
+import { Rotas } from "../servicos/http/rotas"
 
 export function configurarFragmentos(urlBase: string): Bun.Serve.DirectoryRouteOptions {
     const url = new URL(Rotas.diretorioFragmentos, urlBase)

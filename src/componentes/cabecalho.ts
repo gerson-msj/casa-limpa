@@ -1,16 +1,20 @@
-class Cabecalho extends HTMLElement {
-    async connectedCallback(): Promise<void> {
-        const resposta = await fetch(
-            "/componentes/fragmentos/cabecalho.html",
-        );
+import Componente from "./componente";
 
-        const html = await resposta.text();
+export default class Cabecalho extends Componente {
+        
+    constructor() {
+        super("/componentes/fragmentos/cabecalho.html");
+    }
 
-        const documento = new DOMParser().parseFromString(html, "text/html");
-        const template = documento.querySelector("template")!;
+    override async connectedCallback(): Promise<void> {
+        await super.connectedCallback()
+        
+        const titulo = this.getAttribute("titulo")
+        const elementoTitulo = this.querySelector<HTMLHeadingElement>("[data-titulo]")
+        if(titulo !== null && !!elementoTitulo) {
+            elementoTitulo.textContent = titulo
+        }
 
-        this.appendChild(template.content.cloneNode(true));
+        this.carregamentoResolver.resolve()
     }
 }
-
-customElements.define("cabecalho-casa", Cabecalho);

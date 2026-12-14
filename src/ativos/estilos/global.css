@@ -1,5 +1,6 @@
 @import "./form.css";
 @import "./icones.css";
+@import "../../componentes/fragmentos/cabecalho.css";
 
 *,
 *::before,
@@ -72,43 +73,7 @@ body {
     height: auto;
 }
 
-header {
-    display: flex;
-    justify-content: center;
-    padding-inline: 16px;
-    min-height: 72px;
-    border-bottom: 1px solid var(--cor-divisoria);
 
-    & > div {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transform: translateY(4px);
-        width: 100%;
-        max-width: var(--largura-maxima);
-        padding-block: 8px;
-
-        h1 {
-            color: var(--cor-identidade);
-            margin: 0;
-        }
-    }
-}
-
-@media (width < 600px) {
-    header {
-        padding-inline: 12px;
-        min-height: 46px;
-        
-        & > div {
-            gap: 6px;
-
-            h1 {
-                font-size: 18pt;
-            }
-        }
-    }
-}
 
 /* Carga */
 

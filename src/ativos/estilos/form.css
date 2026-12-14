@@ -21,15 +21,7 @@ button {
 button:not(:disabled) {
     outline: 1px solid transparent;
     outline-offset: 2px;
-    transition: background-color 150ms ease-in-out, outline-color 100ms ease-out;
-
-    &.primario:active {
-        background-color: color-mix(in srgb, var(--cor-fundo-suave) 80%, var(--cor-identidade) 20%);
-    }
-
-    &.secundario:active {
-        background-color: color-mix(in srgb, var(--cor-fundo) 80%, var(--cor-identidade) 20%);
-    }
+    transition: background-color 150ms ease-in-out, color 120ms ease-out, outline-color 100ms ease-out;
 
     @media (hover: hover) {
         &.primario:hover {
@@ -39,6 +31,22 @@ button:not(:disabled) {
         &.secundario:hover {
             background-color: color-mix(in srgb, var(--cor-fundo) 90%, var(--cor-identidade) 10%);
         }
+
+        &.terciario:hover {
+            color: var(--cor-link);
+        }
+    }
+
+    &.primario:active {
+        background-color: color-mix(in srgb, var(--cor-fundo-suave) 80%, var(--cor-identidade) 20%);
+    }
+
+    &.secundario:active {
+        background-color: color-mix(in srgb, var(--cor-fundo) 80%, var(--cor-identidade) 20%);
+    }
+
+    &.terciario:active {
+        color: var(--cor-texto);
     }
     
     &:focus-visible {
@@ -69,7 +77,11 @@ button.terciario {
     background-color: transparent;
     color: var(--cor-identidade);
     border: none;
-    text-decoration: underline;
+    padding-inline: 0;
+}
+
+button.terciario .icone {
+    background-color: currentColor;
 }
 
 button.destrutivo {
