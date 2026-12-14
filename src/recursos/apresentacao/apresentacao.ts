@@ -1,4 +1,4 @@
-import { Rotas } from "../../http/rotas";
+import { Rotas } from "../../servicos/http/rotas";
 import type { sessaoResponse } from "../sessao/sessao.controller"
 
 async function main(): Promise<boolean> {

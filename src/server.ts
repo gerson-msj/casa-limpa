@@ -1,9 +1,8 @@
-import { Rotas } from "./http/rotas"
+import { Rotas } from "./servicos/http/rotas"
 import { consultarSessao } from "./recursos/sessao/sessao.controller"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import home from "./recursos/home/home.html"
-
-console.log("Diretório de trabalho:", process.cwd())
+import { configurarFragmentos } from "./componentes/fragmentos/fragmentos.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
@@ -11,6 +10,9 @@ const server: Bun.Server<unknown> = Bun.serve({
     routes: {
         // Sessão
         [Rotas.sessao]: consultarSessao,
+
+        // Fragmentos
+        [Rotas.fragmentos]: configurarFragmentos(import.meta.url),
 
         // Apresentação
         [Rotas.apresentacao]: apresentacao,

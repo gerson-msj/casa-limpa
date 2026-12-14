@@ -1,5 +1,5 @@
 import { ehUuidV7 } from "../../dados"
-import { headersSemCache, respostaErro } from "../../http/respostas"
+import { headersSemCache, respostaErro } from "../../servicos/http/respostas"
 import { obterSessao } from "./sessao.repository"
 
 export type sessaoResponse = {
