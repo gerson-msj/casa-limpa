@@ -14,8 +14,6 @@
 }
 
 .cabecalho .logo {
-    background-color: azure;
-
     display: flex;
     align-items: center;
     gap: 8px;
@@ -33,15 +31,24 @@
 .cabecalho .controles {
     display: flex;
     align-items: center;
+    transform: translateY(8px);
     justify-content: end;
-    
+    gap: 15px;
 }
 
-.cabecalho .botao-voltar {
+.cabecalho .botao-acao:not([hidden]) {
     display: flex;
     flex-direction: row;
     gap: 2px;
     font-size: 12pt;
+}
+
+.cabecalho .desktop {
+    display: block;
+}
+
+.cabecalho .mobile {
+    display: none;
 }
 
 @media (width < 600px) {
@@ -57,4 +64,24 @@
             font-size: 18pt;
         }
     }
+
+    .cabecalho .controles {
+        transform: translateY(2px);
+        gap: 20px;
+    }
+
+    .cabecalho .texto-acao {
+        display: none;
+    }
+
+    .cabecalho .desktop {
+        display: none;
+    }
+
+    .cabecalho .mobile {
+        display: block;
+    }
+
+
+
 }

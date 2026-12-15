@@ -1,3 +1,9 @@
+.icone {
+    display: inline-block;
+    flex: none;
+    background-color: var(--cor-identidade);
+}
+
 .casa-limpa-simbolo {
     width: 42px;
     height: 42px;
@@ -15,7 +21,7 @@
 .icone.minha-conta {
     width: 20px;
     height: 20px;
-    vertical-align: middle;
+    transform: translateY(-1px);
     mask: url("../icones/minha-conta.svg") center / contain no-repeat;
 }
 

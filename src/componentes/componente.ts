@@ -1,14 +1,30 @@
-export default class Componente extends HTMLElement {
+export default abstract class Componente extends HTMLElement {
 
     private fragmento: string
-    protected readonly carregamentoResolver = Promise.withResolvers<void>()
+    private readonly carregamentoResolver = Promise.withResolvers<void>()
     private carregamentoIniciado = false
     public readonly carregamento = this.carregamentoResolver.promise
+    protected root: ShadowRoot | HTMLElement
 
-    constructor(fragmento: string) {
+    /**
+     * Preparação do componente.
+     * @param nomeFragmento Somente o nome do fragmento, sem caminho e sem extensão.
+     * @param shadowDOM Permite alternar entre LightDOM ou ShadowDOM, com ShadowDOM é possível utilizar <slot></slot> no componente.
+     */
+    constructor(nomeFragmento: string, shadowDOM: boolean = false) {
         super();
-        this.fragmento = fragmento
+        this.fragmento = `/componentes/fragmentos/${nomeFragmento}.html`
+        if(shadowDOM) {
+            this.attachShadow({ mode: "open" })
+        }
+
+        this.root = this.shadowRoot ?? this
     }
+
+    /**
+     * Permite a tratativa de recursos internos do componente antes de sua conclusão.
+     */
+    protected inicializacao?(): Promise<void>
 
     async connectedCallback(): Promise<void> {
         if (this.carregamentoIniciado) {
@@ -26,15 +42,17 @@ export default class Componente extends HTMLElement {
             const html = await resposta.text()
             const documento = new DOMParser().parseFromString(html, "text/html")
             const template = documento.querySelector("template")!
-            this.appendChild(template.content.cloneNode(true))
+            this.root.appendChild(template.content.cloneNode(true))
             await this.esperarFolhas()
+            await this.inicializacao?.()
+            this.carregamentoResolver.resolve()
         } catch (error) {
             this.carregamentoResolver.reject(error)
         }
     }
 
     private esperarFolhas(): Promise<void> {
-        const folha = this.querySelector<HTMLLinkElement>('link[rel="stylesheet"]')
+        const folha = this.root.querySelector<HTMLLinkElement>('link[rel="stylesheet"]')
         return new Promise((resolve, reject) => {
             if (!folha) {
                 resolve()

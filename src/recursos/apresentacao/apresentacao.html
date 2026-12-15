@@ -10,28 +10,13 @@
 </head>
 
 <body>
-    <div id="carga">
-        <p>
-            Aguarde um momento...
-        </p>
-    </div>
-    <div id="erroCarga" class="nao-exibir">
-        <p>
-            Não foi possível carregar a página.<br />
-            <a href="/">Tente novamente</a>.
-        </p>        
-    </div>
-    <div id="pagina" class="nao-exibir">
-        <header>
-            <div>
-                <span class="icone casa-limpa-simbolo" aria-hidden="true"></span>
-                <h1>Casa Limpa</h1>
-            </div>
-        </header>
+    <carga-casa></carga-casa>
+    <div data-carga>
+        <cabecalho-casa></cabecalho-casa>
         <main>
             <div class="container">
                 <div class="coluna center">
-                    <img class="ilustracao" src="../../ativos/ilustracoes/il-01-apresentacao.webp"
+                    <img id="il01" class="ilustracao" src="../../ativos/ilustracoes/il-01-apresentacao.webp"
                         alt="Apresentação Casa Limpa">
                 </div>
                 <div class="coluna">
@@ -47,6 +32,9 @@
                 </div>
             </div>
         </main>
+    </div>
+
+
     </div>
 
     <script type="module" src="./apresentacao.ts"></script>

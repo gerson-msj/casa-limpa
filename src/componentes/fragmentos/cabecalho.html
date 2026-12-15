@@ -1,15 +1,23 @@
 <template>
-    <link rel="stylesheet" href="/componentes/fragmentos/cabecalho.css">
-    <header>
-        <div>
-            <span class="icone casa-limpa-simbolo" aria-hidden="true"></span>
-            <h1 data-titulo>Casa Limpa</h1>
-        </div>
-        <div data-voltar>
-            <button>
-                <span class="icone voltar" aria-hidden="true"></span>
-                Voltar
-            </button>
+    <header class="cabecalho">
+        <div class="container">
+            <div class="logo">
+                <span class="icone casa-limpa-simbolo" aria-hidden="true"></span>
+                <h1 data-titulo>Casa Limpa</h1>
+            </div>
+            <div class="controles">
+                <button data-minha-conta type="button" class="botao-acao terciario" aria-label="Minha Conta" hidden>
+                    <span class="icone minha-conta desktop" aria-hidden="true"></span>
+                    <span class="icone minha-conta mobile" aria-hidden="true" title="Minha Conta"></span>
+                    <span class="texto-acao">Minha Conta</span>
+                </button>
+
+                <button data-voltar type="button" class="botao-acao terciario" aria-label="Voltar" hidden>
+                    <span class="icone voltar desktop" aria-hidden="true"></span>
+                    <span class="icone voltar mobile" aria-hidden="true" title="Voltar"></span>
+                    <span class="texto-acao">Voltar</span>
+                </button>
+            </div>
         </div>
     </header>
 </template>

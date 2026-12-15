@@ -1,0 +1,34 @@
+#carga {
+    opacity: 1;
+    transition: opacity var(--delay) ease 3s;
+}
+
+#carga.nao-exibir {
+    opacity: 0;
+    transition: opacity var(--delay) ease-in, display var(--delay) allow-discrete;
+}
+
+[data-carga],
+#erroCarga {
+    opacity: 1;
+    transition: opacity var(--delay) ease-out var(--delay), display 200ms allow-discrete;
+}
+
+#carga,
+#erroCarga {
+    color: var(--cor-texto-complementar);
+    margin-top: 15px;
+    text-align: center;
+
+    a {
+        color: var(--cor-link);
+    }
+}
+
+@starting-style {
+    #carga:not(.nao-exibir),
+    #erroCarga:not(.nao-exibir),
+    [data-carga]:not(.nao-exibir) {
+        opacity: 0;
+    }
+}

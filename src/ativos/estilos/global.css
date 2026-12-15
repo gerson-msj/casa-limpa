@@ -1,6 +1,7 @@
 @import "./form.css";
 @import "./icones.css";
-@import "../../componentes/fragmentos/cabecalho.css";
+@import "./cabecalho.css";
+@import "./carga.css";
 
 *,
 *::before,
@@ -57,56 +58,13 @@ body {
     margin: 0;
 }
 
-.nao-exibir {
+.nao-exibir,
+[data-carga] {
     display: none;
-}
-
-.icone {
-    display: inline-block;
-    flex: none;
-    background-color: var(--cor-identidade);
 }
 
 .ilustracao {
     display: block;
     width: 100%;
     height: auto;
-}
-
-
-
-/* Carga */
-
-#carga{
-    opacity: 1;
-    transition: opacity var(--delay) ease 3s;
-}
-
-#carga.nao-exibir {
-    opacity: 0;
-    transition: opacity var(--delay) ease-in, display var(--delay) allow-discrete;
-}
-
-#pagina, #erroCarga {
-    opacity: 1;
-    transition: opacity var(--delay) ease-out var(--delay), display 200ms allow-discrete;
-}
-
-#carga,
-#erroCarga {
-    color: var(--cor-texto-complementar);
-    margin-top: 15px;
-    text-align: center;
-
-    a {
-        color: var(--cor-link);
-    }
-}
-
-@starting-style {
-    #carga:not(.nao-exibir),
-    #erroCarga:not(.nao-exibir),
-    #pagina:not(.nao-exibir) {
-        opacity: 0;
-    }
 }
