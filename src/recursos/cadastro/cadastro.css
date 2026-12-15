@@ -1,16 +1,20 @@
 dialog {
     opacity: 0;
+    translate: 0 8px;
     transition:
         opacity 200ms ease,
+        translate 200ms  ease,
         display 200ms allow-discrete,
         overlay 200ms allow-discrete;
+        
+    width: 500px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-contorno);
 }
 
 dialog[open] {
     opacity: 1;
-    border-radius: 8px;
-    border: 1px solid var(--cor-contorno);
-    min-width: 250px;
+    translate: 0 0;
 }
 
 dialog::backdrop {
@@ -18,9 +22,11 @@ dialog::backdrop {
     backdrop-filter: blur(0);
     transition:
         background-color 200ms ease,
-        backdrop-filter 200ms ease,
-        display 200ms allow-discrete,
-        overlay 200ms allow-discrete;
+        backdrop-filter 200ms ease;   
+}
+
+dialog.backdrop-clicavel::backdrop {
+    cursor: pointer;
 }
 
 dialog[open]::backdrop {
@@ -31,6 +37,7 @@ dialog[open]::backdrop {
 @starting-style {
     dialog[open] {
         opacity: 0;
+        translate: 0 8px;
     }
 
     dialog[open]::backdrop {
