@@ -1,1 +1,47 @@
-@import "../../ativos/estilos/global.css";
+dialog {
+    opacity: 0;
+    transition:
+        opacity 200ms ease,
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete;
+}
+
+dialog[open] {
+    opacity: 1;
+    border-radius: 8px;
+    border: 1px solid var(--cor-contorno);
+    min-width: 250px;
+}
+
+dialog::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    transition:
+        background-color 200ms ease,
+        backdrop-filter 200ms ease,
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete;
+}
+
+dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 10%);
+    backdrop-filter: blur(1px);
+}
+
+@starting-style {
+    dialog[open] {
+        opacity: 0;
+    }
+
+    dialog[open]::backdrop {
+        background-color: transparent;
+        backdrop-filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog,
+    dialog::backdrop {
+        transition: none;
+    }
+}

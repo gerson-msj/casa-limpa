@@ -1,0 +1,68 @@
+@font-face {
+    font-family: "Nunito Sans";
+    src: url("./fontes/nunito-sans.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--cor-texto);
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+:where(h1) {
+    font-size: 2rem;
+}
+
+:where(h2) {
+    font-size: 1.5rem;
+}
+
+:where(h3, dialog > h1, dialog > h2) {
+    font-size: 1.25rem;
+}
+
+:where(h4, h5, h6) {
+    font-size: 1.125rem;
+}
+
+:where(p) {
+    margin-block: 0;
+}
+
+:where(p + p) {
+    margin-block-start: 0.5rem;
+}
+
+:where(b, strong) {
+    font-weight: 700;
+}
+
+:where(small) {
+    font-size: 0.75rem;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    line-height: 1.4;
+}
+
+button,
+label {
+    font-weight: 600;
+}
+
+label {
+    font-size: 0.875rem;
+}

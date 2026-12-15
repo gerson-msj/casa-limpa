@@ -2,6 +2,7 @@
 @import "./icones.css";
 @import "./cabecalho.css";
 @import "./carga.css";
+@import "./tipografia.css";
 
 *,
 *::before,
@@ -46,14 +47,7 @@
     --delay: 200ms;
 }
 
-@font-face {
-    font-family: "Nunito Sans";
-    src: url("./fontes/nunito-sans.ttf");
-}
-
 body {
-    font-family: "Nunito Sans", sans-serif;
-    color: var(--cor-texto);
     background-color: var(--cor-fundo);
     margin: 0;
 }

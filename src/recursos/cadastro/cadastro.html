@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../ativos/estilos/global.css">
     <link rel="stylesheet" href="./cadastro.css">
     <title>Cadastro</title>
 </head>
@@ -11,8 +12,16 @@
 <body>
     <cabecalho-casa titulo="Cadastro" voltar></cabecalho-casa>
 
-    <h1>Cadastro</h1>
+    <button type="button" id="abrir">Abrir Diálogo</button>
 
+    <dialog class="dialogo">
+        <h1 id="titulo-dialogo">titulo</h1>
+        <p>Conteúdo</p>
+        <form method="dialog">
+            <button type="submit">Ok</button>
+        </form>
+    </dialog>
+    
     <script type="module" src="./cadastro.ts"></script>
 </body>
 

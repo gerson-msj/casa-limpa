@@ -16,6 +16,10 @@ main {
         .container {
             grid-template-columns: 1fr;
         }
+
+        h2 {
+            font-size: 1.75rem;
+        }
     }
 
     .ilustracao {
@@ -52,7 +56,8 @@ main {
 }
 
 .p1 {
-    font-size: 14pt;
+    font-size: 1.125rem;
+    font-weight: 600;
 }
 
 .p3 {
@@ -65,5 +70,6 @@ h2 {
 }
 
 h2 {
-    font-size: 22pt;
+    font-size: 2rem;
+    font-weight: 700;
 }

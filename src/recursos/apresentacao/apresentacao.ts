@@ -19,7 +19,7 @@ async function main(): Promise<boolean> {
     const il01 = document.querySelector<HTMLImageElement>("#il01")!
     await il01.decode()
 
-    await new Promise<void>(resolve => setTimeout(() => resolve(), 5000))
+    //await new Promise<void>(resolve => setTimeout(() => resolve(), 5000))
 
     return true
 }
