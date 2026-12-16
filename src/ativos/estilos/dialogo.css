@@ -1,16 +1,31 @@
 dialog {
     opacity: 0;
+    transform: 0 8px;
     transition:
         opacity 200ms ease,
+        transform 200ms ease,
         display 200ms allow-discrete,
         overlay 200ms allow-discrete;
 }
 
 dialog[open] {
     opacity: 1;
+    transform: 0 8px;
     border-radius: 8px;
     border: 1px solid var(--cor-contorno);
     min-width: 250px;
+}
+
+dialog[open].primario {
+    border-color: var(--cor-identidade);
+}
+
+dialog[open].secundario {
+    border-color: var(--cor-identidade);
+}
+
+dialog[open].destrutivo {
+    border-color: var(--cor-erro);
 }
 
 dialog::backdrop {
@@ -31,6 +46,7 @@ dialog[open]::backdrop {
 @starting-style {
     dialog[open] {
         opacity: 0;
+        transform: 0 0;
     }
 
     dialog[open]::backdrop {
@@ -49,10 +65,10 @@ dialog[open]::backdrop {
 .titulo-dialogo {
     margin: 0 0 10px;
     display: block;
+    
 }
 
 .botoes-dialogo {
-    
     margin-top: 10px;
-    display: block;
+    margin-left: auto;
 }
