@@ -1,30 +1,58 @@
 dialog {
+    --cor-borda-dialogo: var(--cor-contorno);
+    --sombra-dialogo: 0 4px 16px
+        color-mix(in srgb, var(--cor-borda-dialogo) 35%, transparent);
+
+    position: fixed;
+    inset: 25dvh 0 auto;
+    margin: 0 auto;
+
+    width: min(28rem, calc(100% - 2rem));
+    max-height: (calc(75dvh - 1rem));
+
     opacity: 0;
-    transform: 0 8px;
+    transform: translateY(8px);
     transition:
         opacity 200ms ease,
         transform 200ms ease,
         display 200ms allow-discrete,
-        overlay 200ms allow-discrete;
+        overlay 200ms allow-discrete;    
+        
+    border: 1px solid var(--cor-borda-dialogo);
+    border-radius: 8px;
+    min-width: 250px;
+    box-shadow: var(--sombra-dialogo);
 }
 
 dialog[open] {
     opacity: 1;
-    transform: 0 8px;
+    transform: translateY(0);
     border-radius: 8px;
     border: 1px solid var(--cor-contorno);
     min-width: 250px;
 }
 
-dialog[open].primario {
+dialog.primario,
+dialog.secundario,
+dialog.destrutivo {
+    --cor-borda-dialogo: currentColor;
+}
+
+dialog.primario {
+    background-color: color-mix(in srgb, var(--cor-fundo-suave) 50%, var(--cor-fundo));
+    color: var(--cor-identidade);
+    border-color: var(--cor-identidade);   
+}
+
+dialog.secundario {
+    background-color: color-mix(in srgb, var(--cor-fundo) 50%, var(--cor-fundo));
+    color: var(--cor-identidade);
     border-color: var(--cor-identidade);
 }
 
-dialog[open].secundario {
-    border-color: var(--cor-identidade);
-}
-
-dialog[open].destrutivo {
+dialog.destrutivo {
+    background-color: color-mix(in srgb, var(--cor-fundo-erro) 50%, var(--cor-fundo));
+    color: var(--cor-erro);
     border-color: var(--cor-erro);
 }
 
@@ -46,7 +74,7 @@ dialog[open]::backdrop {
 @starting-style {
     dialog[open] {
         opacity: 0;
-        transform: 0 0;
+        transform: translateY(8px);
     }
 
     dialog[open]::backdrop {
@@ -65,10 +93,8 @@ dialog[open]::backdrop {
 .titulo-dialogo {
     margin: 0 0 10px;
     display: block;
-    
 }
 
 .botoes-dialogo {
     margin-top: 10px;
-    margin-left: auto;
 }

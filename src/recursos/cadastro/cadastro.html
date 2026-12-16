@@ -6,28 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../ativos/estilos/global.css">
     <link rel="stylesheet" href="./cadastro.css">
-    <link rel="stylesheet" href="../../ativos//estilos/dialogo.css">
     <title>Cadastro</title>
 </head>
 
 <body>
     <cabecalho-casa titulo="Cadastro" voltar></cabecalho-casa>
+    <dialogo-casa></dialogo-casa>
 
-    <button type="button" id="abrir">Abrir Diálogo</button>
-
-    <p id="visor"></p>
-
-    <dialog class="dialogo" aria-labelledby="titulo-dialogo" aria-describedby="conteudo-dialogo">
-        <h1 id="titulo-dialogo" class="titulo-dialogo">titulo</h1>
-        <div id="conteudo-dialogo" class="conteudo-dialogo">Conteúdo</div>
-        <div class="botoes botoes-dialogo">
-            <button id="cancelar-dialogo" type="button" class="destrutivo">Cancelar</button>
-            <button id="ok-dialogo" type="button" class="secundario">Ok</button>
-        </div>
-    </dialog>
-    
+    <button type="button" id="abrir">Abrir Diálogo.</button>
     <script type="module" src="./cadastro.ts"></script>
-    <script type="module" src="../../componentes/dialogo.ts"></script>
 </body>
 
 </html>

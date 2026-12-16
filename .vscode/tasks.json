@@ -14,8 +14,8 @@
 				},
 				"background": {
 					"activeOnStart": true,
-					"beginsPattern": "^(?!.*Servidor rodando em).*",
-					"endsPattern": "Servidor rodando em"
+					"beginsPattern": "(?!)",
+					"endsPattern": "Servidor rodando em|Reloaded in|Bundled"
 				}
 			},
 			"isBackground": true,

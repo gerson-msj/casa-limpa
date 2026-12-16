@@ -17,6 +17,9 @@ const server: Bun.Server<unknown> = Bun.serve({
         // Fragmentos
         ...exporDiretorioAtivo("fragmentos"),
 
+        // Estilos
+        ...exporDiretorioAtivo("estilos"),
+
         // Apresentação
         [Rotas.apresentacao]: apresentacao,
 

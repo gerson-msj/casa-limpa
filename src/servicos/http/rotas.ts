@@ -7,12 +7,12 @@ export const Rotas = {
 
 export type Acao = (request: Bun.BunRequest) => Promise<Response>
 
-type ativos = "fragmentos"
+const listaAtivos = ["fragmentos", "estilos"]as const
+type Ativo = (typeof listaAtivos)[number]
 
-export function exporDiretorioAtivo(ativo: ativos): Record<string, Bun.Serve.DirectoryRouteOptions> {
+export function exporDiretorioAtivo(ativo: Ativo): Record<string, Bun.Serve.DirectoryRouteOptions> {
     const base = Bun.pathToFileURL(`${process.cwd()}/`)
     const url = new URL(`src/ativos/${ativo}/`, base)
     const caminho = Bun.fileURLToPath(url)
-    console.log("caminho", caminho)
     return {[`/ativos/${ativo}/*`]: { dir: caminho }}
 }

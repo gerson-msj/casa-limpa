@@ -11,11 +11,11 @@ export default abstract class Componente extends HTMLElement {
      * @param nomeFragmento Somente o nome do fragmento, sem caminho e sem extensão.
      * @param shadowDOM Permite alternar entre LightDOM ou ShadowDOM, com ShadowDOM é possível utilizar <slot></slot> no componente.
      */
-    constructor(nomeFragmento: string, shadowDOM: boolean = false) {
+    constructor(nomeFragmento: string, shadowRootMode: ShadowRootMode | null = null) {
         super();
         this.fragmento = `./ativos/fragmentos/${nomeFragmento}.html`
-        if(shadowDOM) {
-            this.attachShadow({ mode: "open" })
+        if(!!shadowRootMode) {
+            this.attachShadow({ mode: shadowRootMode })
         }
 
         this.root = this.shadowRoot ?? this

@@ -2,9 +2,15 @@
 
 .botoes {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     width: max-content;
     gap: 8px;
+}
+
+.botoes.botoes-direita {
+    margin-left: auto;
 }
 
 button {
