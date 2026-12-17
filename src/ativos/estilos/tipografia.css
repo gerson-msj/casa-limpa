@@ -58,11 +58,8 @@ textarea {
     line-height: 1.4;
 }
 
-button,
-label {
+button {
     font-weight: 600;
 }
 
-label {
-    font-size: 0.875rem;
-}
+
