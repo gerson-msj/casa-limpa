@@ -13,7 +13,7 @@
 .voltar {
     width: 20px;
     height: 20px;
-    transform: translateY(1px);
+    transform: translateY(-1px);
     mask: url("../icones/voltar.svg") center / contain no-repeat;
 }
 
@@ -32,9 +32,19 @@
 }
 
 .ocultar-senha {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
+    transform: translateY(1px);
     mask: url("../icones/ocultar-senha.svg") center / contain no-repeat;
+}
+
+.localizar-campo-erro {
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(-2px);
+    mask: url("../icones/localizar-campo-erro.svg") center / contain no-repeat;
 }
 
 @media (width < 600px) {

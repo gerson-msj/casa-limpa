@@ -20,19 +20,18 @@ button {
     padding: 8px 12px;
     border-radius: 6px;
     border: 1px solid;
+    outline: 1px solid transparent;
+    outline-offset: 2px;
     font: inherit;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color 150ms ease-in-out,
+        border-color 150ms ease-in-out,
+        color 120ms ease-out;
 }
 
 button:not(:disabled) {
-    outline: 1px solid transparent;
-    outline-offset: 2px;
-    transition:
-        background-color 150ms ease-in-out,
-        color 120ms ease-out,
-        outline-color 100ms ease-out;
-
     @media (hover: hover) {
         &.primario:hover {
             background-color: var(--cor-fundo-botao-primario-hover);
@@ -47,6 +46,22 @@ button:not(:disabled) {
         }
     }
 
+    &.primario:focus-visible {
+        background-color: var(--cor-fundo-botao-primario-hover);
+    }
+
+    &.secundario:focus-visible {
+        background-color: var(--cor-fundo-botao-secundario-hover);
+    }
+
+    &.terciario:focus-visible {
+        color: var(--cor-link);
+    }
+
+    &.destrutivo:focus-visible {
+        background-color: var(--cor-fundo-erro-hover);
+    }
+
     &.primario:active {
         background-color: var(--cor-fundo-botao-primario-active);
     }
@@ -59,14 +74,10 @@ button:not(:disabled) {
         color: var(--cor-texto);
     }
 
-    &:focus-visible {
-        outline-color: var(--cor-foco-botao);
-    }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-    button:not(:disabled) {
+    button {
         transition: none;
     }
 }
@@ -103,7 +114,153 @@ button.destrutivo {
 button:disabled {
     background-color: var(--cor-fundo-botao-indisponivel);
     color: var(--cor-texto-botao-indisponivel);
-    border: none;
+    border-color: var(--cor-fundo-botao-indisponivel);
     text-decoration: none;
     cursor: not-allowed;
+}
+
+/* Campos */
+
+input:not(:disabled) {
+    border: 1px solid var(--cor-contorno);
+    border-radius: 6px;
+    min-height: 36px;
+    padding: 8px 12px;
+    color: var(--cor-texto);
+    outline: none;
+    transition:
+        all 150ms ease-in-out;
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: var(--cor-superficie-hover);
+            border-color: var(--cor-contorno-hover)
+        }
+    }
+
+    &:active,
+    &:focus-visible {
+        background-color: var(--cor-superficie-active);
+        border-color: var(--cor-contorno-active)
+    }
+
+    &:focus-visible {
+        border-color: var(--cor-identidade);
+        background-color: var(--cor-superficie-active);
+    }
+}
+
+
+
+input[aria-invalid="true"] {
+    border-color: var(--cor-borda-erro);
+    color: var(--cor-texto-erro);
+    background-color: var(--cor-fundo-erro);
+
+    @media (hover: hover) {
+        &:hover {
+            border-color: var(--cor-borda-erro-hover);
+            background-color: var(--cor-fundo-erro-hover);
+        }
+    }
+
+    &:active,
+    &:focus-visible {
+        border-color: var(--cor-borda-erro-active);
+        background-color: var(--cor-fundo-erro-active);
+    }
+
+}
+
+label {
+    padding-left: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-block: 6px;
+}
+
+.campo-senha {
+    --largura-botao-senha: 48px;
+    display: flex;
+
+    input {
+        width: 100%;
+        min-width: 0;
+        padding-inline-end: calc(var(--largura-botao-senha) + 12px);
+    }
+
+    button {
+        --cor-divisoria-senha: var(--cor-contorno);
+        --cor-divisoria-senha-hover: var(--cor-contorno-hover);
+        --cor-divisoria-senha-active: var(--cor-contorno-active);
+        --cor-destaque-icone-senha: var(--cor-foco);
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 0 0 var(--largura-botao-senha);
+        padding: 0;
+        background-color: transparent;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border: none;
+        border-left: 1px solid var(--cor-divisoria-senha);
+        margin-inline-start: calc(-1 * var(--largura-botao-senha));
+
+        &:focus {
+            border-left-color: var(--cor-divisoria-senha-hover);
+        }
+
+        .icone {
+            background-color: var(--cor-icone-senha, var(--cor-identidade));
+        }
+
+        &:focus .icone {
+            background-color: var(--cor-destaque-icone-senha);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                border-left-color: var(--cor-divisoria-senha-hover);
+            }
+
+            &:hover .icone {
+                background-color: var(--cor-destaque-icone-senha);
+            }
+        }
+
+        &:active {
+            border-left-color: var(--cor-divisoria-senha-active);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .icone {
+                transition: background-color 120ms ease-out;
+            }
+        }
+    }
+
+    input[aria-invalid="true"]+button {
+        --cor-divisoria-senha: var(--cor-borda-erro);
+        --cor-divisoria-senha-hover: var(--cor-borda-erro-hover);
+        --cor-divisoria-senha-active: var(--cor-borda-erro-active);
+        --cor-icone-senha: var(--cor-texto-erro);
+        --cor-destaque-icone-senha: color-mix(in srgb, var(--cor-texto-erro) 75%, black);
+    }
+
+    @media (hover: hover) {
+        input[aria-invalid="true"]:hover+button {
+            border-left-color: var(--cor-borda-erro-hover);
+        }
+    }
+
+    input[aria-invalid="true"]:is(:active, :focus-visible)+button {
+        border-left-color: var(--cor-borda-erro-active);
+    }
+
 }

@@ -14,7 +14,7 @@ export default abstract class Componente extends HTMLElement {
     constructor(nomeFragmento: string, shadowRootMode: ShadowRootMode | null = null) {
         super();
         this.fragmento = `./ativos/fragmentos/${nomeFragmento}.html`
-        if(!!shadowRootMode) {
+        if (!!shadowRootMode) {
             this.attachShadow({ mode: shadowRootMode })
         }
 
@@ -25,6 +25,20 @@ export default abstract class Componente extends HTMLElement {
      * Permite a tratativa de recursos internos do componente antes de sua conclusão.
      */
     protected inicializacao?(): Promise<void>
+
+    /**
+     * Permite a tratativa da alteração de atributos.
+     * Implemente os atributos a serem observados na classe derivada com:
+     * static observedAttributes = ["nome-do-atributo"]
+     * @param nome Nome do atributo
+     * @param anterior Valor anterior a alteração
+     * @param atual Valor posterior a alteração
+     */
+    protected atributoAlterado?(
+        nome: string,
+        anterior: string | null,
+        atual: string | null,
+    ): void
 
     async connectedCallback(): Promise<void> {
         if (this.carregamentoIniciado) {
@@ -63,5 +77,15 @@ export default abstract class Componente extends HTMLElement {
                 }, { once: true })
             }
         })
+    }
+
+    attributeChangedCallback(
+        nome: string,
+        anterior: string | null,
+        atual: string | null,
+    ): void {
+        if (anterior !== atual) {
+            this.atributoAlterado?.(nome, anterior, atual)
+        }
     }
 }

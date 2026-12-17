@@ -16,9 +16,6 @@
         <dialogo-casa></dialogo-casa>
         <main class="cadastro">
             <div>
-                <div>
-                    <img src="../../ativos/ilustracoes/il-02-cadastro.webp" width="210" alt="">
-                </div>
                 <h1>Cadastro</h1>
 
                 <div class="campo">
@@ -28,25 +25,18 @@
                 </div>
 
                 <div class="campo">
-                    <label for="senha">Senha</label>
-                    <div class="campo-senha">
-                        <input type="password" name="senha" id="senha" autocomplete="new-password"
-                            aria-invalid="true" aria-describedby="erro-senha">
-                        <button type="button" id="alternar-senha" aria-label="Mostrar senha" aria-controls="senha">
-                            <span class="icone mostrar-senha" aria-hidden="true"></span>
-                        </button>
-                    </div>
+                    <senha-casa></senha-casa>
                 </div>
 
                 <div class="campo">
                     <label for="confirmacao-senha">Confirmação de senha</label>
-                    <input type="password" name="confirmacao-senha" id="confirmacao-senha"
-                        autocomplete="new-password">
+                    <input type="password" name="confirmacao-senha" id="confirmacao-senha" autocomplete="new-password">
                 </div>
 
 
                 <div class="info">
-                    <p id="orientacao-nome-usuario">O nome de usuário deve ter de 5 a 20 caracteres, apenas letras minúsculas sem acentos ou
+                    <p id="orientacao-nome-usuario">O nome de usuário deve ter de 5 a 20 caracteres, apenas letras
+                        minúsculas sem acentos ou
                         números, sem espaços.</p>
                     <p>A senha deve ter de 8 a 64 caracteres.</p>
                     <hr>
@@ -54,10 +44,21 @@
                         utilizados apenas para o funcionamento do site.</p>
                     <p>Guarde sua senha em um local seguro. <b>Não é possível recuperá-la se for esquecida.</b></p>
                 </div>
+
                 <div class="botoes botoes-direita">
                     <button type="button" id="cadastrar" class="primario">Cadastrar</button>
                 </div>
-                <p id="erro-senha">A senha deve ter de 8 a 64 caracteres.</p>
+
+                <div class="il-02">
+                    <img src="../../ativos/ilustracoes/il-02-cadastro.webp" alt="">
+                </div>
+
+                <div class="mensagem-erro">
+                    <div class="mensagens-erro">
+                        <p>A senha deve ter de 8 a 64 caracteres. <span class="icone localizar-campo-erro" aria-hidden="true"></span></p>
+                        <p>Esse nome de usuário já está em uso. Escolha outro.</p>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
