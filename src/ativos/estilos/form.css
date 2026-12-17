@@ -13,11 +13,12 @@
     margin-left: auto;
 }
 
+
 button {
     width: auto;
     min-height: 36px;
     padding: 8px 12px;
-    border-radius: 5px;
+    border-radius: 6px;
     border: 1px solid;
     font: inherit;
     cursor: pointer;
@@ -27,15 +28,18 @@ button {
 button:not(:disabled) {
     outline: 1px solid transparent;
     outline-offset: 2px;
-    transition: background-color 150ms ease-in-out, color 120ms ease-out, outline-color 100ms ease-out;
+    transition:
+        background-color 150ms ease-in-out,
+        color 120ms ease-out,
+        outline-color 100ms ease-out;
 
     @media (hover: hover) {
         &.primario:hover {
-            background-color: color-mix(in srgb, var(--cor-fundo-suave) 90%, var(--cor-identidade) 10%);
+            background-color: var(--cor-fundo-botao-primario-hover);
         }
 
         &.secundario:hover {
-            background-color: color-mix(in srgb, var(--cor-fundo) 90%, var(--cor-identidade) 10%);
+            background-color: var(--cor-fundo-botao-secundario-hover);
         }
 
         &.terciario:hover {
@@ -44,19 +48,19 @@ button:not(:disabled) {
     }
 
     &.primario:active {
-        background-color: color-mix(in srgb, var(--cor-fundo-suave) 80%, var(--cor-identidade) 20%);
+        background-color: var(--cor-fundo-botao-primario-active);
     }
 
     &.secundario:active {
-        background-color: color-mix(in srgb, var(--cor-fundo) 80%, var(--cor-identidade) 20%);
+        background-color: var(--cor-fundo-botao-secundario-active);
     }
 
     &.terciario:active {
         color: var(--cor-texto);
     }
-    
+
     &:focus-visible {
-        outline-color: color-mix(in srgb, var(--cor-foco) 30%, var(--cor-fundo) 70%);
+        outline-color: var(--cor-foco-botao);
     }
 
 }

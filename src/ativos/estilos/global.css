@@ -14,17 +14,27 @@
     /* Cores gerais */
     --cor-fundo: #f7f5ef;
     --cor-superficie: #ffffff;
+    --cor-superficie-hover: oklch(from var(--cor-superficie) calc(l * 0.99) c h);
+    --cor-superficie-active: oklch(from var(--cor-superficie) calc(l * 0.98) c h);
+
     --cor-texto: #303a33;
     --cor-texto-complementar: #58645b;
     --cor-identidade: #496b52;
     --cor-fundo-suave: #e4ede0;
     --cor-divisoria: #d9dfd5;
     --cor-contorno: #7c897d;
+    --cor-contorno-hover: oklch(from var(--cor-contorno) calc(l * 0.97) c h);
+    --cor-contorno-active: oklch(from var(--cor-contorno) calc(l * 0.94) c h);
     --cor-link: #3d5d46;
 
     /* Interação */
     --cor-foco: #303a33;
+    --cor-foco-botao: #bbbdb7;
     --cor-fundo-hover: #f0f4ed;
+    --cor-fundo-botao-primario-hover: oklch(from var(--cor-fundo-suave) calc(l * 0.97) c h);
+    --cor-fundo-botao-primario-active: oklch(from var(--cor-fundo-suave) calc(l * 0.94) c h);
+    --cor-fundo-botao-secundario-hover: oklch(from var(--cor-fundo) calc(l * 0.97) c h);
+    --cor-fundo-botao-secundario-active: oklch(from var(--cor-fundo) calc(l * 0.94) c h);
 
     /* pode não ser utilizada! */
     --cor-fundo-botao-indisponivel: #ecede9;
@@ -33,7 +43,13 @@
 
     /* Erro e ações destrutivas */
     --cor-erro: #963f3f;
+    --cor-texto-erro: var(--cor-erro);
+    --cor-borda-erro: var(--cor-erro);
+    --cor-borda-erro-hover: oklch(from var(--cor-borda-erro) calc(l * 0.97) c h);
+    --cor-borda-erro-active: oklch(from var(--cor-borda-erro) calc(l * 0.94) c h);
     --cor-fundo-erro: #f6e5e2;
+    --cor-fundo-erro-hover: oklch(from var(--cor-fundo-erro) calc(l * 0.98) c h);
+    --cor-fundo-erro-active: oklch(from var(--cor-fundo-erro) calc(l * 0.96) c h);
 
     /* Situações de limpeza */
     --cor-situacao-neutra: #58645b;
