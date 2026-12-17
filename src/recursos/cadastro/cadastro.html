@@ -10,10 +10,46 @@
 </head>
 
 <body>
-    <cabecalho-casa titulo="Cadastro" voltar></cabecalho-casa>
-    <dialogo-casa></dialogo-casa>
+    <carga-casa></carga-casa>
+    <div data-carga>
+        <cabecalho-casa titulo="Cadastro" voltar></cabecalho-casa>
+        <dialogo-casa></dialogo-casa>
+        <main>
+            <div class="main-container">
+                <div>
+                    Imagem
+                </div>
+                <h1>Cadastro</h1>
+                <div>
+                    <label for="nome-usuario">Nome de usuário</label>
+                    <input type="text" name="nome-usuario" id="nome-usuario">
+                </div>
+                <div>
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" id="senha">
+                    <button type="button"></button>
+                </div>
+                <div>
+                    <label for="confirmacao-senha">Confirmação de senha</label>
+                    <input type="password" name="confirmacao-senha" id="confirmacao-senha">
+                </div>
+                <div>
+                    <p>O nome de usuário deve ter de 5 a 20 caracteres, apenas letras minúsculas sem acentos ou números, sem espaços.</p>
+                    <p>A senha deve ter de 8 a 64 caracteres.</p>
+                    <hr>
+                    <p>O Casa Limpa é um projeto experimental, sem garantia de continuidade. Seus dados são utilizados apenas para o funcionamento do site.</p>
+                    <p>Guarde sua senha em um local seguro. <b>Não é possível recuperá-la se for esquecida.</b></p>
+                </div>
+                <div>
+                    <button type="button">Cadastrar</button>                    
+                </div>
+                <div>
+                    Mensagem de Erro
+                </div>
+            </div>
+        </main>
+    </div>
 
-    <button type="button" id="abrir">Abrir Diálogo.</button>
     <script type="module" src="./cadastro.ts"></script>
 </body>
 
