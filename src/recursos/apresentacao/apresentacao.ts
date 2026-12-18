@@ -20,6 +20,7 @@ async function main(): Promise<boolean> {
     await il01.decode()
 
     //await new Promise<void>(resolve => setTimeout(() => resolve(), 5000))
+    //throw new Error("Erro");
 
     return true
 }
@@ -34,5 +35,5 @@ async function verificarSessao(): Promise<boolean> {
 }
 
 
-await incluirCarga(main)
+await incluirCarga(main, "/")
 

@@ -1,13 +1,17 @@
 <template>
+    <link rel="stylesheet" href="/ativos/estilos/carga.css">
     <div id="carga">
         <p>
             Aguarde um momento...
         </p>
     </div>
-    <div id="erroCarga" class="nao-exibir">
+    <div id="erro-carga" class="nao-exibir">
         <p>
             Não foi possível carregar a página.<br />
-            <a href="/">Tente novamente</a>.
+            <a>Tente novamente</a>.
         </p>
+    </div>
+    <div id="conteudo-carga" hidden>
+        <slot></slot>
     </div>
 </template>

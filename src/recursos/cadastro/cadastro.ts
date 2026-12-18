@@ -72,5 +72,5 @@ async function main(): Promise<boolean> {
     return true
 }
 
-await incluirCarga(main)
+await incluirCarga(main, "/cadastro")
 

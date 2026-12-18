@@ -1,7 +1,6 @@
 @import "./form.css";
 @import "./icones.css";
 @import "./cabecalho.css";
-@import "./carga.css";
 @import "./tipografia.css";
 
 *,
@@ -68,8 +67,7 @@ body {
     margin: 0;
 }
 
-.nao-exibir,
-[data-carga] {
+carga-casa:not(:defined) {
     display: none;
 }
 

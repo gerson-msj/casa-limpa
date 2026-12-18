@@ -1,3 +1,9 @@
+#carga.nao-exibir,
+#erro-carga.nao-exibir,
+#conteudo-carga[hidden] {
+    display: none;
+}
+
 #carga {
     opacity: 1;
     transition: opacity var(--delay) ease 3s;
@@ -8,14 +14,14 @@
     transition: opacity var(--delay) ease-in, display var(--delay) allow-discrete;
 }
 
-[data-carga],
-#erroCarga {
+#conteudo-carga,
+#erro-carga {
     opacity: 1;
     transition: opacity var(--delay) ease-out var(--delay), display 200ms allow-discrete;
 }
 
 #carga,
-#erroCarga {
+#erro-carga {
     color: var(--cor-texto-complementar);
     margin-top: 15px;
     text-align: center;
@@ -27,8 +33,8 @@
 
 @starting-style {
     #carga:not(.nao-exibir),
-    #erroCarga:not(.nao-exibir),
-    [data-carga]:not(.nao-exibir) {
+    #erro-carga:not(.nao-exibir),
+    #conteudo-carga:not([hidden]) {
         opacity: 0;
     }
 }
