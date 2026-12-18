@@ -30,8 +30,9 @@ export default class Cabecalho extends Componente {
 }
 
 export async function incluirCabecalho(): Promise<Cabecalho> {
-    customElements.define("cabecalho-casa", Cabecalho)
-    const cabecalho = document.querySelector("cabecalho-casa") as Cabecalho
-    await cabecalho.carregamento
-    return cabecalho
+    const nomeElemento = "cabecalho-casa"
+    customElements.define(nomeElemento, Cabecalho)
+    const elemento = document.querySelector(nomeElemento) as Cabecalho
+    await elemento.carregamento
+    return elemento
 }
