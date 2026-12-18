@@ -2,7 +2,7 @@ main.cadastro {
     display: flex;
     justify-content: center;
 
-    > div:first-child {
+    >div:first-child {
         display: flex;
         flex-direction: column;
         max-width: 520px;
@@ -36,37 +36,5 @@ main.cadastro {
             width: 80%;
         }
 
-    }
-}
-
-/* Mensagem de Erro */
-
-.mensagem-erro {
-    overflow: clip;
-    background-color: var(--cor-fundo-erro);
-    border-radius: 6px;
-    color: var(--cor-texto-erro);
-    line-height: 1.4;
-}
-
-.mensagens-erro {
-    padding: 8px 12px;
-    opacity: 1;
-    transition: opacity 150ms ease-out;
-}
-
-.mensagens-erro:not(:has(> p)) {
-    display: none;
-}
-
-@starting-style {
-    .mensagens-erro:has(> p) {
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mensagens-erro {
-        transition: none;
     }
 }

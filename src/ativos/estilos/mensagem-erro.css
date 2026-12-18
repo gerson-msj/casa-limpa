@@ -1,0 +1,43 @@
+.mensagem-erro {
+    overflow: clip;
+    color: var(--cor-texto-erro);
+    line-height: 1.4;
+
+    .mensagem-erro-lista {
+        background-color: var(--cor-fundo-erro);
+        border-radius: 6px;
+        padding: 8px 12px;
+        opacity: 1;
+        transition: opacity 150ms ease-out, display 150ms allow-discrete;
+
+        > p > button {
+            all: unset;
+            display: block;
+            box-sizing: border-box;
+            inline-size: 100%;
+            cursor: pointer;
+
+            &:focus-visible {
+                outline: 1px solid currentColor;
+                outline-offset: 2px;
+            }
+        }
+
+        &:not(:has(> p)) {
+            display: none;
+            opacity: 0;
+        }
+
+        @starting-style {
+            &:has(> p) {
+                opacity: 0;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mensagem-erro-lista {
+            transition: none;
+        }
+    }
+}

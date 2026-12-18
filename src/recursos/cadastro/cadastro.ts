@@ -1,6 +1,7 @@
 import Cabecalho, { incluirCabecalho } from "../../componentes/cabecalho";
 import { incluirCarga } from "../../componentes/carga";
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo";
+import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro";
 import { incluirSenha, Senha } from "../../componentes/senha";
 
 type Cadastro = {
@@ -15,15 +16,19 @@ class ManipuladorCadastro {
     private senha: Senha
     private confirmarSenha!: HTMLInputElement
     private cadastrar!: HTMLButtonElement
-    private mensagemErro!: HTMLDivElement
+    private mensagemErro: MensagemErro
     private dialogo: Dialogo
 
-    constructor(dialogo: Dialogo, senha: Senha) {
+    constructor(
+        dialogo: Dialogo, 
+        senha: Senha,
+        mensagemErro: MensagemErro
+    ) {
         this.nome = document.querySelector("#nome-usuario")!
         this.senha = senha
         this.confirmarSenha = document.querySelector("#confirmacao-senha")!
         this.cadastrar = document.querySelector("#cadastrar")!
-        this.mensagemErro = document.querySelector(".mensagem-erro")!
+        this.mensagemErro = mensagemErro
         this.dialogo = dialogo
         this.definirComportamentos()
     }
@@ -55,13 +60,14 @@ class ManipuladorCadastro {
 }
 
 async function main(): Promise<boolean> {
-    const [_cabecalho, dialogo, senha] = await Promise.all([
+    const [_cabecalho, dialogo, senha, mensagemErro] = await Promise.all([
         incluirCabecalho(),
         incluirDialogo(),
-        incluirSenha()
+        incluirSenha(),
+        incluirMensagemErro()
     ])
 
-    const handle = new ManipuladorCadastro(dialogo, senha)
+    const handle = new ManipuladorCadastro(dialogo, senha, mensagemErro)
 
     return true
 }
