@@ -9,11 +9,23 @@ export class MensagemErro extends Componente {
     }
 
     protected override async inicializacao(): Promise<void> {
-        this.lista = document.querySelector(".mensagem-erro")!
+        this.lista = this.root.querySelector<HTMLDivElement>(".mensagem-erro-lista")!
     }
 
-    public incluirMensagemErro(mensagem: string, campo: HTMLElement | undefined): HTMLElement {
-        return this.lista.appendChild(this.criarErro(mensagem, campo));
+    public incluirErroCampo(campo: string, mensagem: string): void {
+        this.removerErroCampo(campo)
+        this.lista.append(this.criarErro(mensagem, campo))
+        this.ownerDocument.getElementById(campo)?.setAttribute("aria-invalid", "true")
+    }
+
+    public removerErroCampo(campo: string): void {
+        const seletor = `:scope > p[data-campo="${CSS.escape(campo)}"]`
+        this.lista.querySelectorAll(seletor).forEach(e => e.remove())
+        this.ownerDocument.getElementById(campo)?.removeAttribute("aria-invalid")
+    }
+
+    public incluirErroMensagem(mensagem: string): HTMLParagraphElement {
+        return this.lista.appendChild(this.criarErro(mensagem))
     }
 
     private criarIcone(): HTMLSpanElement {
@@ -23,14 +35,17 @@ export class MensagemErro extends Componente {
         return span
     }
 
-    private criarErro(mensagem: string, campo: HTMLElement | undefined): HTMLParagraphElement {
+    private criarErro(mensagem: string, campo?: string): HTMLParagraphElement {
         const p = document.createElement("p")
         if (campo) {
             const b = document.createElement("button")
             b.type = "button"
             b.append(mensagem, " ", this.criarIcone())
-            b.addEventListener("click", () => { campo.focus() })
+            b.addEventListener("click", () => { 
+                this.ownerDocument.getElementById(campo)?.focus()
+            })
             p.appendChild(b)
+            p.dataset.campo = campo
         } else {
             p.innerText = mensagem
         }

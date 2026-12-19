@@ -31,16 +31,14 @@ export default class Carga extends Componente {
     }
 }
 
-export async function incluirCarga(main: () => Promise<boolean>, caminhoNovaTentativa: string): Promise<void> {
+export async function iniciarPagina(main: () => Promise<void>, caminhoNovaTentativa: string): Promise<void> {
     customElements.define("carga-casa", Carga)
     const carga = document.querySelector("carga-casa") as Carga
     await carga.carregamento
 
     try {
         const resultadoMain = await main()
-        if (resultadoMain) {
-            carga.exibirPagina()
-        }
+        carga.exibirPagina()
     } catch (error) {
         console.error(error)
         carga.exibirErro(caminhoNovaTentativa)
