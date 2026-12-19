@@ -7,8 +7,8 @@ export function validarCadastro(cadastro: CadastroModel): CadastroValidacao | un
 
     if (nomeUsuario.length < 5 || nomeUsuario.length > 20) {
         validacao.nomeUsuario = ["O nome de usuário deve ter de 5 a 20 caracteres."]
-    } else if (/[^a-z0-9]/.test(nomeUsuario)) {
-        validacao.nomeUsuario = ["Use apenas letras minúsculas sem acentos ou números, sem espaços."]
+    } else if (/[^a-z0-9-]/.test(nomeUsuario)) {
+        validacao.nomeUsuario = ["Use apenas letras minúsculas sem acentos, números ou hífens, sem espaços."]
     }
 
     if (senha.length < 5 || senha.length > 64) {

@@ -14,13 +14,13 @@
         <cabecalho-casa voltar></cabecalho-casa>
         <dialogo-casa></dialogo-casa>
         <main class="cadastro">
-            <div>
+            <form id="form">
                 <h1>Cadastro</h1>
 
                 <div class="campo">
                     <label for="nomeUsuario">Nome de usuário</label>
-                    <input type="text" name="nomeUsuario" id="nomeUsuario" autocomplete="username"
-                        autocapitalize="none" spellcheck="false" aria-describedby="orientacao-nome-usuario">
+                    <input type="text" name="nomeUsuario" id="nomeUsuario" autocomplete="username" autocapitalize="none"
+                        spellcheck="false" aria-describedby="orientacao-nome-usuario">
                 </div>
 
                 <div class="campo">
@@ -29,14 +29,25 @@
 
                 <div class="campo">
                     <label for="confirmacaoSenha">Confirmação de senha</label>
-                    <input type="password" name="confirmacaoSenha" id="confirmacaoSenha" autocomplete="new-password">
+                    <input type="password" name="confirmacaoSenha" id="confirmacaoSenha" autocomplete="new-password"
+                        enterkeyhint="send">
                 </div>
 
+                <div class="botoes botoes-direita">
+                    <button type="submit" id="cadastrar" class="primario">Cadastrar</button>
+                </div>
+
+                <div>
+                    <mensagem-erro-casa></mensagem-erro-casa>
+                </div>
+
+                <div class="il-02">
+                    <img id="il-02" src="../../ativos/ilustracoes/il-02-cadastro.webp" alt="">
+                </div>
 
                 <div class="info">
                     <p id="orientacao-nome-usuario">O nome de usuário deve ter de 5 a 20 caracteres, apenas letras
-                        minúsculas sem acentos ou
-                        números, sem espaços.</p>
+                        minúsculas sem acentos, números ou hífens, sem espaços.</p>
                     <p>A senha deve ter de 5 a 64 caracteres.</p>
                     <hr>
                     <p>O Casa Limpa é um projeto experimental, sem garantia de continuidade. Seus dados são
@@ -44,18 +55,8 @@
                     <p>Guarde sua senha em um local seguro. <b>Não é possível recuperá-la se for esquecida.</b></p>
                 </div>
 
-                <div class="botoes botoes-direita">
-                    <button type="button" id="cadastrar" class="primario">Cadastrar</button>
-                </div>
 
-                <div class="il-02">
-                    <img id="il-02" src="../../ativos/ilustracoes/il-02-cadastro.webp" alt="">
-                </div>
-
-                <div>
-                    <mensagem-erro-casa></mensagem-erro-casa>
-                </div>
-            </div>
+            </form>
         </main>
     </carga-casa>
 

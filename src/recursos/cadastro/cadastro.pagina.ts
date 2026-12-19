@@ -6,6 +6,7 @@ import { validarCadastro } from "./cadastro.validacao"
 
 export default class CadastroPagina {
 
+    private form!: HTMLFormElement
     private nomeUsuario!: HTMLInputElement
     private senha: Senha
     private confirmacaoSenha!: HTMLInputElement
@@ -19,6 +20,7 @@ export default class CadastroPagina {
         senha: Senha,
         mensagemErro: MensagemErro
     ) {
+        this.form = document.querySelector<HTMLFormElement>("#form")!
         this.nomeUsuario = document.querySelector("#nomeUsuario")!
         this.senha = senha
         this.confirmacaoSenha = document.querySelector("#confirmacaoSenha")!
@@ -31,7 +33,12 @@ export default class CadastroPagina {
 
     public definirComportamento(): void {
         this.cadastrar.disabled = true
-        this.cadastrar.addEventListener("click", () => this.realizarCadastro())
+        this.form.addEventListener("submit", (ev) => {
+            ev.preventDefault()
+            if (!this.cadastrar.disabled) {
+                this.realizarCadastro()
+            } 
+        })
 
         this.nomeUsuario.focus()
 

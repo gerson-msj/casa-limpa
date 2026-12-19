@@ -1,11 +1,17 @@
 main.cadastro {
     display: flex;
     justify-content: center;
+    padding-inline: 10px;
 
-    >div:first-child {
+    > form {
         display: flex;
         flex-direction: column;
         max-width: 520px;
+    }
+
+    .botoes,
+    div:has(> mensagem-erro-casa) {
+        margin-top: 15px;
     }
 
     .info {
