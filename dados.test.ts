@@ -1,14 +1,14 @@
 import {describe, expect, test} from "bun:test"
-import { obterSessao } from "./src/recursos/sessao/sessao.repository"
+import { obterSessaoPorId } from "./src/recursos/sessao/sessao.repository"
 import { gerarDataHoraUtc } from "./src/dados"
 
 describe("dados", () => {
     test("leitura sem dados", async () => {
-        const sessao = await obterSessao("abc")
+        const sessao = await obterSessaoPorId("abc")
         expect(sessao).toBeUndefined()
     }),
     test("leitura com dados", async () => {
-        const sessao = await obterSessao("01a26f7f-7ef0-76fe-922f-ccbdc4f7fcd5")
+        const sessao = await obterSessaoPorId("01a26f7f-7ef0-76fe-922f-ccbdc4f7fcd5")
         console.log("Sessão:", sessao)        
         expect(sessao).not.toBeUndefined()
     }),

@@ -1,10 +1,10 @@
 import { incluirCabecalho } from "../../componentes/cabecalho";
 import { iniciarPagina } from "../../componentes/carga";
-import { validarSessao } from "../sessao/sessao.service";
+import { validarSessaoCliente } from "../sessao/sessao.client.service";
 import ApresentacaoPagina from "./apresentacao.pagina";
 
 await iniciarPagina(async () => {
-    await validarSessao("livre")
+    await validarSessaoCliente("livre")
     await incluirCabecalho()
     const pagina = new ApresentacaoPagina()
     await pagina.aguardarImagens()

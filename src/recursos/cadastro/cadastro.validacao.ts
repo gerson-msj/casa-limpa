@@ -1,9 +1,9 @@
-import type { CadastroModel, CadastroValidacao } from "./cadastro.contracts";
+import type { CadastroModel, ErroCadastro } from "./cadastro.contracts";
 
-export function validarCadastro(cadastro: CadastroModel): CadastroValidacao | undefined {
+export function validarCadastro(cadastro: CadastroModel): ErroCadastro | undefined {
 
     const { nomeUsuario, senha, confirmacaoSenha } = cadastro
-    const validacao: CadastroValidacao = {}
+    const validacao: ErroCadastro = {}
 
     if (nomeUsuario.length < 5 || nomeUsuario.length > 20) {
         validacao.nomeUsuario = ["O nome de usuário deve ter de 5 a 20 caracteres."]

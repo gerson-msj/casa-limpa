@@ -1,4 +1,4 @@
-import { Rotas } from "../../servicos/http/rotas";
+import { Rotas } from "../../rotas";
 import type { sessaoResponse } from "./sessao.controller";
 
 /**
@@ -7,7 +7,7 @@ import type { sessaoResponse } from "./sessao.controller";
  * - Páginas da área Restrita redirecionam para a **Apresentação - Livre** quando o usuário não está logado.
  * @param area Identifica a localização da página, sendo livre ou restrita.
  */
-export async function validarSessao(area: "livre" | "restrita"): Promise<void> {
+export async function validarSessaoCliente(area: "livre" | "restrita"): Promise<void> {
     const autenticado = await verificarAutenticacao()
 
     if(area == "livre" && autenticado) {
@@ -20,11 +20,10 @@ export async function validarSessao(area: "livre" | "restrita"): Promise<void> {
 }
 
 async function verificarAutenticacao(): Promise<boolean> {
-    const response = await fetch(Rotas.sessao)
+    const response = await fetch(Rotas.apiSessao)
     if (!response.ok) {
         throw new Error(`Falha ao verificar a autenticação da sessão: ${response.status}`);
     }
     const data = await response.json() as sessaoResponse
     return data.autenticado
 }
-

@@ -1,7 +1,8 @@
 export const Rotas = {
-    sessao: "/api/sessao",
+    apiSessao: "/api/sessao",
     apresentacao: "/*",
-    cadastro: "/cadastro",
+    cadastro: "/cadastro", 
+    apiCadastro: "/api/cadastro",
     home: "/home"
 } as const satisfies Record<string, string>
 

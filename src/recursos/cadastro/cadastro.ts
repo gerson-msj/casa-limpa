@@ -3,11 +3,11 @@ import { iniciarPagina } from "../../componentes/carga";
 import { incluirDialogo } from "../../componentes/dialogo";
 import { incluirMensagemErro } from "../../componentes/mensagem-erro";
 import { incluirSenha } from "../../componentes/senha";
-import { validarSessao } from "../sessao/sessao.service";
+import { validarSessaoCliente } from "../sessao/sessao.client.service";
 import CadastroPagina from "./cadastro.pagina";
 
 await iniciarPagina(async () => {
-    await validarSessao("livre")
+    await validarSessaoCliente("livre")
 
     const [_cabecalho, dialogo, senha, mensagemErro] = await Promise.all([
         incluirCabecalho(),

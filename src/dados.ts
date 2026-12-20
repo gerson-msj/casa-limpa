@@ -26,6 +26,5 @@ export type Sessao = {
     id: string,
     dhInicio: Date,
     dhValidade: Date,
-    ipSessao: string
     idUsuario: string
 }

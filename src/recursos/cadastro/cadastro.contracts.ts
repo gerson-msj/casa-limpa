@@ -43,17 +43,12 @@ export type CadastroModel = Record<campoCadastro, string>
  * 
  * Os campos são opcionais. Cada campo presente tem uma lista de mensagens de erro.
  */
-export type CadastroValidacao = Partial<Record<campoCadastro, string[]>>
+export type ErroCadastro = Partial<Record<campoCadastro, string[]>>
 
 export type CadastroRequest = {
     cadastro: CadastroModel
 }
 
-type CadastroResponseError = {
-    message: string,
-    validacoes: CadastroValidacao
-}
-
 export type CadastroResponse = {
-    error: CadastroResponseError | undefined
+    erroCadastro?: ErroCadastro
 }

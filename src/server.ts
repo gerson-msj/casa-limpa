@@ -1,8 +1,9 @@
-import { Rotas, exporDiretorioAtivo } from "./servicos/http/rotas"
+import { Rotas, exporDiretorioAtivo } from "./rotas"
 import { consultarSessao } from "./recursos/sessao/sessao.controller"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import cadastro from "./recursos/cadastro/cadastro.html"
 import home from "./recursos/home/home.html"
+import { tratarPostCadastro } from "./recursos/cadastro/cadastro.controller"
 
 
 
@@ -25,6 +26,7 @@ const server: Bun.Server<unknown> = Bun.serve({
 
         // Cadastro
         [Rotas.cadastro]: cadastro,
+        [Rotas.apiCadastro]: { POST: tratarPostCadastro },
 
         // Home
         [Rotas.home]: home
