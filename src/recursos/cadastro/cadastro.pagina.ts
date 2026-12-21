@@ -10,6 +10,7 @@ import { validarCadastro } from "./cadastro.validacao"
 export default class CadastroPagina {
 
     private form!: HTMLFormElement
+    private fieldset!: HTMLFieldSetElement
     private nomeUsuario!: HTMLInputElement
     private senha: Senha
     private confirmacaoSenha!: HTMLInputElement
@@ -17,7 +18,6 @@ export default class CadastroPagina {
     private mensagemErro: MensagemErro
     private dialogo: Dialogo
     private il02!: HTMLImageElement
-    private cadastroEmAndamento = false
 
     private get cadastro(): CadastroModel {
         return {
@@ -33,6 +33,7 @@ export default class CadastroPagina {
         mensagemErro: MensagemErro
     ) {
         this.form = document.querySelector<HTMLFormElement>("#form")!
+        this.fieldset = this.form.querySelector("fieldset")!
         this.nomeUsuario = document.querySelector("#nomeUsuario")!
         this.senha = senha
         this.confirmacaoSenha = document.querySelector("#confirmacaoSenha")!
@@ -79,7 +80,7 @@ export default class CadastroPagina {
 
     private atualizarEstadoBotaoCadastrar(): void {
         const { nomeUsuario, senha, confirmacaoSenha } = this.cadastro
-        this.cadastrar.disabled = this.cadastroEmAndamento || !nomeUsuario || !senha || !confirmacaoSenha
+        this.cadastrar.disabled = this.fieldset.disabled || !nomeUsuario || !senha || !confirmacaoSenha
     }
 
     public async aguardarImagem() {
@@ -99,14 +100,13 @@ export default class CadastroPagina {
     }
 
     private async realizarCadastro(): Promise<void> {
-        if (this.cadastroEmAndamento) return
+        if (this.fieldset.disabled) return
 
-        this.cadastroEmAndamento = true
-        this.atualizarEstadoBotaoCadastrar()
-
-        const dados: CadastroRequest = { cadastro: this.cadastro }
-
+        this.form.inert = true
+        this.fieldset.disabled = true
         try {
+            this.atualizarEstadoBotaoCadastrar()
+            const dados: CadastroRequest = { cadastro: this.cadastro }
             const resposta = await fetch(Rotas.apiCadastro, {
                 method: "POST",
                 headers: headersJson,
@@ -130,7 +130,8 @@ export default class CadastroPagina {
                 ok: "OK"
             })
         } finally {
-            this.cadastroEmAndamento = false
+            this.fieldset.disabled = false
+            this.form.inert = false
             this.atualizarEstadoBotaoCadastrar()
         }
     }
@@ -148,14 +149,7 @@ export default class CadastroPagina {
 
     private async cadastroErro(resposta: Response): Promise<void> {
         const { erroCadastro } = await resposta.json() as CadastroResponse
-        if (erroCadastro && Object.keys(erroCadastro).length > 0) {
-            for (const [campo, mensagens] of Object.entries(erroCadastro)) {
-                for (const mensagem of mensagens) {
-                    this.mensagemErro.incluirErroCampo(campo, mensagem)
-                }
-            }
-            return
-        }
+        this.mensagemErro.incluirErrosCampo(erroCadastro)
 
         await this.dialogo.exibir({
             mensagem: "Não foi possível concluir o cadastro.",

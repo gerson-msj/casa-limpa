@@ -1,3 +1,12 @@
+form fieldset {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
 /* Botões */
 
 .botoes {
@@ -121,7 +130,8 @@ button:disabled {
 
 /* Campos */
 
-input:not(:disabled) {
+input:not(:disabled),
+:where(form fieldset:disabled) input {
     border: 1px solid var(--cor-contorno);
     border-radius: 6px;
     min-height: 36px;

@@ -2,8 +2,10 @@ import { Rotas, exporDiretorioAtivo } from "./rotas"
 import { consultarSessao } from "./recursos/sessao/sessao.controller"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import cadastro from "./recursos/cadastro/cadastro.html"
+import entrada from "./recursos/entrada/entrada.html"
 import home from "./recursos/home/home.html"
-import { tratarPostCadastro } from "./recursos/cadastro/cadastro.controller"
+import { postCadastro } from "./recursos/cadastro/cadastro.controller"
+import { postEntrada } from "./recursos/entrada/entrada.controller"
 
 
 
@@ -26,7 +28,11 @@ const server: Bun.Server<unknown> = Bun.serve({
 
         // Cadastro
         [Rotas.cadastro]: cadastro,
-        [Rotas.apiCadastro]: { POST: tratarPostCadastro },
+        [Rotas.apiCadastro]: { POST: postCadastro },
+
+        // Login
+        [Rotas.entrada]: entrada,
+        [Rotas.apiEntrada]: { POST: postEntrada },
 
         // Home
         [Rotas.home]: home

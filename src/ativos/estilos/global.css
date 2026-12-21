@@ -76,3 +76,24 @@ carga-casa:not(:defined) {
     width: 100%;
     height: auto;
 }
+
+.ilustracao-suave {
+    --degrade: 6%;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent,
+            black var(--degrade),
+            black calc(100% - var(--degrade)),
+            transparent
+        ),
+        linear-gradient(
+            to bottom,
+            transparent,
+            black var(--degrade),
+            black calc(100% - var(--degrade)),
+            transparent
+        );
+    mask-composite: intersect;
+}

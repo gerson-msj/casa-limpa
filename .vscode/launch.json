@@ -1,0 +1,13 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Casa Limpa — Servidor",
+			"type": "bun",
+			"request": "launch",
+			"watchMode": "hot",
+			"cwd": "${workspaceFolder}",
+			"program": "${workspaceFolder}/src/server.ts"
+		}
+	]
+}

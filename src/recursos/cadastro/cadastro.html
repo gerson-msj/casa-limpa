@@ -17,25 +17,27 @@
             <form id="form">
                 <h1>Cadastro</h1>
 
-                <div class="campo">
-                    <label for="nomeUsuario">Nome de usuário</label>
-                    <input type="text" name="nomeUsuario" id="nomeUsuario" autocomplete="username" autocapitalize="none"
-                        spellcheck="false" aria-describedby="orientacao-nome-usuario">
-                </div>
+                <fieldset>
+                    <div class="campo">
+                        <label for="nomeUsuario">Nome de usuário</label>
+                        <input type="text" name="nomeUsuario" id="nomeUsuario" autocomplete="username" autocapitalize="none"
+                            spellcheck="false" aria-describedby="orientacao-nome-usuario">
+                    </div>
 
-                <div class="campo">
-                    <senha-casa></senha-casa>
-                </div>
+                    <div class="campo">
+                        <senha-casa></senha-casa>
+                    </div>
 
-                <div class="campo">
-                    <label for="confirmacaoSenha">Confirmação de senha</label>
-                    <input type="password" name="confirmacaoSenha" id="confirmacaoSenha" autocomplete="new-password"
-                        enterkeyhint="send">
-                </div>
+                    <div class="campo">
+                        <label for="confirmacaoSenha">Confirmação de senha</label>
+                        <input type="password" name="confirmacaoSenha" id="confirmacaoSenha" autocomplete="new-password"
+                            enterkeyhint="send">
+                    </div>
 
-                <div class="botoes botoes-direita">
-                    <button type="submit" id="cadastrar" class="primario">Cadastrar</button>
-                </div>
+                    <div class="botoes botoes-direita">
+                        <button type="submit" id="cadastrar" class="primario">Cadastrar</button>
+                    </div>
+                </fieldset>
 
                 <div>
                     <mensagem-erro-casa></mensagem-erro-casa>

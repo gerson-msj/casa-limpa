@@ -3,7 +3,7 @@ import { httpStatus } from "../../servicos/http.status";
 import type { CadastroRequest, CadastroResponse } from "./cadastro.contracts";
 import { realizarCadastro } from "./cadastro.server.service";
 
-export async function tratarPostCadastro(request: Bun.BunRequest): Promise<Response> {
+export async function postCadastro(request: Bun.BunRequest): Promise<Response> {
     try {
         const cadastroRequest = await lerJson<CadastroRequest>(request)
         const { sessao, erroCadastro } = await realizarCadastro(cadastroRequest.cadastro)

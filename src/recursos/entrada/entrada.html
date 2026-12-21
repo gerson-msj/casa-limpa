@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../ativos/estilos/global.css">
+    <link rel="stylesheet" href="./entrada.css">
+    <title>Casa Limpa</title>
+</head>
+<body>
+    
+    <carga-casa>
+        <cabecalho-casa voltar></cabecalho-casa>
+        <dialogo-casa></dialogo-casa>
+        <main>
+            <form>
+                <h1>Entrada</h1>
+                <fieldset>
+                    <div class="campo">
+                        <label for="nomeUsuario">Nome de usuário</label>
+                        <input type="text" name="nomeUsuario" id="nomeUsuario">
+                    </div>
+                    <div class="campo">
+                        <senha-casa></senha-casa>
+                    </div>
+                    <div class="botoes botoes-direita">
+                        <button type="submit" id="entrar" class="primario">Entrar</button>
+                    </div>
+                </fieldset>
+                <div>
+                    <mensagem-erro-casa></mensagem-erro-casa>
+                </div>
+                <div class="il-03">
+                    <img id="il-03" src="../../ativos/ilustracoes/il-03-login-completo.webp" alt="">
+                </div>
+            </form>
+        </main>
+    </carga-casa>
+
+    <script type="module" src="./entrada.ts"></script>
+</body>
+</html>
