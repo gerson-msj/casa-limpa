@@ -1,11 +1,11 @@
 import { Rotas, exporDiretorioAtivo } from "./rotas"
-import { consultarSessao } from "./recursos/sessao/sessao.controller"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import cadastro from "./recursos/cadastro/cadastro.html"
 import entrada from "./recursos/entrada/entrada.html"
 import home from "./recursos/home/home.html"
 import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
+import { consultarSessao, removerSessao } from "./recursos/sessao/sessao.controller"
 
 
 
@@ -15,8 +15,11 @@ const server: Bun.Server<unknown> = Bun.serve({
     port: Number(Bun.env.PORT ?? 3000),
     routes: {
         // Sessão
-        ...consultarSessao,
-
+        [Rotas.apiSessao]: {
+            GET: consultarSessao,
+            DELETE: removerSessao
+        },
+        
         // Fragmentos
         ...exporDiretorioAtivo("fragmentos"),
 

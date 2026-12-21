@@ -1,6 +1,6 @@
 import type { Transaction } from "@libsql/client"
-import { db, type Sessao } from "../../dados"
-import { atualizarSessao, criarSessao, obterSessaoPorUsuario } from "./sessao.repository"
+import { db, ehUuidV7, type Sessao } from "../../dados"
+import { atualizarSessao, criarSessao, obterSessaoPorUsuario, removerSessaoPorId } from "./sessao.repository"
 
 export async function abrirSessao(
     idUsuario: string,
@@ -36,5 +36,15 @@ export async function abrirSessao(
         if (tx === undefined) {
             transacao.close()
         }
+    }
+}
+
+export async function encerrarSessao(id: string | null): Promise<void> {
+    if (!id || !ehUuidV7(id)) return
+
+    try {
+        await removerSessaoPorId(id)
+    } catch (erro) {
+        console.error("Erro ao remover sessão da base de dados:", erro)
     }
 }

@@ -1,0 +1,55 @@
+@import "../../ativos/estilos/global.css";
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: var(--largura-maxima);
+}
+
+.conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+div:has(> img) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-inline: 30px;
+}
+
+div:has(> h2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+
+    h2 {
+        margin: 0;
+    }
+}
+
+.ilustracao {
+    max-width: 500px;
+}
+
+@media (width < 600px) {
+    h1 {
+        text-align: center;
+    }
+    
+    .conteudo {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    div:has(> h2) {
+        align-items: center;
+    }
+
+    .ilustracao {
+        max-width: 450px;
+    }
+}

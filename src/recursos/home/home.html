@@ -1,11 +1,43 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./home.css">
     <title>Casa Limpa</title>
 </head>
+
 <body>
-    <h1>Home</h1>
+    <carga-casa>
+        <cabecalho-casa minha-conta></cabecalho-casa>
+        <dialogo-casa></dialogo-casa>
+        <main>
+            <div class="container">
+                <h1>Meus itens</h1>
+                <div class="conteudo">
+                    <div>
+                        <img id="il07" class="ilustracao ilustracao-suave"
+                            src="../../ativos/ilustracoes/il-07-home-sem-itens.webp" alt="">
+                    </div>
+                    <div>
+                        <h2>Vamos começar?</h2>
+                        <p>Adicione o primeiro item que deseja acompanhar.</p>
+                        <div class="botoes">
+                            <button type="button" class="primario">
+                                <span class="icone incluir-item" aria-hidden="true"></span>
+                                Incluir novo item
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </carga-casa>
+
+    <script type="module" src="./home.ts"></script>
 </body>
+
 </html>

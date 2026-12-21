@@ -1,9 +1,9 @@
-main.cadastro {
+.cadastro {
     display: flex;
     justify-content: center;
     padding-inline: 10px;
 
-    > form {
+    >form {
         display: flex;
         flex-direction: column;
         max-width: 520px;

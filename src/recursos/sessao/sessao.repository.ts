@@ -37,6 +37,10 @@ export async function atualizarSessao(sessao: Sessao, tx?: Transaction): Promise
     })
 }
 
+export async function removerSessaoPorId(id: string): Promise<void> {
+    await db.execute("DELETE FROM Sessoes WHERE Id = :id", { id })
+}
+
 function parametrosSessao(sessao: Sessao) {
     return {
         id: sessao.id,

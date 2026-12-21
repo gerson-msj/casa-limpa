@@ -24,6 +24,13 @@
     mask: url("../icones/minha-conta.svg") center / contain no-repeat;
 }
 
+.icone.sair {
+    width: 20px;
+    height: 20px;
+    transform: translateY(-1px);
+    mask: url("../icones/sair.svg") center / contain no-repeat;
+}
+
 .mostrar-senha {
     width: 22px;
     height: 22px;
@@ -45,6 +52,15 @@
     background-color: currentColor;
     transform: translateY(-2px);
     mask: url("../icones/localizar-campo-erro.svg") center / contain no-repeat;
+}
+
+.incluir-item {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(-2px);
+    mask: url("../icones/incluir-item.svg") center / contain no-repeat;
 }
 
 @media (width < 600px) {
