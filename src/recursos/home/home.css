@@ -1,5 +1,3 @@
-@import "../../ativos/estilos/global.css";
-
 .container {
     display: grid;
     grid-template-columns: 1fr;
@@ -12,6 +10,12 @@
     grid-template-columns: 1fr 1fr;
 }
 
+.col2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 div:has(> img) {
     display: flex;
     justify-content: center;
@@ -19,7 +23,7 @@ div:has(> img) {
     padding-inline: 30px;
 }
 
-div:has(> h2) {
+.col2 {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -32,13 +36,37 @@ div:has(> h2) {
 
 .ilustracao {
     max-width: 500px;
+    min-width: 300px;
+}
+
+.transicao {
+    opacity: 1;
+    transition: opacity var(--delay) ease-out;
+
+    &[hidden] {
+        opacity: 0;
+        display: none;
+    }
+}
+
+.form-incluir {
+    width: calc(100% - 20px);
+    max-width: 500px;
+}
+
+.form-incluir-campos {
+    border-width: 1px;
+
+    .botoes {
+        margin-top: 10px;
+    }
 }
 
 @media (width < 600px) {
     h1 {
         text-align: center;
     }
-    
+
     .conteudo {
         grid-template-columns: 1fr;
         justify-content: center;
@@ -51,5 +79,11 @@ div:has(> h2) {
 
     .ilustracao {
         max-width: 450px;
+    }
+}
+
+@starting-style {
+    .transicao:not([hidden]) {
+        opacity: 0;
     }
 }

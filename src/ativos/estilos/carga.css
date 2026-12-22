@@ -17,7 +17,7 @@
 #conteudo-carga,
 #erro-carga {
     opacity: 1;
-    transition: opacity var(--delay) ease-out var(--delay), display 200ms allow-discrete;
+    transition: opacity var(--delay) ease-out var(--delay), display var(--delay) allow-discrete;
 }
 
 #carga,

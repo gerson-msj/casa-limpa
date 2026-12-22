@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../ativos//estilos/global.css">
     <link rel="stylesheet" href="./home.css">
     <title>Casa Limpa</title>
 </head>
@@ -20,18 +21,37 @@
                         <img id="il07" class="ilustracao ilustracao-suave"
                             src="../../ativos/ilustracoes/il-07-home-sem-itens.webp" alt="">
                     </div>
-                    <div>
+                    <div class="col2">
                         <h2>Vamos começar?</h2>
                         <p>Adicione o primeiro item que deseja acompanhar.</p>
-                        <div class="botoes">
-                            <button type="button" class="primario">
+                        <div class="botoes container-exibir-incluir transicao">
+                            <button type="button" class="primario" id="exibirIncluir">
                                 <span class="icone incluir-item" aria-hidden="true"></span>
                                 Incluir novo item
                             </button>
                         </div>
 
+                        <form id="formIncluir" class="form-incluir transicao" hidden>
+                            <fieldset class="form-incluir-campos">
+                                <h3>Incluir novo item</h3>
+                                <div class="campo">
+                                    <label for="nomeItem">Nome do item <span style="color: var(--cor-texto-erro);">- Item já cadastrado!</span></label>
+                                    <input type="text" name="nomeItem" id="nomeItem" aria-invalid="true">
+                                </div>
+                                <div class="botoes botoes-direita">
+                                    <button type="reset" class="secundario">Cancelar</button>
+                                    <button type="submit" class="primario">Incluir</button>
+                                </div>
+                                <div>
+                                    <mensagem-erro></mensagem-erro>
+                                </div>
+                            </fieldset>
+                        </form>
+
                     </div>
                 </div>
+
+
 
             </div>
         </main>

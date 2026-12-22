@@ -9,11 +9,29 @@ class Home {
     
     private dialogo: Dialogo
 
+    private exibirIncluir!: HTMLButtonElement
+    private botoesExibirIncluir!: HTMLDivElement
+    private formIncluir!: HTMLFormElement
     private il07!: HTMLImageElement
 
     constructor(dialogo: Dialogo) {
         this.dialogo = dialogo
+        this.exibirIncluir = document.querySelector("#exibirIncluir")!
+        this.botoesExibirIncluir = document.querySelector(".container-exibir-incluir")!
+        this.formIncluir = document.querySelector("#formIncluir")!
         this.il07 = document.querySelector("#il07")!
+
+        this.exibirIncluir.addEventListener("click", () => {
+            this.botoesExibirIncluir.hidden = !this.botoesExibirIncluir.hidden
+            this.formIncluir.hidden = !this.formIncluir.hidden
+
+        })
+
+        this.formIncluir.addEventListener("reset", (event) => {
+            event.preventDefault()
+            this.botoesExibirIncluir.hidden = !this.botoesExibirIncluir.hidden
+            this.formIncluir.hidden = !this.formIncluir.hidden
+        })
     }
 
     public aguardarImagens(): Promise<void> {
