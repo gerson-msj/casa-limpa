@@ -2,6 +2,8 @@ import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
+import { fetchAutenticadoJson } from "../../servicos/http.client.service"
+import { httpStatus } from "../../servicos/http.status"
 import ManipuladorPagina from "../manipulador-pagina"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
 
@@ -104,9 +106,33 @@ class Inclusao extends ManipuladorPagina<typeof tiposInclusao> {
         this.elementos.incluir.disabled = this.elementos.nome.value.trim() === ""
     }
 
-    private incluir(event: SubmitEvent) {
+    private async incluir(event: SubmitEvent) {
         event.preventDefault()
+        try {
+            const resposta = await fetchAutenticadoJson<PedidoInclusaoItem>(Rotas.apiItem, { modelo: { nome: this.elementos.nome.value } })
+            if(resposta.ok){
+                /**
+                 * Alternar exibição
+                 * Atualizar a lista
+                 */
+            } else if(resposta.status === httpStatus.requisicaoInvalida || resposta.status === httpStatus.conflito) {
+                /**
+                 * Apresentar erro
+                 */
+            } else if (resposta.status === httpStatus.erroInterno) {
+                /**
+                 * Popup de nova tentativa e mensagem do servidor
+                 */
+            } else if (resposta.status === httpStatus.naoAutenticado){
+                /**
+                 * Popup com mensagem de erro.
+                 */
+            } else {
+                
+            }
+        } catch (error) {
 
+        }
     }
 }
 

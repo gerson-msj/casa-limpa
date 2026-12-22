@@ -1,5 +1,5 @@
 import type { Sessao } from "../../dados";
-import { criarCookie, lerJson, respostaErro } from "../../servicos/http.server.service";
+import { criarCookie, lerJson } from "../../servicos/http.server.service";
 import { httpStatus } from "../../servicos/http.status";
 import { abrirSessao } from "../sessao/sessao.server.service";
 import { obterUsuarioPorNomeUsuario } from "../usuario/usuario.repository";
@@ -7,22 +7,17 @@ import { type ModeloEntrada, type PedidoEntrada, type RespostaEntrada } from "./
 
 export async function postEntrada(request: Bun.BunRequest): Promise<Response> {
 
-    try {
-        const { modelo } = await lerJson<PedidoEntrada>(request)
+    const { modelo } = await lerJson<PedidoEntrada>(request)
 
-        const { sessao, erro } = await realizarEntrada(modelo)
+    const { sessao, erro } = await realizarEntrada(modelo)
 
-        if (erro) {
-            const resposta: RespostaEntrada = { erro: erro }
-            return Response.json(resposta, { status: httpStatus.requisicaoInvalida })
-        }
-
-        criarCookie(request, sessao!)
-        return new Response(null, { status: httpStatus.semConteudo })
-    } catch (error) {
-        console.error(error)
-        return respostaErro("Não foi possível realizar a entrada.", httpStatus.erroInterno)
+    if (erro) {
+        const resposta: RespostaEntrada = { erro: erro }
+        return Response.json(resposta, { status: httpStatus.requisicaoInvalida })
     }
+
+    criarCookie(request, sessao!)
+    return new Response(null, { status: httpStatus.semConteudo })
 }
 
 async function realizarEntrada(modelo: ModeloEntrada): Promise<{ sessao?: Sessao, erro?: string }> {

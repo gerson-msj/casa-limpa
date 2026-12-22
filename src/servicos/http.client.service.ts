@@ -18,7 +18,7 @@ export async function fetchAutenticado(input: RequestInfo | URL, init?: RequestI
 type MetodoComCorpo = "POST" | "PUT" | "PATCH"
 type Rota = (typeof Rotas)[keyof typeof Rotas]
 
-function prepararJson(request: object, method: MetodoComCorpo): RequestInit {
+function prepararJson<TRequest>(request: TRequest, method: MetodoComCorpo): RequestInit {
     return {
         method,
         headers: headersJson,
@@ -26,17 +26,17 @@ function prepararJson(request: object, method: MetodoComCorpo): RequestInit {
     }
 }
 
-export function fetchJson(
+export function fetchJson<TRequest>(
     rota: Rota,
-    request: object,
+    request: TRequest,
     method: MetodoComCorpo = "POST"
 ): Promise<Response> {
     return fetch(rota, prepararJson(request, method))
 }
 
-export function fetchAutenticadoJson(
+export function fetchAutenticadoJson<TRequest>(
     rota: Rota,
-    request: object,
+    request: TRequest,
     method: MetodoComCorpo = "POST"
 ): Promise<Response> {
     return fetchAutenticado(rota, prepararJson(request, method))

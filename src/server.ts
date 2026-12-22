@@ -6,7 +6,7 @@ import home from "./recursos/home/home.html"
 import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
 import { consultarSessao, removerSessao } from "./recursos/sessao/sessao.controller"
-import { autenticar, exporDiretorioAtivo } from "./servicos/http.server.service"
+import { acao, acaoAutenticada, exporDiretorioAtivo } from "./servicos/http.server.service"
 import { postItem } from "./recursos/item/item.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
@@ -15,8 +15,8 @@ const server: Bun.Server<unknown> = Bun.serve({
     routes: {
         // Sessão
         [Rotas.apiSessao]: {
-            GET: consultarSessao,
-            DELETE: removerSessao
+            GET: acao(consultarSessao, "Não foi possível consultar a sessão."),
+            DELETE: acao(removerSessao)
         },
 
         // Fragmentos
@@ -30,17 +30,17 @@ const server: Bun.Server<unknown> = Bun.serve({
 
         // Cadastro
         [Rotas.cadastro]: cadastro,
-        [Rotas.apiCadastro]: { POST: postCadastro },
+        [Rotas.apiCadastro]: { POST: acao(postCadastro, "Não foi possível concluir o cadastro.") },
 
         // Login
         [Rotas.entrada]: entrada,
-        [Rotas.apiEntrada]: { POST: postEntrada },
+        [Rotas.apiEntrada]: { POST: acao(postEntrada, "Não foi possível realizar a entrada.") },
 
         // Home
         [Rotas.home]: home,
 
         // Item
-        [Rotas.apiItem]: { POST: autenticar(postItem) }
+        [Rotas.apiItem]: { POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.") }
 
     }
 })

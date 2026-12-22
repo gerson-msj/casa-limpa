@@ -4,7 +4,7 @@ import { httpStatus } from "./http.status"
 
 export type AcaoHttp = (request: Bun.BunRequest) => Promise<Response>
 
-export type AcaoHttpAutenticada = (request: Bun.BunRequest, idUsuario: string) => Promise<Response>
+export type AcaoHttpAutenticada = (idUsuario: string, request: Bun.BunRequest) => Promise<Response>
 
 const listaAtivos = ["fragmentos", "estilos"] as const
 type Ativo = (typeof listaAtivos)[number]
@@ -48,8 +48,19 @@ export function removerCookie(request: Bun.BunRequest): void {
     request.cookies.delete(nomeCookieSessao, { path: "/" })
 }
 
-export function autenticar(acao: AcaoHttpAutenticada): AcaoHttp {
-    return async (request: Bun.BunRequest): Promise<Response> => {
+export function acao(executar: AcaoHttp, mensagemErro = "Não foi possível concluir a operação."): AcaoHttp {
+    return async (request) => {
+        try {
+            return await executar(request)
+        } catch (error) {
+            console.error(error)
+            return respostaErro(mensagemErro, httpStatus.erroInterno, headersSemCache)
+        }
+    }
+}
+
+export function acaoAutenticada(executar: AcaoHttpAutenticada, mensagemErro?: string): AcaoHttp {
+    return acao(async (request) => {
         const idSessao = request.cookies.get(nomeCookieSessao)
 
         if (!idSessao || !ehUuidV7(idSessao)) {
@@ -57,22 +68,15 @@ export function autenticar(acao: AcaoHttpAutenticada): AcaoHttp {
             return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
         }
 
-        let idUsuario: string | undefined
-
-        try {
-            idUsuario = await obterIdUsuarioPorSessao(idSessao)
-        } catch (error) {
-            console.error(error)
-            return respostaErro("Não foi possível validar a sessão.", httpStatus.erroInterno)
-        }
+        const idUsuario = await obterIdUsuarioPorSessao(idSessao)
 
         if (!idUsuario) {
             removerCookie(request)
             return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
         }
 
-        return acao(request, idUsuario)
-    }
+        return executar(idUsuario, request)
+    }, mensagemErro)
 }
 
 export function exporDiretorioAtivo(ativo: Ativo): Record<string, Bun.Serve.DirectoryRouteOptions> {

@@ -1,5 +1,5 @@
 import { ehUuidV7 } from "../../dados"
-import { headersSemCache, removerCookie, respostaErro } from "../../servicos/http.server.service"
+import { headersSemCache, removerCookie } from "../../servicos/http.server.service"
 import { obterSessaoPorId } from "./sessao.repository"
 import { encerrarSessao } from "./sessao.server.service"
 import { httpStatus } from "../../servicos/http.status"
@@ -13,17 +13,8 @@ export async function consultarSessao(request: Bun.BunRequest): Promise<Response
     const valor = request.cookies.get("sessao");
 
     if (!!valor && ehUuidV7(valor)) {
-        try {
-            const sessao = await obterSessaoPorId(valor);
-            autenticado = !!sessao && sessao.dhValidade.getTime() > Date.now();
-        } catch (erro) {
-            console.error("Erro ao consultar sessão:", erro);
-            return respostaErro(
-                "Não foi possível consultar a sessão.",
-                500,
-                headersSemCache,
-            );
-        }
+        const sessao = await obterSessaoPorId(valor);
+        autenticado = !!sessao && sessao.dhValidade.getTime() > Date.now();
     }
 
     const response: sessaoResponse = { autenticado };
