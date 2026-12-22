@@ -62,6 +62,10 @@ div:has(> img) {
     }
 }
 
+.erro-incluir {
+    color: var(--cor-texto-erro);
+}
+
 @media (width < 600px) {
     h1 {
         text-align: center;

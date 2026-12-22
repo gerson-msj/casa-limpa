@@ -1,4 +1,13 @@
-import type { Sessao } from "../dados"
+import { ehUuidV7, type Sessao } from "../dados"
+import { obterIdUsuarioPorSessao } from "../recursos/sessao/sessao.repository"
+import { httpStatus } from "./http.status"
+
+export type AcaoHttp = (request: Bun.BunRequest) => Promise<Response>
+
+export type AcaoHttpAutenticada = (request: Bun.BunRequest, idUsuario: string) => Promise<Response>
+
+const listaAtivos = ["fragmentos", "estilos"] as const
+type Ativo = (typeof listaAtivos)[number]
 
 const nomeCookieSessao = "sessao"
 
@@ -37,4 +46,38 @@ export function criarCookie(request: Bun.BunRequest, sessao: Sessao): void {
 
 export function removerCookie(request: Bun.BunRequest): void {
     request.cookies.delete(nomeCookieSessao, { path: "/" })
+}
+
+export function autenticar(acao: AcaoHttpAutenticada): AcaoHttp {
+    return async (request: Bun.BunRequest): Promise<Response> => {
+        const idSessao = request.cookies.get(nomeCookieSessao)
+
+        if (!idSessao || !ehUuidV7(idSessao)) {
+            removerCookie(request)
+            return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
+        }
+
+        let idUsuario: string | undefined
+
+        try {
+            idUsuario = await obterIdUsuarioPorSessao(idSessao)
+        } catch (error) {
+            console.error(error)
+            return respostaErro("Não foi possível validar a sessão.", httpStatus.erroInterno)
+        }
+
+        if (!idUsuario) {
+            removerCookie(request)
+            return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
+        }
+
+        return acao(request, idUsuario)
+    }
+}
+
+export function exporDiretorioAtivo(ativo: Ativo): Record<string, Bun.Serve.DirectoryRouteOptions> {
+    const base = Bun.pathToFileURL(`${process.cwd()}/`)
+    const url = new URL(`src/ativos/${ativo}/`, base)
+    const caminho = Bun.fileURLToPath(url)
+    return { [`/ativos/${ativo}/*`]: { dir: caminho } }
 }

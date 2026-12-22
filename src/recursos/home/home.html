@@ -24,23 +24,24 @@
                     <div class="col2">
                         <h2>Vamos começar?</h2>
                         <p>Adicione o primeiro item que deseja acompanhar.</p>
-                        <div class="botoes container-exibir-incluir transicao">
-                            <button type="button" class="primario" id="exibirIncluir">
+                        <div id="containerExibirIncluirItem" class="botoes transicao">
+                            <button type="button" class="primario" id="exibirIncluirItem">
                                 <span class="icone incluir-item" aria-hidden="true"></span>
                                 Incluir novo item
                             </button>
                         </div>
 
                         <form id="formIncluir" class="form-incluir transicao" hidden>
-                            <fieldset class="form-incluir-campos">
+                            <fieldset id="fieldsetIncluir" class="form-incluir-campos">
                                 <h3>Incluir novo item</h3>
                                 <div class="campo">
-                                    <label for="nomeItem">Nome do item <span style="color: var(--cor-texto-erro);">- Item já cadastrado!</span></label>
-                                    <input type="text" name="nomeItem" id="nomeItem" aria-invalid="true">
+                                    <label for="nome">Nome do item <span class="erro-incluir" id="erroIncluir"
+                                            hidden></span></label>
+                                    <input type="text" name="nome" id="nome">
                                 </div>
                                 <div class="botoes botoes-direita">
                                     <button type="reset" class="secundario">Cancelar</button>
-                                    <button type="submit" class="primario">Incluir</button>
+                                    <button type="submit" class="primario" id="incluir">Incluir</button>
                                 </div>
                                 <div>
                                     <mensagem-erro></mensagem-erro>

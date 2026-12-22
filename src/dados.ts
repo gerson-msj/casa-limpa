@@ -28,3 +28,10 @@ export type Sessao = {
     dhValidade: Date,
     idUsuario: string
 }
+
+export type Item = {
+    id: string,
+    nome: string,
+    nomeNormalizado: string,
+    idUsuario: string
+}

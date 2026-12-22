@@ -1,4 +1,4 @@
-import { Rotas, exporDiretorioAtivo } from "./rotas"
+import { Rotas } from "./rotas"
 import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import cadastro from "./recursos/cadastro/cadastro.html"
 import entrada from "./recursos/entrada/entrada.html"
@@ -6,9 +6,8 @@ import home from "./recursos/home/home.html"
 import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
 import { consultarSessao, removerSessao } from "./recursos/sessao/sessao.controller"
-
-
-
+import { autenticar, exporDiretorioAtivo } from "./servicos/http.server.service"
+import { postItem } from "./recursos/item/item.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
@@ -19,7 +18,7 @@ const server: Bun.Server<unknown> = Bun.serve({
             GET: consultarSessao,
             DELETE: removerSessao
         },
-        
+
         // Fragmentos
         ...exporDiretorioAtivo("fragmentos"),
 
@@ -38,7 +37,11 @@ const server: Bun.Server<unknown> = Bun.serve({
         [Rotas.apiEntrada]: { POST: postEntrada },
 
         // Home
-        [Rotas.home]: home
+        [Rotas.home]: home,
+
+        // Item
+        [Rotas.apiItem]: { POST: autenticar(postItem) }
+
     }
 })
 

@@ -10,6 +10,19 @@ export async function obterSessaoPorId(id: string): Promise<Sessao | undefined> 
     return map(rs.rows[0])
 }
 
+export async function obterIdUsuarioPorSessao(idSessao: string): Promise<string | undefined> {
+    const rs = await db.execute({
+        sql: "SELECT IdUsuario FROM Sessoes WHERE Id = :idSessao AND DhValidade > :agora",
+        args: { idSessao, agora: new Date().toISOString() }
+    })
+
+    const idUsuario = rs.rows[0]?.IdUsuario
+    if (typeof idUsuario !== "string" || !idUsuario) {
+        return undefined
+    }
+
+    return idUsuario
+}
 
 export async function obterSessaoPorUsuario(idUsuario: string, tx?: Transaction): Promise<Sessao | undefined> {
     const rs = await (tx ?? db).execute({
