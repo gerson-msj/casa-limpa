@@ -77,7 +77,7 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
             .sucesso(() => window.location.replace(Rotas.home))
             .erro([httpStatus.requisicaoInvalida], erro => {
                 this.mensagemErro.incluirErroMensagem(erro.message)
-            }, { exibirDialogo: false })
+            })
             .encerramento(() => {
                 fieldset.disabled = false
                 form.inert = false

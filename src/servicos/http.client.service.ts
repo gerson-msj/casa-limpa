@@ -16,7 +16,7 @@ export class Resposta<TResposta = undefined> {
     private acaoSucesso?: AcaoSucesso<TResposta>
     private acaoFalhaComunicacao?: () => void | Promise<void>
     private acaoFalhaInterna?: AcaoErro
-    private acoesErro: Partial<Record<number, { acao: AcaoErro, exibirDialogo: boolean }>> = {}
+    private acoesErro: Partial<Record<number, AcaoErro>> = {}
     private acaoErros?: AcaoErro
     private acaoEncerramento?: () => void | Promise<void>
 
@@ -56,7 +56,7 @@ export class Resposta<TResposta = undefined> {
     /**
      * Define uma ação para um ou mais status de erro, exceto 401 e 500.
      */
-    public erro(status: number[], acao: AcaoErro, { exibirDialogo = true }: { exibirDialogo?: boolean } = {}): this {
+    public erro(status: number[], acao: AcaoErro): this {
         const codigos = new Set<number>()
         for (const codigo of status) {
             if (codigo === httpStatus.naoAutenticado || codigo === httpStatus.erroInterno) {
@@ -69,7 +69,7 @@ export class Resposta<TResposta = undefined> {
             codigos.add(codigo)
         }
         for (const codigo of status) {
-            this.acoesErro[codigo] = { acao, exibirDialogo }
+            this.acoesErro[codigo] = acao
         }
         return this
     }
@@ -186,12 +186,11 @@ export class Resposta<TResposta = undefined> {
 
     private async tratarErrosEsperados(resposta: Response): Promise<void> {
         const erro = await this.lerErro(resposta)
-        const tratamento = this.acoesErro[resposta.status]
-        if (tratamento?.exibirDialogo !== false) {
+        const acao = this.acoesErro[resposta.status] ?? this.acaoErros
+        if (acao) {
+            await acao(erro)
+        } else {
             await this.exibirMensagem(erro.message)
         }
-
-        const acao = tratamento?.acao ?? this.acaoErros
-        await acao?.(erro)
     }
 }

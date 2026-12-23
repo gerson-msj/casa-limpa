@@ -29,7 +29,8 @@ const tiposControlesInclusao = {
     exibirIncluirItem: HTMLButtonElement,
     formIncluir: HTMLFormElement,
     fieldsetIncluir: HTMLFieldSetElement,
-    incluir: HTMLButtonElement
+    incluir: HTMLButtonElement,
+    erroIncluir: HTMLSpanElement
 }
 
 /**
@@ -59,21 +60,45 @@ class Inclusao extends ManipuladorPagina<typeof tiposInclusao> {
     constructor(dialogo: Dialogo) {
         super(dialogo, tiposInclusao)
 
-        this.elementos.exibirIncluirItem.addEventListener("click", () => this.exibirInclusao())
-        this.elementos.formIncluir.addEventListener("reset", () => this.alternarExibicao())
+        this.elementos.exibirIncluirItem.addEventListener("click", () => this.alternarExibicao())
+        this.elementos.formIncluir.addEventListener("reset", () => this.formReset())
         this.elementos.formIncluir.addEventListener("submit", (event) => this.incluir(event))
-        this.elementos.nome.addEventListener("input", () => this.permitirIncluir())
-    }
-
-    private exibirInclusao() {
-        this.alternarExibicao()
-        this.permitirIncluir()
-        this.elementos.nome.focus()
+        this.elementos.nome.addEventListener("input", () => this.inputNome())
     }
 
     private alternarExibicao() {
-        this.elementos.containerExibirIncluirItem.hidden = !this.elementos.containerExibirIncluirItem.hidden
-        this.elementos.formIncluir.hidden = !this.elementos.formIncluir.hidden
+        const { containerExibirIncluirItem, formIncluir, exibirIncluirItem, nome } = this.elementos
+        containerExibirIncluirItem.hidden = !containerExibirIncluirItem.hidden
+        formIncluir.hidden = !formIncluir.hidden
+        if (formIncluir.hidden) {
+            exibirIncluirItem.focus()
+        } else {
+            nome.focus()
+            this.permitirIncluir()
+        }
+    }
+
+    private inputNome() {
+        this.permitirIncluir()
+        this.limparErro()
+    }
+
+    private formReset() {
+        this.alternarExibicao()
+        this.limparErro()
+    }
+
+    private limparErro() {
+        const { nome, erroIncluir } = this.elementos
+        erroIncluir.replaceChildren()
+        erroIncluir.hidden = true
+        nome.ariaInvalid = "false"
+    }
+
+    private bloquearForm(bloqueio: boolean) {
+        const { fieldsetIncluir, formIncluir } = this.elementos
+        fieldsetIncluir.disabled = bloqueio
+        formIncluir.inert = bloqueio
     }
 
     private permitirIncluir() {
@@ -82,22 +107,32 @@ class Inclusao extends ManipuladorPagina<typeof tiposInclusao> {
 
     private async incluir(event: SubmitEvent) {
         event.preventDefault()
-        const { nome, fieldsetIncluir, formIncluir } = this.elementos
+        const { nome, fieldsetIncluir, formIncluir, erroIncluir } = this.elementos
         if (fieldsetIncluir.disabled || nome.value.trim() === "") return
 
         const pedido: PedidoInclusaoItem = { modelo: { nome: nome.value } }
-        fieldsetIncluir.disabled = true
+        this.bloquearForm(true)
+        let focarNome = false
 
         await this.requisicao(Rotas.apiItem, "POST", pedido)
-            .sucesso(() => formIncluir.reset())
-            .erro([httpStatus.requisicaoInvalida, httpStatus.conflito], () => {
-                fieldsetIncluir.disabled = false
-                nome.focus()
+            .sucesso(() => {
+                formIncluir.reset()
+                // atualizar a lista
+            })
+            .erro([httpStatus.requisicaoInvalida, httpStatus.conflito], (erro) => {
+                erroIncluir.innerText = `- ${erro.message}`
+                erroIncluir.hidden = false
+                nome.ariaInvalid = "true"
+                focarNome = true
             })
             .encerramento(() => {
-                fieldsetIncluir.disabled = false
+                this.bloquearForm(false)
+                if (focarNome) {
+                    nome.focus()
+                }
             })
             .executar()
+
     }
 }
 
