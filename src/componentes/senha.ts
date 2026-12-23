@@ -22,7 +22,7 @@ export class Senha extends Componente {
     }
 
     protected override async inicializacao(): Promise<void> {
-        this.senha = document.querySelector("#senha")!
+        this.senha = this.querySelector("#inputSenha")!
         this.alternarSenha = document.querySelector("#alternar-senha")!
         this.mostrarSenha = document.querySelector(".mostrar-senha")!
         this.ocultarSenha = document.querySelector(".ocultar-senha")!

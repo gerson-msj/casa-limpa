@@ -1,72 +1,95 @@
-import type { Rotas } from "../rotas"
-import { httpStatus } from "./http.status"
+import type { Dialogo } from "../componentes/dialogo"
+import { Rotas, type Rota } from "../rotas"
+import { httpStatus, type ErroHttp } from "./http.contracts"
 
-export const headersJson = {
+const headersJson = {
     "Content-Type": "application/json"
 }
 
-export async function fetchAutenticado(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-    const resposta = await fetch(input, init)
-
-    if (resposta.status === httpStatus.naoAutenticado) {
-        window.location.replace("/")
-    }
-
-    return resposta
-}
-
-type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
-type MetodoComCorpo = "POST" | "PUT" | "PATCH"
-type Rota = (typeof Rotas)[keyof typeof Rotas]
-
-function prepararJson<TRequest>(request: TRequest, method: MetodoComCorpo): RequestInit {
-    return {
-        method,
-        headers: headersJson,
-        body: JSON.stringify(request)
-    }
-}
-
-export function fetchJson<TRequest>(
-    rota: Rota,
-    request: TRequest,
-    method: MetodoComCorpo = "POST"
-): Promise<Response> {
-    return fetch(rota, prepararJson(request, method))
-}
-
-export function fetchAutenticadoJson<TRequest>(
-    rota: Rota,
-    request: TRequest,
-    method: MetodoComCorpo = "POST"
-): Promise<Response> {
-    return fetchAutenticado(rota, prepararJson(request, method))
-}
+export type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
 
 type AcaoSucesso<T> = (data: T | undefined) => void | Promise<void>
-type AcaoErro = (message: string) => void | Promise<void>
-type StatusErro =
-    | typeof httpStatus.requisicaoInvalida
-    | typeof httpStatus.naoEncontrado
-    | typeof httpStatus.conflito
+type AcaoErro = (erro: ErroHttp) => void | Promise<void>
 
-class Resposta<TResposta = undefined> {
+export class Resposta<TResposta = undefined> {
 
-    private rota: Rota
-    private metodo: Method
-    private corpo?: object
-    private resposta!: Response
-    private corpoResposta?: TResposta
-    
+    private acaoSucesso?: AcaoSucesso<TResposta>
+    private acaoFalhaComunicacao?: () => void | Promise<void>
+    private acaoFalhaInterna?: AcaoErro
+    private acoesErro: Partial<Record<number, { acao: AcaoErro, exibirDialogo: boolean }>> = {}
+    private acaoErros?: AcaoErro
+    private acaoEncerramento?: () => void | Promise<void>
 
     constructor(
-        rota: Rota,
-        metodo: Method = "GET",
-        corpo?: object
-    ) {
-        this.rota = rota
-        this.metodo = metodo
-        this.corpo = corpo
+        private readonly dialogo: Dialogo,
+        private readonly rota: Rota,
+        private readonly metodo: Method = "GET",
+        private readonly corpo?: object,
+        private readonly apresentarMensagens: boolean = true
+    ) { }
+
+    /**
+     * Define uma ação para qualquer sucesso.
+     */
+    public sucesso(acao: AcaoSucesso<TResposta>): this {
+        this.validarAcaoUnica(this.acaoSucesso)
+        this.acaoSucesso = acao
+        return this
+    }
+
+    /**
+     * Define uma ação para o erro de falha de comunicação.
+     */
+    public falhaComunicacao(acao: () => void | Promise<void>): this {
+        this.validarAcaoUnica(this.acaoFalhaComunicacao)
+        this.acaoFalhaComunicacao = acao
+        return this
+    }
+
+    /** Recebe o erro HTTP 500 completo. */
+    public falhaInterna(acao: AcaoErro): this {
+        this.validarAcaoUnica(this.acaoFalhaInterna)
+        this.acaoFalhaInterna = acao
+        return this
+    }
+
+    /**
+     * Define uma ação para um ou mais status de erro, exceto 401 e 500.
+     */
+    public erro(status: number[], acao: AcaoErro, { exibirDialogo = true }: { exibirDialogo?: boolean } = {}): this {
+        const codigos = new Set<number>()
+        for (const codigo of status) {
+            if (codigo === httpStatus.naoAutenticado || codigo === httpStatus.erroInterno) {
+                throw new Error(`O status ${codigo} possui tratamento próprio.`)
+            }
+            if (codigos.has(codigo)) {
+                throw new Error("Não é permitida a definição múltipla de tratativas.")
+            }
+            this.validarAcaoUnica(this.acoesErro[codigo])
+            codigos.add(codigo)
+        }
+        for (const codigo of status) {
+            this.acoesErro[codigo] = { acao, exibirDialogo }
+        }
+        return this
+    }
+
+    /**
+     * Define uma ação padrão para status de erro sem ação específica, exceto 401 e 500.
+     */
+    public erros(acao: AcaoErro): this {
+        this.validarAcaoUnica(this.acaoErros)
+        this.acaoErros = acao
+        return this
+    }
+
+    /**
+     * Define a ação a ser executada após todas as tratativas.
+     */
+    public encerramento(acao: () => void | Promise<void>): this {
+        this.validarAcaoUnica(this.acaoEncerramento)
+        this.acaoEncerramento = acao
+        return this
     }
 
     public async executar(): Promise<void> {
@@ -77,92 +100,98 @@ class Resposta<TResposta = undefined> {
         }
 
         try {
-            this.resposta = await fetch(this.rota, init)
-        } catch (error) {
-            console.error(`Falha de comunicação em ${this.rota}: `, error)
-            await this.acaoFalhaComunicacao?.()
-            return
-        }
-
-        if (this.resposta.ok) {
-            const posssuiBody = this.resposta.body !== null
-            const ehJson = this.resposta.headers.get("Content-Type")?.includes("application/json") ?? false
-            if (posssuiBody && ehJson) {
-                this.corpoResposta = await this.resposta.json()
+            let resposta: Response
+            try {
+                resposta = await fetch(this.rota, init)
+            } catch (error) {
+                await this.tratarFalhaComunicacao(error)
+                return
             }
-            await this.acaoSucesso?.(this.corpoResposta)
-            return
-        }
 
-        if (this.resposta.status === httpStatus.naoAutenticado) {
-            window.location.replace("/")
-            return
-        }
-
-        if (this.resposta.status === httpStatus.erroInterno) {
-            const { message: mensagem } = await this.resposta.json() as { message: string }
-
-            if (this.acaoFalhaInterna) {
-                await this.acaoFalhaInterna(mensagem)
+            if (resposta.ok) {
+                await this.tratarRespostaOk(resposta)
+            } else if (resposta.status === httpStatus.naoAutenticado) {
+                await this.tratarNaoAutenticado()
+            } else if (resposta.status === httpStatus.erroInterno) {
+                await this.tratarErroInterno(resposta)
             } else {
-                console.error(`Falha interna em ${this.rota}:`, mensagem)
+                await this.tratarErrosEsperados(resposta)
             }
-            return
-        }
-
-        const acao = this.acoesErro[this.resposta.status] ?? this.acaoErros
-        if (acao) {
-            const erro = await this.resposta.json() as { message: string }
-            await acao(erro.message)
-            return
+        } finally {
+            await this.acaoEncerramento?.()
         }
     }
 
-    private acaoSucesso?: AcaoSucesso<TResposta>
-    /**
-     * Definie uma ação para qualquer sucesso.
-     */
-    public sucesso(acao: AcaoSucesso<TResposta>): this {
-        this.acaoSucesso = acao
-        return this
+    private validarAcaoUnica<T>(acao: T | undefined): void {
+        if (acao !== undefined) {
+            throw new Error("Não é permitida a definição múltipla de tratativas.")
+        }
     }
 
-    private acaoFalhaComunicacao?: () => void | Promise<void>
-    /**
-     * Define uma ação para o erro de falha de comunicação.
-     */
-    public falhaComunicacao(acao: () => void | Promise<void>): this {
-        this.acaoFalhaComunicacao = acao
-        return this
+    private async exibirMensagem(mensagem: string): Promise<void> {
+        if (this.apresentarMensagens) {
+            await this.dialogo.exibir({
+                mensagem,
+                corDialogo: "destrutivo",
+                ok: "Ok",
+                corOk: "primario",
+                bloquearDispensar: true
+            })
+        }
     }
 
-    private acaoFalhaInterna?: AcaoErro
-    /** Recebe a mensagem do servidor em caso de erro HTTP 500. */
-    public falhaInterna(acao: AcaoErro): this {
-        this.acaoFalhaInterna = acao
-        return this
+    private possuiJson(resposta: Response): boolean {
+        const possuiBody = resposta.body !== null
+        const ehJson = resposta.headers.get("Content-Type")?.includes("application/json") ?? false
+        return possuiBody && ehJson
     }
 
-    private acoesErro: Partial<Record<number, AcaoErro>> = {}
-    /**
-     * Define uma ação para um ou mais tipo de erro esperado.
-     */
-    public erro(status: StatusErro[], acao: AcaoErro): this {
-        status.forEach(codigo => this.acoesErro[codigo] = acao)
-        return this
+    private async tratarRespostaOk(resposta: Response): Promise<void> {
+        let corpoResposta: TResposta | undefined
+        if (this.possuiJson(resposta)) {
+            corpoResposta = await resposta.json() as TResposta
+        }
+        await this.acaoSucesso?.(corpoResposta)
     }
 
-    private acaoErros?: AcaoErro    
-    /**
-     * Define uma ação padrão para qualquer tipo de erro esperado.
-     */
-    public erros(acao: AcaoErro): this {
-        this.acaoErros = acao
-        return this
+    private async tratarFalhaComunicacao(error: unknown): Promise<void> {
+        console.error(`Falha de comunicação em ${this.rota}: `, error)
+        await this.exibirMensagem("Não foi possível confirmar o resultado da operação.<br>Verifique sua conexão.")
+        await this.acaoFalhaComunicacao?.()
+    }
+
+    private async tratarNaoAutenticado(): Promise<void> {
+        await this.exibirMensagem("Sua sessão expirou.<br>Entre novamente para continuar.")
+        window.location.replace(Rotas.entrada)
+    }
+
+    private async lerErro(resposta: Response): Promise<ErroHttp> {
+        const generico = { message: "Ocorreu um erro ao processar a solicitação." }
+        if (!this.possuiJson(resposta)) return generico
+
+        try {
+            const erro = await resposta.json() as ErroHttp
+            return typeof erro?.message === "string" && erro.message.trim() ? erro : generico
+        } catch {
+            return generico
+        }
+    }
+
+    private async tratarErroInterno(resposta: Response): Promise<void> {
+        const erro = await this.lerErro(resposta)
+        console.error(`Falha interna em ${this.rota}:`, erro.message)
+        await this.exibirMensagem(erro.message)
+        await this.acaoFalhaInterna?.(erro)
+    }
+
+    private async tratarErrosEsperados(resposta: Response): Promise<void> {
+        const erro = await this.lerErro(resposta)
+        const tratamento = this.acoesErro[resposta.status]
+        if (tratamento?.exibirDialogo !== false) {
+            await this.exibirMensagem(erro.message)
+        }
+
+        const acao = tratamento?.acao ?? this.acaoErros
+        await acao?.(erro)
     }
 }
-
-export function requisicao<TResposta = undefined>(rota: Rota, metodo: Method = "GET", corpo?: object): Resposta<TResposta> {
-    return new Resposta<TResposta>(rota, metodo, corpo)
-}
-

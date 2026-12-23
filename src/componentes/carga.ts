@@ -37,7 +37,7 @@ export async function iniciarPagina(main: () => Promise<void>, caminhoNovaTentat
     await carga.carregamento
 
     try {
-        const resultadoMain = await main()
+        await main()
         carga.exibirPagina()
     } catch (error) {
         console.error(error)

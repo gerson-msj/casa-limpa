@@ -2,7 +2,7 @@ import { ehUuidV7 } from "../../dados"
 import { headersSemCache, removerCookie } from "../../servicos/http.server.service"
 import { obterSessaoPorId } from "./sessao.repository"
 import { encerrarSessao } from "./sessao.server.service"
-import { httpStatus } from "../../servicos/http.status"
+import { httpStatus } from "../../servicos/http.contracts"
 
 export type sessaoResponse = {
     autenticado: boolean

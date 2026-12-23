@@ -1,15 +1,46 @@
-type Construtores = Record<string, typeof HTMLElement>
-type Elementos<T extends Construtores> = {
+import type { Dialogo } from "../componentes/dialogo"
+import type { Rota } from "../rotas"
+import { Resposta, type Method } from "../servicos/http.client.service"
+
+/**
+ * Tipo da relação contendo os construtores dos elementos,
+ * identificados pelo Id.
+ */
+type CtorElementos = Record<string, typeof HTMLElement>
+
+/**
+ * Tipo da relação constendo as instâncias dos elementos,
+ * identificados pelo Id.
+ */
+type Elementos<T extends CtorElementos> = {
     [K in keyof T]: InstanceType<T[K]>
 }
 
-export default abstract class ManipuladorPagina<T extends Construtores> {
+/**
+ * Manipulador de páginas.
+ * 
+ * Fornece acesso aos elementos da página e a requisições HTTP.
+ * 
+ * Informe o tipo da relação de contrutores de elementos da página.
+ */
+export default abstract class ManipuladorPagina<T extends CtorElementos> {
 
     protected readonly elementos: Elementos<T>
 
-    constructor(tiposElementos: T) {
+    /**
+     * Realiza a busca das instâncias dos elementos na página,
+     * de acordo com a relação de elementos informada.
+     * 
+     * Disponibiliza os elementos em this.elementos.
+     * @param dialogo Instância do Dialogo.
+     * @param construtoresElementos Relação de construtores dos elementos.
+     */
+    constructor(
+        protected readonly dialogo: Dialogo,
+        construtoresElementos: T
+    ) {
         this.elementos = Object.fromEntries(
-            Object.entries(tiposElementos).map(([id, tipo]) => {
+            Object.entries(construtoresElementos).map(([id, tipo]) => {
                 const el = document.getElementById(id)
 
                 if (!(el instanceof tipo)) {
@@ -21,6 +52,21 @@ export default abstract class ManipuladorPagina<T extends Construtores> {
                 return [id, el]
             })
         ) as Elementos<T>
+    }
+
+    protected requisicao<TResposta = undefined>(
+        rota: Rota,
+        metodo: Method = "GET",
+        corpo?: object,
+        apresentarMensagens: boolean = true
+    ): Resposta<TResposta> {
+        return new Resposta<TResposta>(
+            this.dialogo,
+            rota,
+            metodo,
+            corpo,
+            apresentarMensagens
+        )
     }
 
 }

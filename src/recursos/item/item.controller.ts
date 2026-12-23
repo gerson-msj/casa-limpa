@@ -1,6 +1,6 @@
 import { normalizarEspacos } from "../../servicos/html.service"
 import { lerJson, respostaErro, type AcaoHttpAutenticada } from "../../servicos/http.server.service"
-import { httpStatus } from "../../servicos/http.status"
+import { httpStatus } from "../../servicos/http.contracts"
 import { type ModeloInclusaoItem, type PedidoInclusaoItem } from "../home/home"
 import { incluirItem, obterItemPorNomeNormalizado } from "./item.repository"
 
@@ -14,7 +14,7 @@ export const postItem: AcaoHttpAutenticada = async (idUsuario, request) => {
             ? httpStatus.requisicaoInvalida
             : httpStatus.conflito
 
-        return respostaErro(resultadoInclusao.mensagem, status)
+        return respostaErro({ message: resultadoInclusao.mensagem }, status)
     }
 
     return new Response(null, { status: httpStatus.semConteudo })

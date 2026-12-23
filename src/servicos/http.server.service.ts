@@ -1,6 +1,6 @@
 import { ehUuidV7, type Sessao } from "../dados"
 import { obterIdUsuarioPorSessao } from "../recursos/sessao/sessao.repository"
-import { httpStatus } from "./http.status"
+import { httpStatus, type ErroHttp } from "./http.contracts"
 
 export type AcaoHttp = (request: Bun.BunRequest) => Promise<Response>
 
@@ -25,9 +25,8 @@ export async function lerJson<T extends object>(request: Request): Promise<T> {
     return dados as T
 }
 
-export function respostaErro(message: string, status: number, headers?: HeadersInit): Response {
-    const erro = new Error(message)
-    return Response.json({ name: erro.name, message: erro.message }, { status, headers })
+export function respostaErro(erro: ErroHttp, status: number, headers?: HeadersInit): Response {
+    return Response.json(erro, { status, headers })
 }
 
 export function criarCookie(request: Bun.BunRequest, sessao: Sessao): void {
@@ -54,7 +53,7 @@ export function acao(executar: AcaoHttp, mensagemErro = "Não foi possível conc
             return await executar(request)
         } catch (error) {
             console.error(error)
-            return respostaErro(mensagemErro, httpStatus.erroInterno, headersSemCache)
+            return respostaErro({ message: mensagemErro }, httpStatus.erroInterno, headersSemCache)
         }
     }
 }
@@ -65,14 +64,14 @@ export function acaoAutenticada(executar: AcaoHttpAutenticada, mensagemErro?: st
 
         if (!idSessao || !ehUuidV7(idSessao)) {
             removerCookie(request)
-            return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
+            return respostaErro({ message: "Sessão inválida" }, httpStatus.naoAutenticado)
         }
 
         const idUsuario = await obterIdUsuarioPorSessao(idSessao)
 
         if (!idUsuario) {
             removerCookie(request)
-            return respostaErro("Sessão inválida", httpStatus.naoAutenticado)
+            return respostaErro({ message: "Sessão inválida" }, httpStatus.naoAutenticado)
         }
 
         return executar(idUsuario, request)

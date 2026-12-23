@@ -1,27 +1,28 @@
 import type { Sessao } from "../../dados";
-import { criarCookie, lerJson } from "../../servicos/http.server.service";
-import { httpStatus } from "../../servicos/http.status";
+import { criarCookie, lerJson, respostaErro, type AcaoHttp } from "../../servicos/http.server.service";
+import { httpStatus, type ErroHttp } from "../../servicos/http.contracts";
 import { abrirSessao } from "../sessao/sessao.server.service";
 import { obterUsuarioPorNomeUsuario } from "../usuario/usuario.repository";
-import { type ModeloEntrada, type PedidoEntrada, type RespostaEntrada } from "./entrada";
+import type { ModeloEntrada, PedidoEntrada } from "./entrada";
 
-export async function postEntrada(request: Bun.BunRequest): Promise<Response> {
-
+export const postEntrada: AcaoHttp = async (request) => {
     const { modelo } = await lerJson<PedidoEntrada>(request)
+    const resultado = await realizarEntrada(modelo)
 
-    const { sessao, erro } = await realizarEntrada(modelo)
-
-    if (erro) {
-        const resposta: RespostaEntrada = { erro: erro }
-        return Response.json(resposta, { status: httpStatus.requisicaoInvalida })
+    if ("erro" in resultado) {
+        return respostaErro(resultado.erro, httpStatus.requisicaoInvalida)
     }
 
-    criarCookie(request, sessao!)
+    criarCookie(request, resultado.sessao)
     return new Response(null, { status: httpStatus.semConteudo })
 }
 
-async function realizarEntrada(modelo: ModeloEntrada): Promise<{ sessao?: Sessao, erro?: string }> {
-    const erro = "Nome de usuário ou senha inválidos."
+type ResultadoEntrada =
+    | { sessao: Sessao }
+    | { erro: ErroHttp }
+
+async function realizarEntrada(modelo: ModeloEntrada): Promise<ResultadoEntrada> {
+    const erro: ErroHttp = { message: "Nome de usuário ou senha inválidos." }
 
     if (modelo.nomeUsuario.trim() === "" || modelo.senha === "") return { erro }
 

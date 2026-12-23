@@ -2,8 +2,7 @@ import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
-import { fetchAutenticadoJson } from "../../servicos/http.client.service"
-import { httpStatus } from "../../servicos/http.status"
+import { httpStatus } from "../../servicos/http.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
 
@@ -51,39 +50,14 @@ const tiposInclusao = { ...tiposCamposInclusao, ...tiposControlesInclusao }
  */
 type campoInclusao = keyof typeof tiposCamposInclusao
 
-/** Tipos literais correspondentes aos identificadores dos controles. */
-type controleInclusao = keyof typeof tiposControlesInclusao
-
-/** União dos identificadores dos campos e controles. */
-type elementoInclusao = campoInclusao | controleInclusao
-
-/**
- * Mapeia os identificadores dos elementos aos respectivos tipos de instância HTML.
- *
- * Operações realizadas:
- * - [K in elemento]: define uma propriedade para cada identificador de elemento.
- * - typeof tiposElementos: obtém o tipo do objeto que contém os construtores.
- * - (typeof tiposElementos)[K]: obtém o tipo do construtor associado à chave K.
- * - InstanceType: extrai o tipo da instância desse construtor.
- *
- * Exemplo para K = "nomeItem":
- * (typeof tiposElementos)["nomeItem"] → typeof HTMLInputElement
- * InstanceType<typeof HTMLInputElement> → HTMLInputElement
- *
- * Resultado: nomeItem: HTMLInputElement
- */
-type ElementosInclusao = {
-    [K in elementoInclusao]: InstanceType<(typeof tiposInclusao)[K]>
-}
-
 export type ModeloInclusaoItem = Record<campoInclusao, string>
 export type PedidoInclusaoItem = {
     modelo: ModeloInclusaoItem
 }
 
 class Inclusao extends ManipuladorPagina<typeof tiposInclusao> {
-    constructor() {
-        super(tiposInclusao);
+    constructor(dialogo: Dialogo) {
+        super(dialogo, tiposInclusao)
 
         this.elementos.exibirIncluirItem.addEventListener("click", () => this.exibirInclusao())
         this.elementos.formIncluir.addEventListener("reset", () => this.alternarExibicao())
@@ -108,31 +82,22 @@ class Inclusao extends ManipuladorPagina<typeof tiposInclusao> {
 
     private async incluir(event: SubmitEvent) {
         event.preventDefault()
-        try {
-            const resposta = await fetchAutenticadoJson<PedidoInclusaoItem>(Rotas.apiItem, { modelo: { nome: this.elementos.nome.value } })
-            if(resposta.ok){
-                /**
-                 * Alternar exibição
-                 * Atualizar a lista
-                 */
-            } else if(resposta.status === httpStatus.requisicaoInvalida || resposta.status === httpStatus.conflito) {
-                /**
-                 * Apresentar erro
-                 */
-            } else if (resposta.status === httpStatus.erroInterno) {
-                /**
-                 * Popup de nova tentativa e mensagem do servidor
-                 */
-            } else if (resposta.status === httpStatus.naoAutenticado){
-                /**
-                 * Popup com mensagem de erro.
-                 */
-            } else {
-                
-            }
-        } catch (error) {
+        const { nome, fieldsetIncluir, formIncluir } = this.elementos
+        if (fieldsetIncluir.disabled || nome.value.trim() === "") return
 
-        }
+        const pedido: PedidoInclusaoItem = { modelo: { nome: nome.value } }
+        fieldsetIncluir.disabled = true
+
+        await this.requisicao(Rotas.apiItem, "POST", pedido)
+            .sucesso(() => formIncluir.reset())
+            .erro([httpStatus.requisicaoInvalida, httpStatus.conflito], () => {
+                fieldsetIncluir.disabled = false
+                nome.focus()
+            })
+            .encerramento(() => {
+                fieldsetIncluir.disabled = false
+            })
+            .executar()
     }
 }
 
@@ -142,21 +107,11 @@ const tipos = {
     il07: HTMLImageElement
 }
 
-// type Elementos = {
-//     [k in keyof typeof tipos]: InstanceType<(typeof tipos)[k]>
-// }
-
 class Home extends ManipuladorPagina<typeof tipos> {
-
-    private dialogo: Dialogo
-    private inclusao: Inclusao
-
     constructor(dialogo: Dialogo) {
-        super(tipos)
-        this.dialogo = dialogo
-        this.inclusao = new Inclusao()
+        super(dialogo, tipos)
+        new Inclusao(this.dialogo)
     }
-
     public aguardarImagens() {
         return this.elementos.il07.decode()
     }

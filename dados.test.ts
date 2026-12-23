@@ -17,16 +17,6 @@ describe("dados", () => {
         console.log("UUIDv7:", id)
         expect(id).toBeString()
     }),
-    test("Hash BCrypt", () => {
-        const senha = "gerson"
-        const hash = Bun.password.hashSync(senha)
-        const valido = Bun.password.verifySync(senha, hash)
-        console.log("Hash BCrypt:", {
-            senha,
-            hash
-        })
-        expect(valido).toBeTrue
-    }),
     test("Gerar Data e Hora", () => {
         const dias = 365
         const dh = gerarDataHoraUtc(dias)

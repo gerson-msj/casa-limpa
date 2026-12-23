@@ -4,143 +4,101 @@ import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
 import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro"
 import { incluirSenha, Senha } from "../../componentes/senha"
 import { Rotas } from "../../rotas"
-import { headersJson } from "../../servicos/http.client.service"
-import { httpStatus } from "../../servicos/http.status"
+import ManipuladorPagina from "../manipulador-pagina"
+import { httpStatus } from "../../servicos/http.contracts"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
 
-const ids = ["nomeUsuario", "senha"] as const
-type campo = (typeof ids)[number]
-const campos = Object.fromEntries(ids.map(id => [id, id])) as { [c in campo]: c }
+const campos = {
+    nomeUsuario: HTMLInputElement,
+    senha: Senha
+}
+
+const controles = {
+    form: HTMLFormElement,
+    fieldset: HTMLFieldSetElement,
+    entrar: HTMLButtonElement,
+    il03: HTMLImageElement
+}
+
+const elementos = { ...campos, ...controles }
+type campo = keyof typeof campos
+const nomesCampos = Object.keys(campos) as campo[]
+
 export type ModeloEntrada = Record<campo, string>
 export type PedidoEntrada = { modelo: ModeloEntrada }
-export type RespostaEntrada = { erro?: string }
 
-class Pagina {
-
-    private dialogo: Dialogo
-    private senha: Senha
-    private mensagemErro: MensagemErro
-
-    private form!: HTMLFormElement
-    private fieldset!: HTMLFieldSetElement
-    private nomeUsuario!: HTMLInputElement
-    private entrar!: HTMLButtonElement
-
-    private il03!: HTMLImageElement
-
-    private get modelo(): ModeloEntrada {
-        return {
-            nomeUsuario: this.nomeUsuario.value,
-            senha: this.senha.value
-        }
-    }
-
+class Entrada extends ManipuladorPagina<typeof elementos> {
     constructor(
         dialogo: Dialogo,
-        senha: Senha,
-        mensagemErro: MensagemErro
+        private readonly mensagemErro: MensagemErro
     ) {
-        this.dialogo = dialogo
-        this.senha = senha
-        this.mensagemErro = mensagemErro
+        super(dialogo, elementos)
+        const { form } = this.elementos
+        this.atualizarEstadoBotaoEntrar()
 
-        this.form = document.querySelector("form")!
-        this.fieldset = this.form.querySelector("fieldset")!
-        this.nomeUsuario = document.querySelector(`#${campos.nomeUsuario}`)!
-        this.entrar = document.querySelector("#entrar")!
-        this.il03 = document.querySelector("#il-03")!
-
-        this.definirComportamento()
+        form.addEventListener("submit", ev => this.realizarEntrada(ev))
+        const aoEditar = () => {
+            this.atualizarEstadoBotaoEntrar()
+            this.mensagemErro.removerErros()
+        }
+        for (const nome of nomesCampos) {
+            this.elementos[nome].addEventListener("input", aoEditar)
+        }
     }
 
-    private definirComportamento() {
-        this.entrar.disabled = true
-
-        this.form.addEventListener("submit", (ev) => {
-            this.enviarForm(ev)
-        })
-
-        this.nomeUsuario.addEventListener("input", () => {
-            this.visibilidadeEntrar()
-            this.mensagemErro.removerErros()
-        })
-
-        this.senha.addEventListener("input", () => {
-            this.visibilidadeEntrar()
-            this.mensagemErro.removerErros()
-        })
+    private get modelo(): ModeloEntrada {
+        return Object.fromEntries(
+            nomesCampos.map(nome => [nome, this.elementos[nome].value])
+        ) as ModeloEntrada
     }
 
-    private async enviarForm(ev: SubmitEvent) {
+    private atualizarEstadoBotaoEntrar(): void {
+        const { entrar, fieldset } = this.elementos
+        entrar.disabled = fieldset.disabled || nomesCampos.some(nome => !this.elementos[nome].value)
+    }
+
+    public aguardarImagem() {
+        return this.elementos.il03.decode()
+    }
+
+    private async realizarEntrada(ev: SubmitEvent): Promise<void> {
         ev.preventDefault()
-        if (!this.entrar.disabled && !this.fieldset.disabled) {
-            this.form.inert = true
-            this.fieldset.disabled = true
-            try {
-                this.visibilidadeEntrar()
-                this.mensagemErro.removerErros()
-                await this.realizarEntrada()
-            } finally {
-                this.fieldset.disabled = false
-                this.form.inert = false
-                this.visibilidadeEntrar()
-            }
-        }
-    }
+        const { entrar, fieldset, form } = this.elementos
+        if (entrar.disabled || fieldset.disabled) return
 
-    private visibilidadeEntrar() {
-        this.entrar.disabled = this.fieldset.disabled
-            || !this.nomeUsuario.value
-            || !this.senha.value
-    }
+        const pedido: PedidoEntrada = { modelo: this.modelo }
 
-    public async aguardarImagem() {
-        await this.il03.decode()
-    }
+        this.mensagemErro.removerErros()
+        form.inert = true
+        fieldset.disabled = true
+        this.atualizarEstadoBotaoEntrar()
 
-    private async realizarEntrada() {
-        try {
-            const pedido: PedidoEntrada = { modelo: this.modelo }
-            const resposta = await fetch(Rotas.apiEntrada, {
-                method: "POST",
-                headers: headersJson,
-                body: JSON.stringify(pedido)
+        await this.requisicao(Rotas.apiEntrada, "POST", pedido)
+            .sucesso(() => window.location.replace(Rotas.home))
+            .erro([httpStatus.requisicaoInvalida], erro => {
+                this.mensagemErro.incluirErroMensagem(erro.message)
+            }, { exibirDialogo: false })
+            .encerramento(() => {
+                fieldset.disabled = false
+                form.inert = false
+                this.atualizarEstadoBotaoEntrar()
             })
-
-            if (resposta.status == httpStatus.semConteudo) {
-                window.location.replace(Rotas.home)
-                return
-            }
-
-            if (resposta.status == httpStatus.requisicaoInvalida) {
-                const { erro } = await resposta.json() as RespostaEntrada
-                this.mensagemErro.incluirErroMensagem(erro)
-                return
-            }
-
-            throw new Error(`Resposta inesperada na entrada: ${resposta.status}`);
-        } catch (error) {
-            console.error(error)
-            await this.dialogo.exibir({
-                mensagem: "Não foi possível confirmar o resultado da operação.",
-                ok: "Ok"
-            })
-        }
+            .executar()
     }
-
 }
 
 await iniciarPagina(async () => {
     await validarSessaoCliente("livre")
 
-    const [_cabecalho, dialogo, senha, mensagemErro] = await Promise.all([
+    const [_cabecalho, dialogo, _senha, mensagemErro] = await Promise.all([
         incluirCabecalho(),
         incluirDialogo(),
         incluirSenha(),
         incluirMensagemErro()
     ])
 
-    const pagina = new Pagina(dialogo, senha, mensagemErro)
+    const pagina = new Entrada(dialogo, mensagemErro)
+    await pagina.aguardarImagem()
 
 }, Rotas.entrada)
 

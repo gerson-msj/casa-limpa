@@ -18,3 +18,8 @@ export const httpStatus = {
     /** Internal Server Error: 500 */
     erroInterno: 500
 }
+
+export type ErroHttp = {
+    message: string
+    details?: Partial<Record<string, string[]>>
+}

@@ -1,6 +1,6 @@
-import type { CadastroModel, ErroCadastro } from "./cadastro.contracts";
+import type { ErroCadastro, ModeloCadastro } from "./cadastro";
 
-export function validarCadastro(cadastro: CadastroModel): ErroCadastro | undefined {
+export function validarCadastro(cadastro: ModeloCadastro): ErroCadastro | undefined {
 
     const { nomeUsuario, senha, confirmacaoSenha } = cadastro
     const validacao: ErroCadastro = {}

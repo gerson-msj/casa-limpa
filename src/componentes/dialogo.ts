@@ -49,9 +49,11 @@ export class Dialogo extends Componente {
         })
     }
 
-    public async exibir(config: DialogoConfig): Promise<ResultadoDialogo | undefined> {
+    public async exibir(config: DialogoConfig): Promise<ResultadoDialogo> {
         await this.carregamento
-        if (this.promiseDialog) return
+        if (this.promiseDialog) {
+            throw new Error("Já existe um diálogo aberto.")
+        }
 
         this.configurarBackdrop(config.bloquearDispensar)
         this.configurarTitulo(config.titulo)
