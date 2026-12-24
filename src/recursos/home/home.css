@@ -3,40 +3,61 @@
     grid-template-columns: 1fr;
     width: 100%;
     max-width: var(--largura-maxima);
+
+    >h1 {
+        margin-inline: 12px;
+        margin-block: 15px;
+    }
 }
 
 .conteudo {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    min-height: 325px;
 }
 
-.col2 {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.conteudo:has(> .bloco-ilustracao[hidden]) {
+    grid-template-columns: 1fr;
+    min-height: auto;
 }
 
-div:has(> img) {
+.bloco-ilustracao:not([hidden]) {
     display: flex;
-    justify-content: center;
+    justify-content: right;
     align-items: center;
-    padding-inline: 30px;
 }
 
-.col2 {
+.bloco-principal {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 15px;
+}
 
-    h2 {
+.convite:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h2,
+    p {
         margin: 0;
     }
 }
 
+.listagem {
+    background-color: azure;
+}
+
+.inclusao {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
 .ilustracao {
-    max-width: 500px;
-    min-width: 300px;
+    max-width: 450px;
 }
 
 .transicao {
@@ -51,7 +72,7 @@ div:has(> img) {
 
 .form-incluir {
     width: calc(100% - 20px);
-    max-width: 500px;
+    max-width: 450px;
 }
 
 .form-incluir-campos {
@@ -73,16 +94,27 @@ div:has(> img) {
 
     .conteudo {
         grid-template-columns: 1fr;
-        justify-content: center;
         gap: 20px;
     }
 
-    div:has(> h2) {
+    .bloco-ilustracao:not([hidden]) {
+        justify-content: center;
+    }
+
+    .convite,
+    .inclusao {
         align-items: center;
     }
 
-    .ilustracao {
-        max-width: 450px;
+    .convite {
+        text-align: center;
+    }
+
+}
+
+@media (width >= 600px) {
+    .listagem:not([hidden]) + .inclusao {
+        align-items: end;
     }
 }
 

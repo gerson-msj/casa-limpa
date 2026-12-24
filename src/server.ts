@@ -13,6 +13,8 @@ const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
     port: Number(Bun.env.PORT ?? 3000),
     routes: {
+        //"/favicon.ico": () => new Response(Bun.file("./src/ativos/icones/favicon.svg"), { headers: { "Content-Type": "image/svg+xml" } }),
+
         // Sessão
         [Rotas.apiSessao]: {
             GET: acao(consultarSessao, "Não foi possível consultar a sessão."),
@@ -40,9 +42,9 @@ const server: Bun.Server<unknown> = Bun.serve({
         [Rotas.home]: home,
 
         // Item
-        [Rotas.apiItem]: { 
+        [Rotas.apiItem]: {
             GET: acaoAutenticada(getItens, "Não foi possível localizar seus itens."),
-            POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.") 
+            POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.")
         }
     }
 })

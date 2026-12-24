@@ -9,7 +9,12 @@ import { HomeInclusao } from "./home.inclusao"
 
 
 const tipos = {
-    il07: HTMLImageElement
+    il07: HTMLImageElement,
+    simular: HTMLButtonElement,
+    ilustracao: HTMLDivElement,
+    convite: HTMLDivElement,
+    listagem: HTMLDivElement,
+    inclusao: HTMLDivElement
 }
 
 class Home extends ManipuladorPagina<typeof tipos> {
@@ -17,6 +22,12 @@ class Home extends ManipuladorPagina<typeof tipos> {
         super(dialogo, tipos)
         new HomeInclusao(this.dialogo)
             .aoIncluir(() => this.consultarItens())
+
+        this.elementos.simular.addEventListener("click", () => {
+            this.elementos.ilustracao.hidden = !this.elementos.ilustracao.hidden
+            this.elementos.convite.hidden = !this.elementos.convite.hidden
+            this.elementos.listagem.hidden = !this.elementos.listagem.hidden
+        })
     }
 
     public aguardarImagens() {
