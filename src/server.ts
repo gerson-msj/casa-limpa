@@ -7,7 +7,7 @@ import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
 import { consultarSessao, removerSessao } from "./recursos/sessao/sessao.controller"
 import { acao, acaoAutenticada, exporDiretorioAtivo } from "./servicos/http.server.service"
-import { postItem } from "./recursos/item/item.controller"
+import { getItens, postItem } from "./recursos/item/item.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
@@ -40,8 +40,10 @@ const server: Bun.Server<unknown> = Bun.serve({
         [Rotas.home]: home,
 
         // Item
-        [Rotas.apiItem]: { POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.") }
-
+        [Rotas.apiItem]: { 
+            GET: acaoAutenticada(getItens, "Não foi possível localizar seus itens."),
+            POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.") 
+        }
     }
 })
 

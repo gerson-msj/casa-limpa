@@ -2,6 +2,7 @@ import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
+import type { RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
 import { HomeInclusao } from "./home.inclusao"
@@ -15,9 +16,19 @@ class Home extends ManipuladorPagina<typeof tipos> {
     constructor(dialogo: Dialogo) {
         super(dialogo, tipos)
         new HomeInclusao(this.dialogo)
+            .aoIncluir(() => this.consultarItens())
     }
+
     public aguardarImagens() {
         return this.elementos.il07.decode()
+    }
+
+    public async consultarItens() {
+        await this.requisicao<RespostaListarItens>(Rotas.apiItem, "GET")
+            .sucesso((resposta) => {
+                console.log("Resposta: ", resposta?.itens)
+            })
+            .executar()
     }
 }
 
@@ -32,6 +43,7 @@ await iniciarPagina(async () => {
     cabecalho.permitirSaida(dialogo)
     const home = new Home(dialogo)
     await home.aguardarImagens()
+    await home.consultarItens()
 
 }, Rotas.home)
 

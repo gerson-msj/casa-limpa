@@ -28,6 +28,17 @@ export async function incluirItem(idUsuario: string, nome: string): Promise<stri
     return id
 }
 
+export async function obterItens(idUsuario: string): Promise<Item[]> {
+    const rs = await db.execute(
+        `SELECT Id, Nome, NomeNormalizado, IdUsuario
+         FROM Itens
+         WHERE IdUsuario = :idUsuario`,
+        { idUsuario }
+    )
+
+    return rs.rows.map(map).filter(item => item !== undefined)
+}
+
 function map(row: Row | undefined): Item | undefined {
     if (!row) {
         return undefined

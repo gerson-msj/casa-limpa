@@ -52,6 +52,10 @@ export type PedidoInclusaoItem = {
 }
 
 export class HomeInclusao extends ManipuladorPagina<typeof tiposInclusao> {
+    
+    private acaoInclusao?: () => void | Promise<void>
+    
+    
     constructor(dialogo: Dialogo) {
         super(dialogo, tiposInclusao)
 
@@ -100,6 +104,11 @@ export class HomeInclusao extends ManipuladorPagina<typeof tiposInclusao> {
         this.elementos.incluir.disabled = this.elementos.nome.value.trim() === ""
     }
 
+    public aoIncluir(acao: () => void | Promise<void>): this {
+        this.acaoInclusao = acao
+        return this
+    }
+
     private async incluir(event: SubmitEvent) {
         event.preventDefault()
         const { nome, fieldsetIncluir, formIncluir, erroIncluir } = this.elementos
@@ -110,9 +119,9 @@ export class HomeInclusao extends ManipuladorPagina<typeof tiposInclusao> {
         let focarNome = false
 
         await this.requisicao(Rotas.apiItem, "POST", pedido)
-            .sucesso(() => {
+            .sucesso(async () => {
+                await this.acaoInclusao?.()
                 formIncluir.reset()
-                // atualizar a lista
             })
             .erro([httpStatus.requisicaoInvalida, httpStatus.conflito], (erro) => {
                 erroIncluir.innerText = `- ${erro.message}`

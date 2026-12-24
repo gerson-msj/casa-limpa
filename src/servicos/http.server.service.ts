@@ -15,6 +15,10 @@ export const headersSemCache = {
     "Cache-Control": "no-store"
 }
 
+export const headersJson = {
+    "Content-Type": "application/json"
+}
+
 export async function lerJson<T extends object>(request: Request): Promise<T> {
     const dados: unknown = await request.json()
 
