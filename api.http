@@ -1,0 +1,31 @@
+### postCadastro
+POST {{host}}/cadastro
+Content-Type: {{contentType}}
+
+{
+    "modeloCadastro": {
+        "nomeUsuario": "usuario",
+        "senha": "usuario",
+        "confirmacaoSenha": "usuario"
+    }
+}
+
+### postEntrada
+POST {{host}}/entrada
+Content-Type: {{contentType}}
+
+{
+    "modelo": {
+        "nomeUsuario": "usuario",
+        "senha": "usuario"
+    }
+}
+
+### getSessao
+GET {{host}}/sessao
+
+### deleteSessao
+DELETE {{host}}/sessao
+
+### getItens
+GET {{host}}/item

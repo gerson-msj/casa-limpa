@@ -1,0 +1,9 @@
+{
+    "rest-client.environmentVariables": {
+        "$shared": {
+            "host": "http://localhost:3000/api",
+            "contentType": "Application/json",
+        }
+    },
+    "rest-client.rememberCookiesForSubsequentRequests": true
+}

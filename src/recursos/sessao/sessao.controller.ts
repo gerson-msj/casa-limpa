@@ -8,7 +8,7 @@ export type sessaoResponse = {
     autenticado: boolean
 }
 
-export async function consultarSessao(request: Bun.BunRequest): Promise<Response> {
+export async function getSessao(request: Bun.BunRequest): Promise<Response> {
     let autenticado = false;
     const valor = request.cookies.get("sessao");
 
@@ -25,7 +25,7 @@ export async function consultarSessao(request: Bun.BunRequest): Promise<Response
     });
 }
 
-export async function removerSessao(request: Bun.BunRequest): Promise<Response> {
+export async function deleteSessao(request: Bun.BunRequest): Promise<Response> {
     await encerrarSessao(request.cookies.get("sessao"))
     removerCookie(request)
     return new Response(null, { status: httpStatus.semConteudo, headers: headersSemCache })

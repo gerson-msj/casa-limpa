@@ -5,7 +5,7 @@ import entrada from "./recursos/entrada/entrada.html"
 import home from "./recursos/home/home.html"
 import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
-import { consultarSessao, removerSessao } from "./recursos/sessao/sessao.controller"
+import { getSessao, deleteSessao } from "./recursos/sessao/sessao.controller"
 import { acao, acaoAutenticada, exporDiretorioAtivo } from "./servicos/http.server.service"
 import { getItens, postItem } from "./recursos/item/item.controller"
 
@@ -13,18 +13,18 @@ const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
     port: Number(Bun.env.PORT ?? 3000),
     routes: {
-        // Sessão
-        [Rotas.apiSessao]: {
-            GET: acao(consultarSessao, "Não foi possível consultar a sessão."),
-            DELETE: acao(removerSessao)
-        },
-
         // Fragmentos
         ...exporDiretorioAtivo("fragmentos"),
-
+        
         // Estilos
         ...exporDiretorioAtivo("estilos"),
-
+        
+        // Sessão
+        [Rotas.apiSessao]: {
+            GET: acao(getSessao, "Não foi possível consultar a sessão."),
+            DELETE: acao(deleteSessao)
+        },
+        
         // Apresentação
         [Rotas.apresentacao]: apresentacao,
 
