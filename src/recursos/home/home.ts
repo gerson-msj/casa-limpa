@@ -2,32 +2,24 @@ import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
-import type { RespostaListarItens } from "../item/item.contracts"
+import type { ModeloItem, RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
 import { HomeInclusao } from "./home.inclusao"
 
 
 const tipos = {
-    il07: HTMLImageElement,
-    simular: HTMLButtonElement,
-    ilustracao: HTMLDivElement,
-    convite: HTMLDivElement,
-    listagem: HTMLDivElement,
-    inclusao: HTMLDivElement
+    il07: HTMLImageElement
 }
 
 class Home extends ManipuladorPagina<typeof tipos> {
+    
+    private itens: ModeloItem[] = []
+        
     constructor(dialogo: Dialogo) {
         super(dialogo, tipos)
         new HomeInclusao(this.dialogo)
             .aoIncluir(() => this.consultarItens())
-
-        this.elementos.simular.addEventListener("click", () => {
-            this.elementos.ilustracao.hidden = !this.elementos.ilustracao.hidden
-            this.elementos.convite.hidden = !this.elementos.convite.hidden
-            this.elementos.listagem.hidden = !this.elementos.listagem.hidden
-        })
     }
 
     public aguardarImagens() {
@@ -35,12 +27,27 @@ class Home extends ManipuladorPagina<typeof tipos> {
     }
 
     public async consultarItens() {
+        
+
+        // Obter Itens
+        this.itens = []
         await this.requisicao<RespostaListarItens>(Rotas.apiItem, "GET")
             .sucesso((resposta) => {
-                console.log("Resposta: ", resposta?.itens)
+                this.itens = resposta?.itens ?? []
+            })
+            .encerramento(() => {
+                // Apresentar
             })
             .executar()
     }
+
+    public async apresentarItens() {
+        if(this.itens.length === 0){
+            
+        }
+    }
+
+
 }
 
 await iniciarPagina(async () => {
