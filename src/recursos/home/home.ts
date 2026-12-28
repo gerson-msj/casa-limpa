@@ -13,17 +13,22 @@ const tipos = {
     ilustracao: HTMLDivElement,
     convite: HTMLDivElement,
     listagem: HTMLDivElement,
-    inclusao: HTMLDivElement
+    inclusao: HTMLDivElement,
+    templateCardItem: HTMLTemplateElement
 }
 
 class Home extends ManipuladorPagina<typeof tipos> {
-    
+
+    /** Pode se tornar desnecessário. */
     private itens: ModeloItem[] = []
-        
+
+    private cardItens!: cardItens
+
     constructor(dialogo: Dialogo) {
         super(dialogo, tipos)
         new HomeInclusao(this.dialogo)
             .aoIncluir(() => this.consultarItens())
+        this.cardItens = new cardItens(this.elementos.templateCardItem, this.elementos.listagem);
     }
 
     public aguardarImagens() {
@@ -34,6 +39,7 @@ class Home extends ManipuladorPagina<typeof tipos> {
         await this.requisicao<RespostaListarItens>(Rotas.apiItem, "GET")
             .sucesso((resposta) => {
                 this.itens = resposta?.itens ?? []
+                this.cardItens.definirItens(resposta?.itens ?? [])
             })
             .encerramento(() => {
                 this.definirApresentacao()
@@ -47,6 +53,56 @@ class Home extends ManipuladorPagina<typeof tipos> {
         ilustracao.hidden = possuiItens
         convite.hidden = possuiItens
         listagem.hidden = !possuiItens
+    }
+}
+
+class cardItens {
+
+    private cards: CardItem[] = []
+
+    constructor(
+        private readonly templateCardItem: HTMLTemplateElement,
+        private readonly listagem: HTMLDivElement
+    ) {
+        this.listagem.replaceChildren()
+    }
+
+    public definirItens(itens: ModeloItem[]) {
+        this.cards = itens.map(item => new CardItem(this.templateCardItem, item))
+        this.apresentarItens()
+    }
+
+    public apresentarItens() {
+        this.listagem.replaceChildren(...this.cards.map(card => card.elemento))
+    }
+}
+
+class CardItem {
+
+    public readonly elemento: HTMLElement
+    private titulo: HTMLHeadingElement
+    private gerenciar: HTMLButtonElement
+    private estadoIcone: HTMLSpanElement
+    private estadoTexto: HTMLSpanElement
+
+    constructor(
+        templateCardItem: HTMLTemplateElement,
+        public readonly item: ModeloItem
+    ) {
+        const fragmento = templateCardItem.content.cloneNode(true) as DocumentFragment
+        this.elemento = fragmento.querySelector("article")!
+
+        this.titulo = this.elemento.querySelector('[data-item="titulo"]')!
+        this.gerenciar = this.elemento.querySelector('[data-item="gerenciar"]')!
+        this.estadoIcone = this.elemento.querySelector('[data-item="estadoIcone"]')!
+        this.estadoTexto = this.elemento.querySelector('[data-item="estadoTexto"]')!
+
+        this.configurarElemento()
+    }
+
+    private configurarElemento() {
+        this.titulo.replaceChildren(this.item.nome)
+        this.estadoTexto.replaceChildren("Sem registros")
     }
 }
 

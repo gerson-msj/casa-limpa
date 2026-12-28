@@ -19,6 +19,8 @@
     --cor-texto: #303a33;
     --cor-texto-complementar: #58645b;
     --cor-identidade: #496b52;
+    --cor-identidade-suave: oklch(from var(--cor-identidade) calc(l * 1.35) calc(c * 0.80) h);
+    --cor-identidade-hover: oklch(from var(--cor-identidade) calc(l * 0.80) c h);
     --cor-fundo-suave: #e4ede0;
     --cor-divisoria: #d9dfd5;
     --cor-contorno: #7c897d;

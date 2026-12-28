@@ -32,19 +32,18 @@
                         </div>
 
                         <div class="listagem transicao" id="listagem" hidden>
-                            <article class="item">
+                            <article data-item="cardItem" class="item">
                                 <div class="item-titulo">
-                                    <h4>Nome do item</h4>
-                                    <button type="button">
+                                    <h4 data-item="titulo">Nome do item</h4>
+                                    <button data-item="gerenciar transicao type="button">
                                         <span class="icone gerenciar-item" aria-hidden="true"></span>
                                     </button>
                                 </div>
 
-                                <p class="item-estado">
-                                    <span class="icone sem-registros" aria-hidden="true"></span>
-                                    Estado
+                                <p data-item="estado" class="item-estado">
+                                    <span data-item="estadoIcone" class="icone sem-registros" aria-hidden="true"></span>
+                                    <span data-item="estadoTexto">Estado</span>
                                 </p>
-
                             </article>
                         </div>
 
@@ -83,6 +82,22 @@
             </div>
         </main>
     </carga-casa>
+
+    <template id="templateCardItem">
+        <article class="item">
+            <div class="item-titulo">
+                <h4 data-item="titulo">Nome do item</h4>
+                <button data-item="gerenciar" type="button">
+                    <span class="icone gerenciar-item" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <p data-item="estado" class="item-estado">
+                <span data-item="estadoIcone" class="icone sem-registros" aria-hidden="true"></span>
+                <span data-item="estadoTexto">Estado</span>
+            </p>
+        </article>
+    </template>
 
     <script type="module" src="./home.ts"></script>
 </body>

@@ -46,8 +46,26 @@
     }
 }
 
-.listagem {
-    
+.listagem:not([hidden]) {
+    --largura-minima: min(250px, 100%);
+    --maximo-colunas: 4;
+
+    @media (width < 600px) {
+        --maximo-colunas: 1;
+    }
+
+    --espacamento: 15px;
+
+    --total-espacamentos: calc((var(--maximo-colunas) - 1) * var(--espacamento));
+
+    --largura-coluna: calc((100% - var(--total-espacamentos)) / var(--maximo-colunas));
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+        minmax(max(var(--largura-minima), var(--largura-coluna)), 1fr));
+    gap: var(--espacamento);
+
+
 }
 
 .inclusao {
@@ -88,6 +106,7 @@
 }
 
 @media (width < 600px) {
+
     h1 {
         text-align: center;
     }
@@ -110,10 +129,12 @@
         text-align: center;
     }
 
+
+
 }
 
-@media (width >= 600px) {
-    .listagem:not([hidden]) + .inclusao {
+@media (width >=600px) {
+    .listagem:not([hidden])+.inclusao {
         align-items: end;
     }
 }
@@ -130,6 +151,14 @@
     border: 1px solid var(--cor-contorno);
     border-radius: 8px;
     padding: 4px;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Futuramente, quando houver mais linhas dentro do card, migrar para subgrid */
+    justify-content: space-between;
+
+    /* Avaliar futuramente aplicar transição somente o item adicionado.*/
 }
 
 .item-titulo h4,
@@ -141,7 +170,7 @@
 .item-titulo {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
 
     h4 {
@@ -151,9 +180,10 @@
     button {
         border: none;
         background-color: transparent;
-        color: var(--cor-identidade);
+        color: var(--cor-identidade-suave);
+
         &:hover {
-            color: var(--cor-fundo-hover);
+            color: var(--cor-identidade);
         }
     }
 
