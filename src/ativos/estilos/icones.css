@@ -63,6 +63,24 @@
     mask: url("../icones/incluir-item.svg") center / contain no-repeat;
 }
 
+.gerenciar-item {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/gerenciar-item.svg") center / contain no-repeat;
+}
+
+.sem-registros {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/sem-registros.svg") center / contain no-repeat;
+}
+
 @media (width < 600px) {
     .casa-limpa-simbolo {
         width: 32px;

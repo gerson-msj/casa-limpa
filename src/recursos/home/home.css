@@ -47,7 +47,7 @@
 }
 
 .listagem {
-    background-color: azure;
+    
 }
 
 .inclusao {
@@ -122,4 +122,49 @@
     .transicao:not([hidden]) {
         opacity: 0;
     }
+}
+
+/* Item */
+.item {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-contorno);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.item-titulo h4,
+.item-titulo button,
+.item-estado {
+    padding: 8px;
+}
+
+.item-titulo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    h4 {
+        margin: 0;
+    }
+
+    button {
+        border: none;
+        background-color: transparent;
+        color: var(--cor-identidade);
+        &:hover {
+            color: var(--cor-fundo-hover);
+        }
+    }
+
+}
+
+.item-estado {
+    color: var(--cor-situacao-neutra);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
 }

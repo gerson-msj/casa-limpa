@@ -9,7 +9,11 @@ import { HomeInclusao } from "./home.inclusao"
 
 
 const tipos = {
-    il07: HTMLImageElement
+    il07: HTMLImageElement,
+    ilustracao: HTMLDivElement,
+    convite: HTMLDivElement,
+    listagem: HTMLDivElement,
+    inclusao: HTMLDivElement
 }
 
 class Home extends ManipuladorPagina<typeof tipos> {
@@ -27,27 +31,23 @@ class Home extends ManipuladorPagina<typeof tipos> {
     }
 
     public async consultarItens() {
-        
-
-        // Obter Itens
-        this.itens = []
         await this.requisicao<RespostaListarItens>(Rotas.apiItem, "GET")
             .sucesso((resposta) => {
                 this.itens = resposta?.itens ?? []
             })
             .encerramento(() => {
-                // Apresentar
+                this.definirApresentacao()
             })
             .executar()
     }
 
-    public async apresentarItens() {
-        if(this.itens.length === 0){
-            
-        }
+    private definirApresentacao() {
+        const { ilustracao, convite, listagem } = this.elementos
+        const possuiItens = this.itens.length !== 0
+        ilustracao.hidden = possuiItens
+        convite.hidden = possuiItens
+        listagem.hidden = !possuiItens
     }
-
-
 }
 
 await iniciarPagina(async () => {
