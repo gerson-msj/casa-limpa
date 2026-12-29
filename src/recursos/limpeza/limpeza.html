@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../ativos/estilos/global.css">
+    <link rel="stylesheet" href="./limpeza.css">
+    <link rel="icon" href="../../ativos/icones/favicon.svg" type="image/svg+xml">
+    <title>Casa Limpa</title>
+</head>
+<body>
+    <carga-casa>
+        <cabecalho-casa voltar="/home"></cabecalho-casa>
+        <dialogo-casa></dialogo-casa>
+        <main>
+            <div class="container">
+                <h2 class="titulo">Nova limpeza</h2>
+                <h3 class="nome" id="nome"></h3>
+                <section class="primeira-limpeza conteudo">
+                    <div>
+                        <p>Este será o primeiro registro de limpeza deste item.</p>
+                        <p>Com mais um registro, o Casa Limpa poderá sugerir uma próxima limpeza.</p>
+                    </div>
+                    <img src="../../ativos/ilustracoes/il-11-primeira-limpeza.webp" alt="">
+                </section>
+            </div>
+        </main>
+    </carga-casa>
+
+    <script type="module" src="./limpeza.ts"></script>
+</body>
+</html>

@@ -3,11 +3,12 @@ import apresentacao from "./recursos/apresentacao/apresentacao.html"
 import cadastro from "./recursos/cadastro/cadastro.html"
 import entrada from "./recursos/entrada/entrada.html"
 import home from "./recursos/home/home.html"
+import limpeza from "./recursos/limpeza/limpeza.html"
 import { postCadastro } from "./recursos/cadastro/cadastro.controller"
 import { postEntrada } from "./recursos/entrada/entrada.controller"
 import { getSessao, deleteSessao } from "./recursos/sessao/sessao.controller"
 import { acao, acaoAutenticada, exporDiretorioAtivo } from "./servicos/http.server.service"
-import { getItens, postItem } from "./recursos/item/item.controller"
+import { getItem, getItens, postItem } from "./recursos/item/item.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
@@ -40,12 +41,16 @@ const server: Bun.Server<unknown> = Bun.serve({
 
         // Home
         [Rotas.home]: home,
+        
+        // Limpeza
+        [Rotas.limpeza]: limpeza,
 
         // Item
         [Rotas.apiItem]: {
             GET: acaoAutenticada(getItens, "Não foi possível localizar seus itens."),
             POST: acaoAutenticada(postItem, "Não foi possível concluir a inclusão do item.")
-        }
+        },
+        [Rotas.apiItemId]: { GET: acaoAutenticada(getItem, "Não foi possível localizar o item.") }
     }
 })
 

@@ -6,10 +6,21 @@ export async function obterItemPorNomeNormalizado(idUsuario: string, nome: strin
     
     const nomeNormalizado = normalizarTexto(nome)
     const rs = await db.execute(
-        `SELECT Id, Nome, NomeNormalizado, IdUsuario
+        `SELECT Id, Nome, NomeNormalizado, AnotacaoPermanente, IdUsuario
          FROM Itens
          WHERE IdUsuario = :idUsuario AND NomeNormalizado = :nomeNormalizado`,
         { idUsuario, nomeNormalizado }
+    )
+
+    return map(rs.rows[0])
+}
+
+export async function obterItemPorId(idUsuario: string, id: string): Promise<Item | undefined> {
+    const rs = await db.execute(
+        `SELECT Id, Nome, NomeNormalizado, AnotacaoPermanente, IdUsuario
+         FROM Itens
+         WHERE IdUsuario = :idUsuario AND Id = :id`,
+        { idUsuario, id }
     )
 
     return map(rs.rows[0])
@@ -30,7 +41,7 @@ export async function incluirItem(idUsuario: string, nome: string): Promise<stri
 
 export async function obterItens(idUsuario: string): Promise<Item[]> {
     const rs = await db.execute(
-        `SELECT Id, Nome, NomeNormalizado, IdUsuario
+        `SELECT Id, Nome, NomeNormalizado, AnotacaoPermanente, IdUsuario
          FROM Itens
          WHERE IdUsuario = :idUsuario`,
         { idUsuario }
@@ -48,6 +59,7 @@ function map(row: Row | undefined): Item | undefined {
         id: row.Id as string,
         nome: row.Nome as string,
         nomeNormalizado: row.NomeNormalizado as string,
+        anotacaoPermanente: row.AnotacaoPermanente as string | null,
         idUsuario: row.IdUsuario as string
     }
 }

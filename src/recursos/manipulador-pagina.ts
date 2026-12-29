@@ -56,6 +56,7 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
 
     protected requisicao<TResposta = undefined>(
         rota: Rota,
+        parametros: Record<string, string> = {},
         metodo: Method = "GET",
         corpo?: object,
         apresentarMensagens: boolean = true
@@ -63,6 +64,7 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
         return new Resposta<TResposta>(
             this.dialogo,
             rota,
+            parametros,
             metodo,
             corpo,
             apresentarMensagens

@@ -1,7 +1,7 @@
 import { normalizarEspacos } from "../../servicos/html.service"
 import { headersJson, lerJson, respostaErro, type AcaoHttpAutenticada } from "../../servicos/http.server.service"
 import { httpStatus } from "../../servicos/http.contracts"
-import { incluirItem, obterItens, obterItemPorNomeNormalizado } from "./item.repository"
+import { incluirItem, obterItens, obterItemPorId, obterItemPorNomeNormalizado } from "./item.repository"
 import type { ModeloInclusaoItem, PedidoInclusaoItem } from "../home/home.inclusao"
 import type { ModeloItem, RespostaListarItens } from "./item.contracts"
 
@@ -30,6 +30,32 @@ export const getItens: AcaoHttpAutenticada = async (idUsuario) => {
     })
 }
 
+export const getItem: AcaoHttpAutenticada = async (idUsuario, request) => {
+    const item = await obterItem(idUsuario, request.params.id)
+    if (!item) {
+        return new Response(null, { status: httpStatus.naoEncontrado })
+    }
+
+    return new Response(JSON.stringify(item), {
+        status: httpStatus.sucesso,
+        headers: headersJson
+    })
+}
+
+async function obterItem(idUsuario: string, id?: string): Promise<ModeloItem | undefined> {
+    const item = !!id ? await obterItemPorId(idUsuario, id) : undefined
+    if (!item) {
+        return undefined
+    }
+
+    return {
+        id: item.id,
+        nome: item.nome,
+        nomeNormalizado: item.nomeNormalizado,
+        anotacaoPermanente: item.anotacaoPermanente
+    }
+}
+
 type erroInclusao = {
     motivo: "validacao" | "duplicidade",
     mensagem: string
@@ -55,7 +81,8 @@ async function listarItens(idUsuario: string): Promise<ModeloItem[]> {
     return itens.map<ModeloItem>(item => ({
         id: item.id,
         nome: item.nome,
-        nomeNormalizado: item.nomeNormalizado
+        nomeNormalizado: item.nomeNormalizado,
+        anotacaoPermanente: item.anotacaoPermanente
     }))
 }
 

@@ -33,5 +33,13 @@ export type Item = {
     id: string,
     nome: string,
     nomeNormalizado: string,
+    anotacaoPermanente: string | null,
     idUsuario: string
+}
+
+export type Limpeza = {
+    id: string,
+    data: string,
+    anotacao: string | null,
+    idItem: string,
 }

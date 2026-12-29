@@ -6,7 +6,19 @@ export const Rotas = {
     entrada: "/entrada",
     apiEntrada: "/api/entrada",
     home: "/home",
-    apiItem: "/api/item"
+    limpeza: "/limpeza/:idItem",
+    apiItem: "/api/item",
+    apiItemId: "/api/item/:id",
 } as const satisfies Record<string, string>
 
 export type Rota = (typeof Rotas)[keyof typeof Rotas]
+
+export function parametrizarRota(rota: Rota, parametros: Record<string, string> = {}): string {
+    let rotaParametrizada: string = rota
+
+    Object.entries(parametros).forEach(([nome, valor]) => {
+        rotaParametrizada = rotaParametrizada.replace(`:${nome}`, encodeURIComponent(valor))
+    })
+
+    return rotaParametrizada
+}

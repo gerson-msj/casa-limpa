@@ -151,6 +151,7 @@
     border: 1px solid var(--cor-contorno);
     border-radius: 8px;
     padding: 4px;
+    cursor: pointer;
 
     display: flex;
     flex-direction: column;
@@ -159,6 +160,10 @@
     justify-content: space-between;
 
     /* Avaliar futuramente aplicar transição somente o item adicionado.*/
+
+    &:hover {
+        border-color: var(--cor-contorno-hover);
+    }
 }
 
 .item-titulo h4,

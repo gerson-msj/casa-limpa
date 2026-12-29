@@ -1,7 +1,7 @@
 import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
-import { Rotas } from "../../rotas"
+import { parametrizarRota, Rotas } from "../../rotas"
 import type { ModeloItem, RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 import { validarSessaoCliente } from "../sessao/sessao.client.service"
@@ -36,7 +36,7 @@ class Home extends ManipuladorPagina<typeof tipos> {
     }
 
     public async consultarItens() {
-        await this.requisicao<RespostaListarItens>(Rotas.apiItem, "GET")
+        await this.requisicao<RespostaListarItens>(Rotas.apiItem)
             .sucesso((resposta) => {
                 this.itens = resposta?.itens ?? []
                 this.cardItens.definirItens(resposta?.itens ?? [])
@@ -91,7 +91,6 @@ class CardItem {
     ) {
         const fragmento = templateCardItem.content.cloneNode(true) as DocumentFragment
         this.elemento = fragmento.querySelector("article")!
-
         this.titulo = this.elemento.querySelector('[data-item="titulo"]')!
         this.gerenciar = this.elemento.querySelector('[data-item="gerenciar"]')!
         this.estadoIcone = this.elemento.querySelector('[data-item="estadoIcone"]')!
@@ -103,6 +102,9 @@ class CardItem {
     private configurarElemento() {
         this.titulo.replaceChildren(this.item.nome)
         this.estadoTexto.replaceChildren("Sem registros")
+        this.elemento.onclick = () => {
+            window.location.href = parametrizarRota(Rotas.limpeza, { idItem: this.item.id })
+        }
     }
 }
 

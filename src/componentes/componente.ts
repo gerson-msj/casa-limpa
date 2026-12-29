@@ -13,7 +13,7 @@ export default abstract class Componente extends HTMLElement {
      */
     constructor(nomeFragmento: string, shadowRootMode: ShadowRootMode | null = null) {
         super();
-        this.fragmento = `./ativos/fragmentos/${nomeFragmento}.html`
+        this.fragmento = `/ativos/fragmentos/${nomeFragmento}.html`
         if (!!shadowRootMode) {
             this.attachShadow({ mode: shadowRootMode })
         }

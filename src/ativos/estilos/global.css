@@ -59,6 +59,7 @@
 
     /* Dimensões */
     --largura-maxima: 1200px;
+    --largura-media: 800px;
 
     /* Transições */
     --delay: 200ms;

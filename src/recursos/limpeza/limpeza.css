@@ -1,0 +1,55 @@
+.container {
+    width: 100%;
+    max-width: var(--largura-media);
+    margin-inline: auto;
+}
+
+.titulo {
+    margin: 30px 0 5px;
+}
+
+.nome {
+    color: var(--cor-identidade);
+    margin: 10px 0 -18px;
+}
+
+.primeira-limpeza {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cor-divisoria);
+}
+
+.primeira-limpeza img {
+    width: 175px;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    margin-inline-end: -30px;
+    margin-block: -10px;
+}
+
+.primeira-limpeza div p + p {
+    margin-block-start: 0;
+    color: var(--cor-texto-complementar);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+    .titulo,
+    .nome {
+        text-align: center;
+        margin: 5px;
+    }
+
+    .primeira-limpeza {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .primeira-limpeza img {
+        margin-inline: -35px;
+    }
+}
+

@@ -1,5 +1,5 @@
 import type { Dialogo } from "../componentes/dialogo"
-import { Rotas, type Rota } from "../rotas"
+import { parametrizarRota, Rotas, type Rota } from "../rotas"
 import { httpStatus, type ErroHttp } from "./http.contracts"
 
 const headersJson = {
@@ -13,6 +13,7 @@ type AcaoErro = (erro: ErroHttp) => void | Promise<void>
 
 export class Resposta<TResposta = undefined> {
 
+    private readonly rota: string
     private acaoSucesso?: AcaoSucesso<TResposta>
     private acaoFalhaComunicacao?: () => void | Promise<void>
     private acaoFalhaInterna?: AcaoErro
@@ -22,11 +23,14 @@ export class Resposta<TResposta = undefined> {
 
     constructor(
         private readonly dialogo: Dialogo,
-        private readonly rota: Rota,
+        rota: Rota,
+        parametros: Record<string, string> = {},
         private readonly metodo: Method = "GET",
         private readonly corpo?: object,
         private readonly apresentarMensagens: boolean = true
-    ) { }
+    ) {
+        this.rota = parametrizarRota(rota, parametros)
+    }
 
     /**
      * Define uma ação para qualquer sucesso.
