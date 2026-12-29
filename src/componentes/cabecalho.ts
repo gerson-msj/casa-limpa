@@ -18,6 +18,8 @@ export default class Cabecalho extends Componente {
     private possuiMinhaConta: boolean = false
     private possuiVoltar: boolean = false
 
+    public aoVoltar?: () => void
+
     constructor() {
         super("cabecalho");
     }
@@ -50,6 +52,11 @@ export default class Cabecalho extends Componente {
 
         this.voltar.hidden = !this.possuiVoltar
         this.voltar.addEventListener("click", () => {
+            if (this.aoVoltar) {
+                this.aoVoltar()
+                return
+            }
+
             window.location.assign(this.valorVoltar ?? "/")
         })
 

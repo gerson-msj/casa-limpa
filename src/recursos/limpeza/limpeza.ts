@@ -1,4 +1,4 @@
-import { incluirCabecalho } from "../../componentes/cabecalho"
+import Cabecalho, { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
 import { incluirData, type Data } from "../../componentes/data"
 import { incluirDialogo } from "../../componentes/dialogo"
@@ -28,12 +28,14 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
     private readonly dataInicial: string
 
     constructor(
+        private readonly cabecalho: Cabecalho,
         dialogo: Dialogo,
         private readonly data: Data
     ) {
         super(dialogo, tipos)
         this.dataInicial = data.value
         this.definirComportamentos()
+        this.atualizarEstadoBotoes()
     }
 
     private definirComportamentos() {
@@ -42,17 +44,56 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
         const configurarAnotacao = (a: HTMLTextAreaElement, c: HTMLParagraphElement) => {
             a.oninput = () => {
                 this.atualizarContador(a, c)
-                this.atualizarEstadoBotaoCancelar()
+                this.atualizarEstadoBotoes()
             }
             this.atualizarContador(a, c)
         }
 
-        this.data.oninput = () => this.atualizarEstadoBotaoCancelar()
+        this.cabecalho.aoVoltar = () => this.voltar()
+        this.data.oninput = () => this.atualizarEstadoBotoes()
         configurarAnotacao(anotacao, contadorAnotacao)
         configurarAnotacao(anotacaoPermanente, contadorAnotacaoPermanente)
 
         this.elementos.alternarAnotacaoPermanente.onclick = () => this.editarAnotacaoPermanente(!this.estadoAnotacaoPermanente)
         this.elementos.cancelar.onclick = () => this.cancelar()
+        this.elementos.registrarLimpeza.onclick = () => this.registrarLimpeza()
+    }
+
+    private async voltar(): Promise<void> {
+        if (this.houveAlteracao) {
+            const resultado = await this.dialogo.exibir({
+                titulo: "Voltar para a página inicial",
+                mensagem: "Deseja voltar?<br>As alterações não salvas serão perdidas.",
+                cancelar: "Continuar editando",
+                ok: "Voltar",
+                corCancelar: "secundario",
+                corOk: "destrutivo"
+            })
+            if (resultado !== "ok") {
+                return
+            }
+        }
+
+        this.protegerSaida(false)
+        window.location.assign(Rotas.home)
+    }
+
+    private async registrarLimpeza(): Promise<void> {
+        if (!this.houveAlteracao) {
+            const data = new Date(`${this.data.value}T00:00:00`).toLocaleDateString("pt-BR", { dateStyle: "long" })
+            const nome = this.elementos.nome.innerHTML
+            const resultado = await this.dialogo.exibir({
+                titulo: "Registrar limpeza",
+                mensagem: `Deseja registrar a limpeza de “${nome}” com a data de ${data}?`,
+                cancelar: "Cancelar",
+                ok: "Registrar limpeza",
+                corCancelar: "secundario",
+                corOk: "primario"
+            })
+            if (resultado !== "ok") {
+                return
+            }
+        }
     }
 
     private cancelar(): void {
@@ -63,11 +104,18 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
         this.editarAnotacaoPermanente(false)
     }
 
-    private atualizarEstadoBotaoCancelar(): void {
-        const { anotacao, anotacaoPermanente, cancelar } = this.elementos
-        cancelar.disabled = this.data.value === this.dataInicial
-            && anotacao.value === anotacao.defaultValue
-            && anotacaoPermanente.value === anotacaoPermanente.defaultValue
+    private get houveAlteracao(): boolean {
+        const { anotacao, anotacaoPermanente } = this.elementos
+        return this.data.value !== this.dataInicial
+            || anotacao.value !== anotacao.defaultValue
+            || anotacaoPermanente.value !== anotacaoPermanente.defaultValue
+    }
+
+    private atualizarEstadoBotoes(): void {
+        const houveAlteracao = this.houveAlteracao
+        this.elementos.registrarLimpeza.disabled = !this.data.valida
+        this.elementos.cancelar.disabled = !houveAlteracao
+        this.protegerSaida(houveAlteracao)
     }
 
     private editarAnotacaoPermanente(editando: boolean): void {
@@ -89,7 +137,7 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
         }
 
         this.atualizarContador(anotacaoPermanente, contadorAnotacaoPermanente)
-        this.atualizarEstadoBotaoCancelar()
+        this.atualizarEstadoBotoes()
     }
 
     public async consultarItem(): Promise<void> {
@@ -117,13 +165,13 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
 await iniciarPagina(async () => {
     await validarSessaoCliente("restrita")
 
-    const [_cabecalho, dialogo, data] = await Promise.all([
+    const [cabecalho, dialogo, data] = await Promise.all([
         incluirCabecalho(),
         incluirDialogo(),
         incluirData()
     ])
 
-    const limpeza = new Limpeza(dialogo, data)
+    const limpeza = new Limpeza(cabecalho, dialogo, data)
     await limpeza.consultarItem()
 }, Rotas.limpeza, () => {
     document.querySelector<Data>("data-casa")?.focus()

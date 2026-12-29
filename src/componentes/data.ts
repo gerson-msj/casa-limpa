@@ -20,6 +20,10 @@ export class Data extends Componente {
         this.atualizarDiaDaSemana()
     }
 
+    public get valida(): boolean {
+        return this.data.value !== "" && this.data.validity.valid
+    }
+
     protected override async inicializacao(): Promise<void> {
         this.data = this.querySelector("#dataCasa")!
         this.data.ariaInvalid = this.ariaInvalid
@@ -48,7 +52,7 @@ export class Data extends Componente {
 
     private atualizarDiaDaSemana(): void {
         this.data.classList.toggle("sem-data", !this.data.value)
-        if (!this.data.value || !this.data.validity.valid) {
+        if (!this.valida) {
             this.diaDaSemana.textContent = ""
             return
         }

@@ -7,8 +7,11 @@ dialog {
     inset: 25dvh 0 auto;
     margin: 0 auto;
 
-    width: min(28rem, calc(100% - 2rem));
-    max-height: (calc(75dvh - 1rem));
+    width: fit-content;
+    min-width: min(28rem, calc(100% - 2rem));
+    max-width: min(40rem, calc(100% - 2rem));
+    max-height: calc(75dvh - 1rem);
+    overflow-wrap: anywhere;
 
     opacity: 0;
     transform: translateY(8px);
@@ -20,7 +23,6 @@ dialog {
         
     border: 1px solid var(--cor-borda-dialogo);
     border-radius: 8px;
-    min-width: 250px;
     box-shadow: var(--sombra-dialogo);
 }
 
@@ -29,7 +31,6 @@ dialog[open] {
     transform: translateY(0);
     border-radius: 8px;
     border: 1px solid var(--cor-contorno);
-    min-width: 250px;
 }
 
 dialog.primario,
@@ -96,5 +97,16 @@ dialog[open]::backdrop {
 }
 
 .botoes-dialogo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
     margin-top: 10px;
+}
+
+.botoes-dialogo > button {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
