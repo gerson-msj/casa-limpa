@@ -54,6 +54,18 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
         ) as Elementos<T>
     }
 
+    private readonly antesDeSair = (evento: BeforeUnloadEvent): void => {
+        evento.preventDefault()
+    }
+
+    protected protegerSaida(ativar: boolean): void {
+        if (ativar) {
+            window.addEventListener("beforeunload", this.antesDeSair)
+        } else {
+            window.removeEventListener("beforeunload", this.antesDeSair)
+        }
+    }
+
     protected atualizarContador(textArea: HTMLTextAreaElement, paragrafo: HTMLParagraphElement): void {
         const limite = textArea.maxLength.toLocaleString("pt-BR")
         const total = textArea.value.length.toLocaleString("pt-BR")
