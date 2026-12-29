@@ -135,7 +135,7 @@
 
 @media (width >=600px) {
     .listagem:not([hidden])+.inclusao {
-        align-items: end;
+        align-items: start;
     }
 }
 

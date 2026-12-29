@@ -65,8 +65,6 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
             }
         })
 
-        this.elementos.nomeUsuario.focus()
-
         this.elementos.nomeUsuario.addEventListener("input", () => {
             this.atualizarEstadoBotaoCadastrar()
             this.mensagemErro.removerErroCampo("nomeUsuario")
@@ -151,4 +149,6 @@ await iniciarPagina(async () => {
     const pagina = new Cadastro(dialogo, mensagemErro)
     await pagina.aguardarImagem()
 
-}, Rotas.cadastro)
+}, Rotas.cadastro, () => {
+    document.getElementById("nomeUsuario")?.focus()
+})

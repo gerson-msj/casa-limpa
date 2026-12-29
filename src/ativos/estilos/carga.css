@@ -1,23 +1,27 @@
-#carga.nao-exibir,
-#erro-carga.nao-exibir,
+:host {
+    --delay-carga: 50ms;
+}
+
+#carga[hidden],
+#erro-carga[hidden],
 #conteudo-carga[hidden] {
     display: none;
 }
 
 #carga {
     opacity: 1;
-    transition: opacity var(--delay) ease 3s;
+    transition: opacity var(--delay-carga) ease 3s;
 }
 
-#carga.nao-exibir {
+#carga[hidden] {
     opacity: 0;
-    transition: opacity var(--delay) ease-in, display var(--delay) allow-discrete;
+    transition: opacity var(--delay-carga) ease-in, display var(--delay-carga) allow-discrete;
 }
 
 #conteudo-carga,
 #erro-carga {
     opacity: 1;
-    transition: opacity var(--delay) ease-out var(--delay), display var(--delay) allow-discrete;
+    transition: opacity var(--delay-carga) ease-out var(--delay-carga), display var(--delay-carga) allow-discrete;
 }
 
 #carga,
@@ -32,8 +36,8 @@
 }
 
 @starting-style {
-    #carga:not(.nao-exibir),
-    #erro-carga:not(.nao-exibir),
+    #carga:not([hidden]),
+    #erro-carga:not([hidden]),
     #conteudo-carga:not([hidden]) {
         opacity: 0;
     }

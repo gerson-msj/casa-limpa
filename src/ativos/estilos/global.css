@@ -18,6 +18,7 @@
 
     --cor-texto: #303a33;
     --cor-texto-complementar: #58645b;
+    --cor-texto-inativo: #969e95;
     --cor-identidade: #496b52;
     --cor-identidade-suave: oklch(from var(--cor-identidade) calc(l * 1.35) calc(c * 0.80) h);
     --cor-identidade-hover: oklch(from var(--cor-identidade) calc(l * 0.80) c h);
@@ -39,7 +40,7 @@
 
     /* pode não ser utilizada! */
     --cor-fundo-botao-indisponivel: #ecede9;
-    --cor-texto-botao-indisponivel: #969e95;
+    --cor-texto-botao-indisponivel: var(--cor-texto-inativo);
     --cor-acao-cabecalho-indisponivel: #a5ada5;
 
     /* Erro e ações destrutivas */

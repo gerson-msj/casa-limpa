@@ -50,6 +50,18 @@ body {
     font-size: 0.75rem;
 }
 
+.texto-complementar,
+.contador {
+    padding-left: 4px;
+    color: var(--cor-texto-complementar);
+    font-size: 0.875rem;
+}
+
+.contador {
+    text-align: right;
+    padding-right: 4px;
+}
+
 button,
 input,
 select,

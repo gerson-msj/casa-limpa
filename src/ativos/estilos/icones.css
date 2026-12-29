@@ -81,6 +81,15 @@
     mask: url("../icones/sem-registros.svg") center / contain no-repeat;
 }
 
+.abrir-calendario {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(-2px);
+    mask: url("../icones/abrir-calendario.svg") center / contain no-repeat;
+}
+
 @media (width < 600px) {
     .casa-limpa-simbolo {
         width: 32px;

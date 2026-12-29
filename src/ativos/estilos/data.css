@@ -1,0 +1,41 @@
+.data-casa {
+    --largura-botao-calendario: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    input[type=date] {
+        width: 185px;
+
+        &:disabled,
+        &:invalid,
+        &.sem-data {
+            color: var(--cor-texto-inativo);
+        }
+
+        &::-webkit-calendar-picker-indicator {
+            display: none;
+        }
+    }
+
+    button[type=button] {
+        color: var(--cor-identidade);
+        background-color: transparent;
+        border: none;
+        width: var(--largura-botao-calendario);
+        margin-inline-start: calc(-1 * var(--largura-botao-calendario) - 12px - 2px);
+
+        &:hover {
+            color: var(--cor-identidade-hover);
+        }
+    }
+
+    & > span {
+        line-height: 1.5;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+}

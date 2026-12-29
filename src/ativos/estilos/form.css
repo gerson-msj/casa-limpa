@@ -135,8 +135,12 @@ button:disabled {
 
 /* Campos */
 
-input:not(:disabled),
-:where(form fieldset:disabled) input {
+textarea {
+    resize: none;
+}
+
+:is(input, textarea):not(:disabled),
+:where(form fieldset:disabled) :is(input, textarea) {
     border: 1px solid var(--cor-contorno);
     border-radius: 6px;
     min-height: 36px;
@@ -167,7 +171,7 @@ input:not(:disabled),
 
 
 
-input[aria-invalid="true"] {
+:is(input, textarea)[aria-invalid="true"] {
     border-color: var(--cor-borda-erro);
     color: var(--cor-texto-erro);
     background-color: var(--cor-fundo-erro);

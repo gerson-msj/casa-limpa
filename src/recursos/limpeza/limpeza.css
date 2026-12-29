@@ -1,55 +1,95 @@
 .container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
     width: 100%;
     max-width: var(--largura-media);
     margin-inline: auto;
 }
 
-.titulo {
-    margin: 30px 0 5px;
-}
-
-.nome {
-    color: var(--cor-identidade);
-    margin: 10px 0 -18px;
-}
-
-.primeira-limpeza {
+.intro {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    padding-bottom: 8px;
+    flex-direction: row;
+    padding-block: 10px;
     border-bottom: 1px solid var(--cor-divisoria);
+
+
+
 }
 
-.primeira-limpeza img {
-    width: 175px;
-    flex: 0 0 auto;
-    margin-inline-start: auto;
-    margin-inline-end: -30px;
-    margin-block: -10px;
+.intro-c1 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: auto;
+    justify-content: center;
+
+    h2,
+    h3,
+    div p,
+    div p+p {
+        margin: 0;
+    }
+
+    h3 {
+        color: var(--cor-identidade);
+    }
+
 }
 
-.primeira-limpeza div p + p {
-    margin-block-start: 0;
-    color: var(--cor-texto-complementar);
-    font-size: 0.875rem;
+.intro-c2 {
+
+    #il-11 {
+        width: 175px;
+        margin-block: -10px;
+    }
+}
+
+#blocoAnotacaoPermanente {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+    min-height: 0;
+    overflow: clip;
+    interpolate-size: allow-keywords;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: height var(--delay) ease, opacity var(--delay) ease,
+            display var(--delay) allow-discrete;
+    }
+
+    &[hidden] {
+        display: none;
+        height: 0;
+        opacity: 0;
+    }
+
+    @starting-style {
+        &:not([hidden]) {
+            height: 0;
+            opacity: 0;
+        }
+    }
+}
+
+#alternarAnotacaoPermanente {
+    align-self: flex-start;
+    padding-inline: 4px;
+    text-decoration: underline;
 }
 
 @media (max-width: 600px) {
-    .titulo,
-    .nome {
-        text-align: center;
-        margin: 5px;
-    }
-
-    .primeira-limpeza {
+    .intro {
         flex-direction: column;
-        text-align: center;
     }
 
-    .primeira-limpeza img {
-        margin-inline: -35px;
+    .intro-c1 {
+        text-align: center;
+        margin: auto;
+    }
+
+    .intro-c2 {
+        margin: auto;
     }
 }
-

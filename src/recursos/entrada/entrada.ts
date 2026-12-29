@@ -73,7 +73,7 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
         fieldset.disabled = true
         this.atualizarEstadoBotaoEntrar()
 
-        await this.requisicao(Rotas.apiEntrada, "POST", pedido)
+        await this.requisicao(Rotas.apiEntrada, {}, "POST", pedido)
             .sucesso(() => window.location.replace(Rotas.home))
             .erro([httpStatus.requisicaoInvalida], erro => {
                 this.mensagemErro.incluirErroMensagem(erro.message)
@@ -100,5 +100,7 @@ await iniciarPagina(async () => {
     const pagina = new Entrada(dialogo, mensagemErro)
     await pagina.aguardarImagem()
 
-}, Rotas.entrada)
+}, Rotas.entrada, () => {
+    document.getElementById("nomeUsuario")?.focus()
+})
 

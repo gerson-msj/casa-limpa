@@ -11,6 +11,11 @@ export type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
 type AcaoSucesso<T> = (data: T | undefined) => void | Promise<void>
 type AcaoErro = (erro: ErroHttp) => void | Promise<void>
 
+export function obterParametroRota(rota: Rota, nome: string): string | undefined {
+    const padrao = new URLPattern({ pathname: rota })
+    return padrao.exec(window.location.href)?.pathname.groups[nome]
+}
+
 export class Resposta<TResposta = undefined> {
 
     private readonly rota: string

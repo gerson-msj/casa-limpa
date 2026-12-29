@@ -54,6 +54,12 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
         ) as Elementos<T>
     }
 
+    protected atualizarContador(textArea: HTMLTextAreaElement, paragrafo: HTMLParagraphElement): void {
+        const limite = textArea.maxLength.toLocaleString("pt-BR")
+        const total = textArea.value.length.toLocaleString("pt-BR")
+        paragrafo.textContent = `${total} / ${limite} caracteres`
+    }
+
     protected requisicao<TResposta = undefined>(
         rota: Rota,
         parametros: Record<string, string> = {},
