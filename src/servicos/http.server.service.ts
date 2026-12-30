@@ -6,7 +6,7 @@ export type AcaoHttp = (request: Bun.BunRequest) => Promise<Response>
 
 export type AcaoHttpAutenticada = (idUsuario: string, request: Bun.BunRequest) => Promise<Response>
 
-const listaAtivos = ["fragmentos", "estilos"] as const
+const listaAtivos = ["fragmentos", "estilos", "ilustracoes"] as const
 type Ativo = (typeof listaAtivos)[number]
 
 const nomeCookieSessao = "sessao"

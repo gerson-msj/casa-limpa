@@ -21,6 +21,9 @@ const server: Bun.Server<unknown> = Bun.serve({
         
         // Estilos
         ...exporDiretorioAtivo("estilos"),
+
+        // Ilustracoes
+        ...exporDiretorioAtivo("ilustracoes"),
         
         // Sessão
         [Rotas.apiSessao]: {

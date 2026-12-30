@@ -1,5 +1,6 @@
 import Cabecalho, { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
+import { Cobertura, incluirCobertura } from "../../componentes/cobertura"
 import { incluirData, type Data } from "../../componentes/data"
 import { incluirDialogo } from "../../componentes/dialogo"
 import type { Dialogo } from "../../componentes/dialogo"
@@ -22,17 +23,30 @@ const tipos = {
     registrarLimpeza: HTMLButtonElement
 }
 
+export type ModeloLimpeza = {
+    idItem: string
+    data: string
+    anotacao?: string
+    anotacaoPermanente?: string
+}
+
+export type PedidoLimpeza = {
+    modeloLimpeza: ModeloLimpeza
+}
+
 class Limpeza extends ManipuladorPagina<typeof tipos> {
 
     private estadoAnotacaoPermanente = false
     private readonly dataInicial: string
+    private idItem?: string
 
     constructor(
         private readonly cabecalho: Cabecalho,
         dialogo: Dialogo,
-        private readonly data: Data
+        private readonly data: Data,
+        cobertura: Cobertura
     ) {
-        super(dialogo, tipos)
+        super(dialogo, tipos, cobertura)
         this.dataInicial = data.value
         this.definirComportamentos()
         this.atualizarEstadoBotoes()
@@ -79,6 +93,7 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
     }
 
     private async registrarLimpeza(): Promise<void> {
+        
         if (!this.houveAlteracao) {
             const data = new Date(`${this.data.value}T00:00:00`).toLocaleDateString("pt-BR", { dateStyle: "long" })
             const nome = this.elementos.nome.innerHTML
@@ -94,6 +109,18 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
                 return
             }
         }
+
+        const obterTexto = (elemento: HTMLTextAreaElement) => elemento.value.trim() !== "" ? elemento.value.trim() : undefined
+        const modelo: ModeloLimpeza = {
+            idItem: this.idItem!,
+            data: this.data.value,
+            anotacao: obterTexto(this.elementos.anotacao),
+            anotacaoPermanente: obterTexto(this.elementos.anotacaoPermanente)
+        }
+        const pedido: PedidoLimpeza = {
+            modeloLimpeza: modelo
+        }
+        
     }
 
     private cancelar(): void {
@@ -141,13 +168,13 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
     }
 
     public async consultarItem(): Promise<void> {
-        const idItem = obterParametroRota(Rotas.limpeza, "idItem")
-        if (!idItem) {
+        this.idItem = obterParametroRota(Rotas.limpeza, "idItem")
+        if (!this.idItem) {
             window.location.replace(Rotas.home)
             return
         }
 
-        await this.requisicao<ModeloItem>(Rotas.apiItemId, { id: idItem })
+        await this.requisicao<ModeloItem>(Rotas.apiItemId, { id: this.idItem })
             .sucesso(item => {
                 if (item) {
                     this.elementos.nome.textContent = item.nome
@@ -165,13 +192,14 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
 await iniciarPagina(async () => {
     await validarSessaoCliente("restrita")
 
-    const [cabecalho, dialogo, data] = await Promise.all([
+    const [cabecalho, dialogo, data, cobertura] = await Promise.all([
         incluirCabecalho(),
         incluirDialogo(),
-        incluirData()
+        incluirData(),
+        incluirCobertura()
     ])
 
-    const limpeza = new Limpeza(cabecalho, dialogo, data)
+    const limpeza = new Limpeza(cabecalho, dialogo, data, cobertura)
     await limpeza.consultarItem()
 }, Rotas.limpeza, () => {
     document.querySelector<Data>("data-casa")?.focus()

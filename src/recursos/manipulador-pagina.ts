@@ -1,3 +1,4 @@
+import type { Cobertura } from "../componentes/cobertura"
 import type { Dialogo } from "../componentes/dialogo"
 import type { Rota } from "../rotas"
 import { Resposta, type Method } from "../servicos/http.client.service"
@@ -34,10 +35,12 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
      * Disponibiliza os elementos em this.elementos.
      * @param dialogo Instância do Dialogo.
      * @param construtoresElementos Relação de construtores dos elementos.
+     * @param cobertura Componente de cobertura de processamento, opcional.
      */
     constructor(
         protected readonly dialogo: Dialogo,
-        construtoresElementos: T
+        construtoresElementos: T,
+        protected readonly cobertura?: Cobertura
     ) {
         this.elementos = Object.fromEntries(
             Object.entries(construtoresElementos).map(([id, tipo]) => {
@@ -85,7 +88,8 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
             parametros,
             metodo,
             corpo,
-            apresentarMensagens
+            apresentarMensagens,
+            this.cobertura
         )
     }
 

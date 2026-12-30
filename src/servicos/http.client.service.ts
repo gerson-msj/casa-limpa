@@ -1,3 +1,4 @@
+import type { Cobertura } from "../componentes/cobertura"
 import type { Dialogo } from "../componentes/dialogo"
 import { parametrizarRota, Rotas, type Rota } from "../rotas"
 import { httpStatus, type ErroHttp } from "./http.contracts"
@@ -32,7 +33,8 @@ export class Resposta<TResposta = undefined> {
         parametros: Record<string, string> = {},
         private readonly metodo: Method = "GET",
         private readonly corpo?: object,
-        private readonly apresentarMensagens: boolean = true
+        private readonly apresentarMensagens: boolean = true,
+        private readonly cobertura?: Cobertura
     ) {
         this.rota = parametrizarRota(rota, parametros)
     }
@@ -110,6 +112,7 @@ export class Resposta<TResposta = undefined> {
 
         try {
             let resposta: Response
+            this.cobertura?.exibir()
             try {
                 resposta = await fetch(this.rota, init)
             } catch (error) {
@@ -127,6 +130,7 @@ export class Resposta<TResposta = undefined> {
                 await this.tratarErrosEsperados(resposta)
             }
         } finally {
+            this.cobertura?.ocultar()
             await this.acaoEncerramento?.()
         }
     }
@@ -138,6 +142,7 @@ export class Resposta<TResposta = undefined> {
     }
 
     private async exibirMensagem(mensagem: string): Promise<void> {
+        this.cobertura?.ocultar()
         if (this.apresentarMensagens) {
             await this.dialogo.exibir({
                 mensagem,
@@ -160,6 +165,7 @@ export class Resposta<TResposta = undefined> {
         if (this.possuiJson(resposta)) {
             corpoResposta = await resposta.json() as TResposta
         }
+        this.cobertura?.ocultar()
         await this.acaoSucesso?.(corpoResposta)
     }
 
@@ -197,6 +203,7 @@ export class Resposta<TResposta = undefined> {
         const erro = await this.lerErro(resposta)
         const acao = this.acoesErro[resposta.status] ?? this.acaoErros
         if (acao) {
+            this.cobertura?.ocultar()
             await acao(erro)
         } else {
             await this.exibirMensagem(erro.message)
