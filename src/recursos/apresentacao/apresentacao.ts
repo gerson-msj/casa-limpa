@@ -1,14 +1,39 @@
-import { incluirCabecalho } from "../../componentes/cabecalho";
-import { iniciarPagina } from "../../componentes/carga";
-import { validarSessaoCliente } from "../sessao/sessao.client.service";
-import ApresentacaoPagina from "./apresentacao.pagina";
+import { iniciarPagina } from "../../componentes/carga"
+import type { Dialogo } from "../../componentes/dialogo"
+import { Rotas } from "../../rotas"
+import ManipuladorPagina from "../manipulador-pagina"
 
-await iniciarPagina(async () => {
-    await validarSessaoCliente("livre")
-    await incluirCabecalho()
-    const pagina = new ApresentacaoPagina()
-    await pagina.aguardarImagens()
-}, "/")
+const tipos = {
+    cadastrar: HTMLButtonElement,
+    entrar: HTMLButtonElement,
+    il01: HTMLImageElement
+}
+
+class Apresentacao extends ManipuladorPagina<typeof tipos> {
+
+    constructor(dialogo: Dialogo) {
+        super(dialogo, tipos)
+        this.definirComportamento()
+    }
+
+    private definirComportamento(): void {
+        this.elementos.cadastrar.onclick = () => window.location.assign(Rotas.cadastro)
+        this.elementos.entrar.onclick = () => window.location.assign(Rotas.entrada)
+    }
+
+    public async aguardarImagens(): Promise<void> {
+        await this.elementos.il01.decode()
+    }
+}
+
+await iniciarPagina(
+    "livre",
+    async (_cabecalho, dialogo) => {
+        const apresentacao = new Apresentacao(dialogo)
+        await apresentacao.aguardarImagens()
+    },
+    "/"
+)
 
 
 

@@ -26,9 +26,11 @@ export class Dialogo extends Componente {
     private conteudo!: HTMLDivElement
     private cancelar!: HTMLButtonElement
     private ok!: HTMLButtonElement
+    private conteudoCobertura: HTMLDivElement
 
     constructor() {
         super("dialogo");
+        this.conteudoCobertura = this.criarConteudoCobertura()
     }
 
     protected override async inicializacao(): Promise<void> {
@@ -43,6 +45,8 @@ export class Dialogo extends Componente {
         this.cancelar.addEventListener("click", () => this.dialog.close("cancelar"))
 
         this.dialog.addEventListener("close", () => {
+            if (this.dialog.open) return
+
             const resultado = this.promiseDialog
             this.promiseDialog = undefined
             resultado?.resolve(this.dialog.returnValue === "ok" ? "ok" : "cancelar")
@@ -57,7 +61,7 @@ export class Dialogo extends Componente {
 
         this.configurarBackdrop(config.bloquearDispensar)
         this.configurarTitulo(config.titulo)
-        this.dialog.classList.remove(...coresDialogo)
+        this.dialog.classList.remove(...coresDialogo, "cobertura")
         if (config.corDialogo) {
             this.dialog.classList.add(config.corDialogo)
         }
@@ -114,6 +118,39 @@ export class Dialogo extends Componente {
             botao.classList.add(cor)
         }
     }
+
+    public abrirCobertura() {
+        if (this.dialog.open || this.promiseDialog) return
+        
+        this.dialog.classList.remove(...coresDialogo)
+        this.configurarBackdrop(true)
+        this.configurarTitulo()
+        this.conteudo.replaceChildren(this.conteudoCobertura)
+        this.dialog.classList.add("cobertura")
+        this.dialog.showModal()
+    }
+
+    public fecharCobertura() {
+        if (this.dialog.classList.contains("cobertura")) {
+            this.dialog.close()
+        }
+    }
+
+    private criarConteudoCobertura(): HTMLDivElement {
+        const div = document.createElement("div")
+        const img = document.createElement("img")
+        const p = document.createElement("p")
+
+        div.classList.add("conteudo-cobertura")
+        img.src = "/ativos/ilustracoes/il-16-processamento.webp"
+        p.textContent = "Aguarde um momento"
+
+        div.append(img, p)
+
+        return div
+    }
+
+
 }
 
 export async function incluirDialogo(): Promise<Dialogo> {

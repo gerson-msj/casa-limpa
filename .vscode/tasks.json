@@ -2,8 +2,9 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "npm",
-			"script": "bun --hot ./src/server.ts",
+			"type": "process",
+			"command": "bun",
+			"args": ["--hot", "./src/server.ts"],
 			"problemMatcher": {
 				"owner": "bun-server",
 				"pattern": {
@@ -25,7 +26,7 @@
 				"isDefault": true
 			},
 			"label": "bun: dev",
-			"detail": "bun run bun --hot ./src/server.ts - package.json"
+			"detail": "bun --hot ./src/server.ts"
 		},
 		{
 			"label": "Abrir localhost no Chrome",

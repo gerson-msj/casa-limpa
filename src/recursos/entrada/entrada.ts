@@ -1,12 +1,10 @@
-import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
-import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
+import type { Dialogo } from "../../componentes/dialogo"
 import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro"
 import { incluirSenha, Senha } from "../../componentes/senha"
 import { Rotas } from "../../rotas"
 import ManipuladorPagina from "../manipulador-pagina"
 import { httpStatus } from "../../servicos/http.contracts"
-import { validarSessaoCliente } from "../sessao/sessao.client.service"
 
 const campos = {
     nomeUsuario: HTMLInputElement,
@@ -87,20 +85,18 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
     }
 }
 
-await iniciarPagina(async () => {
-    await validarSessaoCliente("livre")
+await iniciarPagina(
+    "livre",
+    async (_cabecalho, dialogo) => {
+        const [, mensagemErro] = await Promise.all([
+            incluirSenha(),
+            incluirMensagemErro()
+        ])
 
-    const [_cabecalho, dialogo, _senha, mensagemErro] = await Promise.all([
-        incluirCabecalho(),
-        incluirDialogo(),
-        incluirSenha(),
-        incluirMensagemErro()
-    ])
-
-    const pagina = new Entrada(dialogo, mensagemErro)
-    await pagina.aguardarImagem()
-
-}, Rotas.entrada, () => {
-    document.getElementById("nomeUsuario")?.focus()
-})
+        const pagina = new Entrada(dialogo, mensagemErro)
+        await pagina.aguardarImagem()
+    },
+    Rotas.entrada,
+    () => document.getElementById("nomeUsuario")?.focus()
+)
 

@@ -1,10 +1,8 @@
-import { incluirCabecalho } from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
-import { Dialogo, incluirDialogo } from "../../componentes/dialogo"
+import type { Dialogo } from "../../componentes/dialogo"
 import { parametrizarRota, Rotas } from "../../rotas"
 import type { ModeloItem, RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
-import { validarSessaoCliente } from "../sessao/sessao.client.service"
 import { HomeInclusao } from "./home.inclusao"
 
 
@@ -108,18 +106,14 @@ class CardItem {
     }
 }
 
-await iniciarPagina(async () => {
-    await validarSessaoCliente("restrita")
-
-    const [cabecalho, dialogo] = await Promise.all([
-        incluirCabecalho(),
-        incluirDialogo()
-    ])
-
-    cabecalho.permitirSaida(dialogo)
-    const home = new Home(dialogo)
-    await home.aguardarImagens()
-    await home.consultarItens()
-
-}, Rotas.home)
+await iniciarPagina(
+    "restrita",
+    async (cabecalho, dialogo) => {
+        cabecalho.permitirSaida(dialogo)
+        const home = new Home(dialogo)
+        await home.aguardarImagens()
+        await home.consultarItens()
+    },
+    Rotas.home
+)
 

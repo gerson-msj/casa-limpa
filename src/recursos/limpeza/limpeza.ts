@@ -1,15 +1,12 @@
-import Cabecalho, { incluirCabecalho } from "../../componentes/cabecalho"
+import type Cabecalho from "../../componentes/cabecalho"
 import { iniciarPagina } from "../../componentes/carga"
-import { Cobertura, incluirCobertura } from "../../componentes/cobertura"
 import { incluirData, type Data } from "../../componentes/data"
-import { incluirDialogo } from "../../componentes/dialogo"
 import type { Dialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
 import { obterParametroRota } from "../../servicos/http.client.service"
 import { httpStatus } from "../../servicos/http.contracts"
 import type { ModeloItem } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
-import { validarSessaoCliente } from "../sessao/sessao.client.service"
 
 const tipos = {
     nome: HTMLHeadingElement,
@@ -43,10 +40,9 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
     constructor(
         private readonly cabecalho: Cabecalho,
         dialogo: Dialogo,
-        private readonly data: Data,
-        cobertura: Cobertura
+        private readonly data: Data
     ) {
-        super(dialogo, tipos, cobertura)
+        super(dialogo, tipos)
         this.dataInicial = data.value
         this.definirComportamentos()
         this.atualizarEstadoBotoes()
@@ -189,18 +185,13 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
     }
 }
 
-await iniciarPagina(async () => {
-    await validarSessaoCliente("restrita")
-
-    const [cabecalho, dialogo, data, cobertura] = await Promise.all([
-        incluirCabecalho(),
-        incluirDialogo(),
-        incluirData(),
-        incluirCobertura()
-    ])
-
-    const limpeza = new Limpeza(cabecalho, dialogo, data, cobertura)
-    await limpeza.consultarItem()
-}, Rotas.limpeza, () => {
-    document.querySelector<Data>("data-casa")?.focus()
-})
+await iniciarPagina(
+    "restrita",
+    async (cabecalho, dialogo) => {
+        const data = await incluirData()
+        const limpeza = new Limpeza(cabecalho, dialogo, data)
+        await limpeza.consultarItem()
+    },
+    Rotas.limpeza,
+    () => document.querySelector<Data>("data-casa")?.focus()
+)

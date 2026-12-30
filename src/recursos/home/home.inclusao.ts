@@ -118,7 +118,7 @@ export class HomeInclusao extends ManipuladorPagina<typeof tiposInclusao> {
         this.bloquearForm(true)
         let focarNome = false
 
-        await this.requisicao(Rotas.apiItem, "POST", pedido)
+        await this.requisicao(Rotas.apiItem, {}, "POST", pedido)
             .sucesso(async () => {
                 await this.acaoInclusao?.()
                 formIncluir.reset()

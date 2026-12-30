@@ -1,12 +1,10 @@
-import { incluirCabecalho } from "../../componentes/cabecalho";
 import { iniciarPagina } from "../../componentes/carga";
-import { Dialogo, incluirDialogo } from "../../componentes/dialogo";
+import type { Dialogo } from "../../componentes/dialogo";
 import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro";
 import { incluirSenha, Senha } from "../../componentes/senha";
 import { Rotas } from "../../rotas";
 import { httpStatus } from "../../servicos/http.contracts";
 import ManipuladorPagina from "../manipulador-pagina";
-import { validarSessaoCliente } from "../sessao/sessao.client.service";
 import { validarCadastro } from "./cadastro.validacao";
 
 const campos = {
@@ -111,7 +109,7 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
         this.elementos.fieldset.disabled = true
         this.atualizarEstadoBotaoCadastrar()
 
-        await this.requisicao(Rotas.apiCadastro, "POST", pedido)
+        await this.requisicao(Rotas.apiCadastro, {}, "POST", pedido)
             .sucesso(() => this.cadastroSucesso())
             .erro([httpStatus.requisicaoInvalida], erro => {
                 this.mensagemErro.incluirErrosCampo(erro.details)
@@ -136,19 +134,17 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
     }
 }
 
-await iniciarPagina(async () => {
-    await validarSessaoCliente("livre")
+await iniciarPagina(
+    "livre",
+    async (_cabecalho, dialogo) => {
+        const [, mensagemErro] = await Promise.all([
+            incluirSenha(),
+            incluirMensagemErro()
+        ])
 
-    const [_cabecalho, dialogo, _senha, mensagemErro] = await Promise.all([
-        incluirCabecalho(),
-        incluirDialogo(),
-        incluirSenha(),
-        incluirMensagemErro()
-    ])
-
-    const pagina = new Cadastro(dialogo, mensagemErro)
-    await pagina.aguardarImagem()
-
-}, Rotas.cadastro, () => {
-    document.getElementById("nomeUsuario")?.focus()
-})
+        const pagina = new Cadastro(dialogo, mensagemErro)
+        await pagina.aguardarImagem()
+    },
+    Rotas.cadastro,
+    () => document.getElementById("nomeUsuario")?.focus()
+)

@@ -1,7 +1,6 @@
 dialog {
     --cor-borda-dialogo: var(--cor-contorno);
-    --sombra-dialogo: 0 4px 16px
-        color-mix(in srgb, var(--cor-borda-dialogo) 35%, transparent);
+    --sombra-dialogo: 0 4px 16px color-mix(in srgb, var(--cor-borda-dialogo) 35%, transparent);
 
     position: fixed;
     inset: 25dvh 0 auto;
@@ -19,11 +18,20 @@ dialog {
         opacity 200ms ease,
         transform 200ms ease,
         display 200ms allow-discrete,
-        overlay 200ms allow-discrete;    
-        
+        overlay 200ms allow-discrete;
+
     border: 1px solid var(--cor-borda-dialogo);
     border-radius: 8px;
     box-shadow: var(--sombra-dialogo);
+
+    &.cobertura {
+        min-width: auto;
+        outline: none;
+
+        >.botoes-dialogo {
+            display: none;
+        }
+    }
 }
 
 dialog[open] {
@@ -42,7 +50,7 @@ dialog.destrutivo {
 dialog.primario {
     background-color: color-mix(in srgb, var(--cor-fundo-suave) 50%, var(--cor-fundo));
     color: var(--cor-identidade);
-    border-color: var(--cor-identidade);   
+    border-color: var(--cor-identidade);
 }
 
 dialog.secundario {
@@ -57,14 +65,31 @@ dialog.destrutivo {
     border-color: var(--cor-erro);
 }
 
-dialog::backdrop {
-    background-color: transparent;
-    backdrop-filter: blur(0);
-    transition:
-        background-color 200ms ease,
-        backdrop-filter 200ms ease,
-        display 200ms allow-discrete,
-        overlay 200ms allow-discrete;
+dialog {
+
+    &::backdrop {
+        background-color: transparent;
+        backdrop-filter: blur(0);
+        transition:
+            background-color ease,
+            backdrop-filter ease,
+            display allow-discrete,
+            overlay allow-discrete;
+
+        transition-delay: 0s;
+        transition-duration: 200ms;
+    }
+
+    &.cobertura,
+    &.cobertura::backdrop {
+        transition-duration: 100ms;
+    }
+
+    &.cobertura[open],
+    &.cobertura[open]::backdrop {
+        transition-delay: 3s;
+        transition-duration: 3s;
+    }
 }
 
 dialog[open]::backdrop {
@@ -85,6 +110,7 @@ dialog[open]::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     dialog,
     dialog::backdrop {
         transition: none;
@@ -104,9 +130,26 @@ dialog[open]::backdrop {
     margin-top: 10px;
 }
 
-.botoes-dialogo > button {
+.botoes-dialogo>button {
     min-width: 0;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
+}
+
+.conteudo-cobertura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    img {
+        width: 150px;
+        margin-top: -5px;
+    }
+
+    p {
+        font-size: 18px;
+        color: var(--cor-identidade);
+    }
 }

@@ -58,3 +58,21 @@ const server: Bun.Server<unknown> = Bun.serve({
 })
 
 console.info(`Servidor rodando em ${server.url}`)
+
+async function encerrarServidor(): Promise<void> {
+    console.info("Encerrando servidor...")
+    await server.stop()
+    console.info("Servidor encerrado.")
+    process.exit(0)
+}
+
+// O Bun preserva os ouvintes do processo ao recarregar com --hot.
+const estado = globalThis as typeof globalThis & { encerrarCasaLimpa?: typeof encerrarServidor }
+if (estado.encerrarCasaLimpa) {
+    process.off("SIGINT", estado.encerrarCasaLimpa)
+    process.off("SIGTERM", estado.encerrarCasaLimpa)
+}
+estado.encerrarCasaLimpa = encerrarServidor
+
+process.once("SIGINT", encerrarServidor)
+process.once("SIGTERM", encerrarServidor)

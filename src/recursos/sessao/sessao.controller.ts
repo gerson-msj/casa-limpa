@@ -4,7 +4,7 @@ import { obterSessaoPorId } from "./sessao.repository"
 import { encerrarSessao } from "./sessao.server.service"
 import { httpStatus } from "../../servicos/http.contracts"
 
-export type sessaoResponse = {
+export type SessaoResponse = {
     autenticado: boolean
 }
 
@@ -17,7 +17,7 @@ export async function getSessao(request: Bun.BunRequest): Promise<Response> {
         autenticado = !!sessao && sessao.dhValidade.getTime() > Date.now();
     }
 
-    const response: sessaoResponse = { autenticado };
+    const response: SessaoResponse = { autenticado };
 
     return Response.json(response, {
         status: 200,
