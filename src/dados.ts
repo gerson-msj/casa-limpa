@@ -11,6 +11,21 @@ export function gerarDataHoraUtc(dias = 0): string {
     return data.toISOString()
 }
 
+const formatoDataBrasilia = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Sao_Paulo"
+})
+
+export function obterDataHoje(): string {
+    return formatoDataBrasilia.format(new Date())
+}
+
+export function ehData(valor: string): boolean {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor) || valor.startsWith("0000-")) return false
+
+    const data = new Date(valor)
+    return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor
+}
+
 export function ehUuidV7(valor: string): boolean {
     const formato = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     return formato.test(valor)

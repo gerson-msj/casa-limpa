@@ -11,10 +11,10 @@
 </head>
 
 <body>
-    <dialogo-casa></dialogo-casa>
+    <dialogo-casa id="dialogo"></dialogo-casa>
 
     <carga-casa>
-        <cabecalho-casa voltar="/home"></cabecalho-casa>
+        <cabecalho-casa id="cabecalho" voltar="/home"></cabecalho-casa>
 
         <main>
             <div class="container">
@@ -37,7 +37,7 @@
 
                 <div class="campo">
                     <label for="dataCasa">Data da limpeza</label>
-                    <data-casa></data-casa>
+                    <data-casa id="data"></data-casa>
                     <p class="texto-complementar">Escolha uma data até hoje</p>
                 </div>
 
@@ -65,6 +65,8 @@
                     <button type="button" class="secundario" id="cancelar" disabled>Cancelar</button>
                     <button type="button" class="primario" id="registrarLimpeza">Registrar limpeza</button>
                 </div>
+
+                <mensagem-erro-casa id="mensagemErro"></mensagem-erro-casa>
 
             </div>
         </main>

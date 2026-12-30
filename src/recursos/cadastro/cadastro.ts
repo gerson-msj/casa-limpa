@@ -1,5 +1,4 @@
 import { iniciarPagina } from "../../componentes/carga";
-import type { Dialogo } from "../../componentes/dialogo";
 import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro";
 import { incluirSenha, Senha } from "../../componentes/senha";
 import { Rotas } from "../../rotas";
@@ -14,6 +13,7 @@ const campos = {
 }
 
 const controles = {
+    mensagemErro: MensagemErro,
     form: HTMLFormElement,
     fieldset: HTMLFieldSetElement,
     cadastrar: HTMLButtonElement,
@@ -32,11 +32,8 @@ export type PedidoCadastro = {
 
 class Cadastro extends ManipuladorPagina<typeof elementos> {
 
-    constructor(
-        dialogo: Dialogo,
-        private readonly mensagemErro: MensagemErro
-    ) {
-        super(dialogo, elementos)
+    constructor() {
+        super(elementos)
         this.definirComportamento()
     }
 
@@ -65,18 +62,18 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
 
         this.elementos.nomeUsuario.addEventListener("input", () => {
             this.atualizarEstadoBotaoCadastrar()
-            this.mensagemErro.removerErroCampo("nomeUsuario")
+            this.elementos.mensagemErro.removerErroCampo("nomeUsuario")
         })
 
         this.elementos.senha.addEventListener("input", () => {
             this.atualizarEstadoBotaoCadastrar()
-            this.mensagemErro.removerErroCampo("senha")
-            this.mensagemErro.removerErroCampo("confirmacaoSenha")
+            this.elementos.mensagemErro.removerErroCampo("senha")
+            this.elementos.mensagemErro.removerErroCampo("confirmacaoSenha")
         })
 
         this.elementos.confirmacaoSenha.addEventListener("input", () => {
             this.atualizarEstadoBotaoCadastrar()
-            this.mensagemErro.removerErroCampo("confirmacaoSenha")
+            this.elementos.mensagemErro.removerErroCampo("confirmacaoSenha")
         })
     }
 
@@ -93,7 +90,7 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
         const validacoes = validarCadastro(this.cadastro)
         if (!!validacoes) {
             Object.entries(validacoes).forEach(([campo, mensagens]) => {
-                mensagens.forEach(mensagem => this.mensagemErro.incluirErroCampo(campo, mensagem))
+                mensagens.forEach(mensagem => this.elementos.mensagemErro.incluirErroCampo(campo, mensagem))
             })
             return false
         } else {
@@ -112,7 +109,7 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
         await this.requisicao(Rotas.apiCadastro, {}, "POST", pedido)
             .sucesso(() => this.cadastroSucesso())
             .erro([httpStatus.requisicaoInvalida], erro => {
-                this.mensagemErro.incluirErrosCampo(erro.details)
+                this.elementos.mensagemErro.incluirErrosCampo(erro.details)
             })
             .encerramento(() => {
                 this.elementos.fieldset.disabled = false
@@ -123,7 +120,7 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
     }
 
     private async cadastroSucesso(): Promise<void> {
-        await this.dialogo.exibir({
+        await this.elementos.dialogo.exibir({
             titulo: "Cadastro concluído",
             mensagem: "Sua conta foi criada e você já está conectado.",
             ok: "OK",
@@ -136,13 +133,13 @@ class Cadastro extends ManipuladorPagina<typeof elementos> {
 
 await iniciarPagina(
     "livre",
-    async (_cabecalho, dialogo) => {
-        const [, mensagemErro] = await Promise.all([
+    async () => {
+        await Promise.all([
             incluirSenha(),
             incluirMensagemErro()
         ])
 
-        const pagina = new Cadastro(dialogo, mensagemErro)
+        const pagina = new Cadastro()
         await pagina.aguardarImagem()
     },
     Rotas.cadastro,

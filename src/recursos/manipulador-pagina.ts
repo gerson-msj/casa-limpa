@@ -1,6 +1,12 @@
-import type { Dialogo } from "../componentes/dialogo"
+import Cabecalho from "../componentes/cabecalho"
+import { Dialogo } from "../componentes/dialogo"
 import type { Rota } from "../rotas"
 import { Resposta, type Method } from "../servicos/http.client.service"
+
+const tiposComuns = {
+    cabecalho: Cabecalho,
+    dialogo: Dialogo
+}
 
 /**
  * Tipo da relação contendo os construtores dos elementos,
@@ -25,22 +31,19 @@ type Elementos<T extends CtorElementos> = {
  */
 export default abstract class ManipuladorPagina<T extends CtorElementos> {
 
-    protected readonly elementos: Elementos<T>
+    protected readonly elementos: Elementos<T & typeof tiposComuns>
 
     /**
      * Realiza a busca das instâncias dos elementos na página,
      * de acordo com a relação de elementos informada.
      * 
      * Disponibiliza os elementos em this.elementos.
-     * @param dialogo Instância do Dialogo.
      * @param construtoresElementos Relação de construtores dos elementos.
      */
-    constructor(
-        protected readonly dialogo: Dialogo,
-        construtoresElementos: T
-    ) {
+    constructor(construtoresElementos: T) {
+        const tipos = { ...construtoresElementos, ...tiposComuns }
         this.elementos = Object.fromEntries(
-            Object.entries(construtoresElementos).map(([id, tipo]) => {
+            Object.entries(tipos).map(([id, tipo]) => {
                 const el = document.getElementById(id)
 
                 if (!(el instanceof tipo)) {
@@ -51,7 +54,7 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
 
                 return [id, el]
             })
-        ) as Elementos<T>
+        ) as Elementos<typeof tipos>
     }
 
     private readonly antesDeSair = (evento: BeforeUnloadEvent): void => {
@@ -80,7 +83,7 @@ export default abstract class ManipuladorPagina<T extends CtorElementos> {
         apresentarMensagens: boolean = true
     ): Resposta<TResposta> {
         return new Resposta<TResposta>(
-            this.dialogo,
+            this.elementos.dialogo,
             rota,
             parametros,
             metodo,

@@ -1,4 +1,3 @@
-import type { Dialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
 import { httpStatus } from "../../servicos/http.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
@@ -56,8 +55,8 @@ export class HomeInclusao extends ManipuladorPagina<typeof tiposInclusao> {
     private acaoInclusao?: () => void | Promise<void>
     
     
-    constructor(dialogo: Dialogo) {
-        super(dialogo, tiposInclusao)
+    constructor() {
+        super(tiposInclusao)
 
         this.elementos.exibirIncluirItem.addEventListener("click", () => this.alternarExibicao())
         this.elementos.formIncluir.addEventListener("reset", () => this.formReset())

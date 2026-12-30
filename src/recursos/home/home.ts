@@ -1,5 +1,4 @@
 import { iniciarPagina } from "../../componentes/carga"
-import type { Dialogo } from "../../componentes/dialogo"
 import { parametrizarRota, Rotas } from "../../rotas"
 import type { ModeloItem, RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
@@ -22,9 +21,10 @@ class Home extends ManipuladorPagina<typeof tipos> {
 
     private cardItens!: cardItens
 
-    constructor(dialogo: Dialogo) {
-        super(dialogo, tipos)
-        new HomeInclusao(this.dialogo)
+    constructor() {
+        super(tipos)
+        this.elementos.cabecalho.permitirSaida(this.elementos.dialogo)
+        new HomeInclusao()
             .aoIncluir(() => this.consultarItens())
         this.cardItens = new cardItens(this.elementos.templateCardItem, this.elementos.listagem);
     }
@@ -108,9 +108,8 @@ class CardItem {
 
 await iniciarPagina(
     "restrita",
-    async (cabecalho, dialogo) => {
-        cabecalho.permitirSaida(dialogo)
-        const home = new Home(dialogo)
+    async () => {
+        const home = new Home()
         await home.aguardarImagens()
         await home.consultarItens()
     },

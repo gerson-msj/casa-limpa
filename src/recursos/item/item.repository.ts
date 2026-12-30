@@ -1,4 +1,4 @@
-import type { Row } from "@libsql/client";
+import type { Row, Transaction } from "@libsql/client";
 import { db, type Item } from "../../dados";
 import { normalizarTexto } from "../../servicos/html.service";
 
@@ -48,6 +48,26 @@ export async function obterItens(idUsuario: string): Promise<Item[]> {
     )
 
     return rs.rows.map(map).filter(item => item !== undefined)
+}
+
+export async function atualizarItem(idUsuario: string, item: Item, tx?: Transaction): Promise<void> {
+    await (tx ?? db).execute({
+        sql: `
+            UPDATE Itens SET 
+                Nome = :nome,
+                NomeNormalizado = :nomeNormalizado,
+                AnotacaoPermanente = :anotacaoPermanente
+            WHERE 
+                Id = :id AND
+                IdUsuario = :idUsuario`,
+        args: {
+            nome: item.nome,
+            nomeNormalizado: normalizarTexto(item.nome),
+            anotacaoPermanente: item.anotacaoPermanente ?? null,
+            id: item.id,
+            idUsuario: idUsuario
+        }
+    })
 }
 
 function map(row: Row | undefined): Item | undefined {

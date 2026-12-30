@@ -1,8 +1,7 @@
 import { validarSessaoCliente, type Area } from "../recursos/sessao/sessao.client.service";
-import type Cabecalho from "./cabecalho";
 import { incluirCabecalho } from "./cabecalho";
 import Componente from "./componente";
-import { incluirDialogo, type Dialogo } from "./dialogo";
+import { incluirDialogo } from "./dialogo";
 
 export default class Carga extends Componente {
     constructor() {
@@ -31,7 +30,7 @@ export default class Carga extends Componente {
 
 export async function iniciarPagina(
     area: Area,
-    main: (cabecalho: Cabecalho, dialogo: Dialogo) => Promise<void>,
+    main: () => Promise<void>,
     caminhoNovaTentativa: string,
     aposExibirPagina?: () => void
 ): Promise<void> {
@@ -40,14 +39,14 @@ export async function iniciarPagina(
     await carga.carregamento
 
     try {
-        const [cabecalho, dialogo] = await Promise.all([
+        const [, dialogo] = await Promise.all([
             incluirCabecalho(),
             incluirDialogo()
         ])
 
         if (!await validarSessaoCliente(area, dialogo)) return
 
-        await main(cabecalho, dialogo)
+        await main()
 
         carga.exibirPagina()
         aposExibirPagina?.()

@@ -1,5 +1,4 @@
 import { iniciarPagina } from "../../componentes/carga"
-import type { Dialogo } from "../../componentes/dialogo"
 import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-erro"
 import { incluirSenha, Senha } from "../../componentes/senha"
 import { Rotas } from "../../rotas"
@@ -12,6 +11,7 @@ const campos = {
 }
 
 const controles = {
+    mensagemErro: MensagemErro,
     form: HTMLFormElement,
     fieldset: HTMLFieldSetElement,
     entrar: HTMLButtonElement,
@@ -26,18 +26,15 @@ export type ModeloEntrada = Record<campo, string>
 export type PedidoEntrada = { modelo: ModeloEntrada }
 
 class Entrada extends ManipuladorPagina<typeof elementos> {
-    constructor(
-        dialogo: Dialogo,
-        private readonly mensagemErro: MensagemErro
-    ) {
-        super(dialogo, elementos)
+    constructor() {
+        super(elementos)
         const { form } = this.elementos
         this.atualizarEstadoBotaoEntrar()
 
         form.addEventListener("submit", ev => this.realizarEntrada(ev))
         const aoEditar = () => {
             this.atualizarEstadoBotaoEntrar()
-            this.mensagemErro.removerErros()
+            this.elementos.mensagemErro.removerErros()
         }
         for (const nome of nomesCampos) {
             this.elementos[nome].addEventListener("input", aoEditar)
@@ -66,7 +63,7 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
 
         const pedido: PedidoEntrada = { modelo: this.modelo }
 
-        this.mensagemErro.removerErros()
+        this.elementos.mensagemErro.removerErros()
         form.inert = true
         fieldset.disabled = true
         this.atualizarEstadoBotaoEntrar()
@@ -74,7 +71,7 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
         await this.requisicao(Rotas.apiEntrada, {}, "POST", pedido)
             .sucesso(() => window.location.replace(Rotas.home))
             .erro([httpStatus.requisicaoInvalida], erro => {
-                this.mensagemErro.incluirErroMensagem(erro.message)
+                this.elementos.mensagemErro.incluirErroMensagem(erro.message)
             })
             .encerramento(() => {
                 fieldset.disabled = false
@@ -87,13 +84,13 @@ class Entrada extends ManipuladorPagina<typeof elementos> {
 
 await iniciarPagina(
     "livre",
-    async (_cabecalho, dialogo) => {
-        const [, mensagemErro] = await Promise.all([
+    async () => {
+        await Promise.all([
             incluirSenha(),
             incluirMensagemErro()
         ])
 
-        const pagina = new Entrada(dialogo, mensagemErro)
+        const pagina = new Entrada()
         await pagina.aguardarImagem()
     },
     Rotas.entrada,

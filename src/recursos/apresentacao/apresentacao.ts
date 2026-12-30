@@ -1,5 +1,4 @@
 import { iniciarPagina } from "../../componentes/carga"
-import type { Dialogo } from "../../componentes/dialogo"
 import { Rotas } from "../../rotas"
 import ManipuladorPagina from "../manipulador-pagina"
 
@@ -11,8 +10,8 @@ const tipos = {
 
 class Apresentacao extends ManipuladorPagina<typeof tipos> {
 
-    constructor(dialogo: Dialogo) {
-        super(dialogo, tipos)
+    constructor() {
+        super(tipos)
         this.definirComportamento()
     }
 
@@ -28,8 +27,8 @@ class Apresentacao extends ManipuladorPagina<typeof tipos> {
 
 await iniciarPagina(
     "livre",
-    async (_cabecalho, dialogo) => {
-        const apresentacao = new Apresentacao(dialogo)
+    async () => {
+        const apresentacao = new Apresentacao()
         await apresentacao.aguardarImagens()
     },
     "/"

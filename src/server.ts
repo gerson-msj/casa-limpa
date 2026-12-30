@@ -9,6 +9,7 @@ import { postEntrada } from "./recursos/entrada/entrada.controller"
 import { getSessao, deleteSessao } from "./recursos/sessao/sessao.controller"
 import { acao, acaoAutenticada, exporDiretorioAtivo } from "./servicos/http.server.service"
 import { getItem, getItens, postItem } from "./recursos/item/item.controller"
+import { postLimpeza } from "./recursos/limpeza/limpeza.controller"
 
 const server: Bun.Server<unknown> = Bun.serve({
     hostname: Bun.env.RENDER === "true" ? "0.0.0.0" : "localhost",
@@ -47,6 +48,7 @@ const server: Bun.Server<unknown> = Bun.serve({
         
         // Limpeza
         [Rotas.limpeza]: limpeza,
+        [Rotas.apiLimpeza]: { POST: acaoAutenticada(postLimpeza, "Não foi possível registrar a limpeza.") },
 
         // Item
         [Rotas.apiItem]: {

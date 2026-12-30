@@ -1,5 +1,5 @@
 import { ehUuidV7 } from "../../dados"
-import { headersSemCache, removerCookie } from "../../servicos/http.server.service"
+import { headersSemCache, removerCookie, type AcaoHttp } from "../../servicos/http.server.service"
 import { obterSessaoPorId } from "./sessao.repository"
 import { encerrarSessao } from "./sessao.server.service"
 import { httpStatus } from "../../servicos/http.contracts"
@@ -8,7 +8,7 @@ export type SessaoResponse = {
     autenticado: boolean
 }
 
-export async function getSessao(request: Bun.BunRequest): Promise<Response> {
+export const getSessao: AcaoHttp = async (request) => {
     let autenticado = false;
     const valor = request.cookies.get("sessao");
 
@@ -20,12 +20,12 @@ export async function getSessao(request: Bun.BunRequest): Promise<Response> {
     const response: SessaoResponse = { autenticado };
 
     return Response.json(response, {
-        status: 200,
+        status: httpStatus.sucesso,
         headers: headersSemCache,
     });
 }
 
-export async function deleteSessao(request: Bun.BunRequest): Promise<Response> {
+export const deleteSessao: AcaoHttp = async (request) => {
     await encerrarSessao(request.cookies.get("sessao"))
     removerCookie(request)
     return new Response(null, { status: httpStatus.semConteudo, headers: headersSemCache })
