@@ -4,6 +4,7 @@ import { httpStatus } from "../../servicos/http.contracts"
 import { incluirItem, obterItens, obterItemPorId, obterItemPorNomeNormalizado } from "./item.repository"
 import type { ModeloInclusaoItem, PedidoInclusaoItem } from "../home/home.inclusao"
 import type { ModeloItem, RespostaListarItens } from "./item.contracts"
+import type { Item } from "../../dados"
 
 export const postItem: AcaoHttpAutenticada = async (idUsuario, request) => {
     const { modelo } = await lerJson<PedidoInclusaoItem>(request)
@@ -52,7 +53,7 @@ async function obterItem(idUsuario: string, id?: string): Promise<ModeloItem | u
         id: item.id,
         nome: item.nome,
         nomeNormalizado: item.nomeNormalizado,
-        anotacaoPermanente: item.anotacaoPermanente
+        anotacaoPermanente: item.anotacaoPermanente,
     }
 }
 
@@ -77,13 +78,26 @@ async function realizarInclusao(idUsuario: string, modelo: ModeloInclusaoItem): 
 }
 
 async function listarItens(idUsuario: string): Promise<ModeloItem[]> {
-    const itens = await obterItens(idUsuario)
-    return itens.map<ModeloItem>(item => ({
-        id: item.id,
-        nome: item.nome,
-        nomeNormalizado: item.nomeNormalizado,
-        anotacaoPermanente: item.anotacaoPermanente
-    }))
+    const itens: ModeloItem[] = []
+    const itensAgrupados = await obterItens(idUsuario)
+
+    itensAgrupados.forEach(i => {
+        const item: ModeloItem = {
+            id: i.id,
+            nome: i.nome,
+            nomeNormalizado: i.nomeNormalizado,
+            anotacaoPermanente: i.anotacaoPermanente,
+            estado: "semRegistros"
+        }
+
+        if (i.datasLimpeza.length === 1) {
+            item.estado = "conhecendoRitmo"
+        }
+
+        itens.push(item)
+    })
+
+    return itens
 }
 
 

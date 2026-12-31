@@ -11,7 +11,8 @@ const tipos = {
     convite: HTMLDivElement,
     listagem: HTMLDivElement,
     inclusao: HTMLDivElement,
-    templateCardItem: HTMLTemplateElement
+    templateCardItem: HTMLTemplateElement,
+    blocoIl04: HTMLDivElement
 }
 
 class Home extends ManipuladorPagina<typeof tipos> {
@@ -46,11 +47,12 @@ class Home extends ManipuladorPagina<typeof tipos> {
     }
 
     private definirApresentacao() {
-        const { ilustracao, convite, listagem } = this.elementos
+        const { ilustracao, convite, listagem, blocoIl04 } = this.elementos
         const possuiItens = this.itens.length !== 0
         ilustracao.hidden = possuiItens
         convite.hidden = possuiItens
         listagem.hidden = !possuiItens
+        blocoIl04.hidden = !possuiItens
     }
 }
 

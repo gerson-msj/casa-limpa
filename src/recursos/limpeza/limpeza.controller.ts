@@ -1,4 +1,5 @@
-import { db, ehData, obterDataHoje } from "../../dados";
+import { db } from "../../dados";
+import { ehData, obterDataHoje } from "../../servicos/data.service";
 import { httpStatus, type ErroHttp } from "../../servicos/http.contracts";
 import { lerJson, respostaErro, type AcaoHttpAutenticada } from "../../servicos/http.server.service";
 import { atualizarItem, obterItemPorId } from "../item/item.repository";

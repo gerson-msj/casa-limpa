@@ -127,7 +127,11 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
 
         this.elementos.mensagemErro.removerErros()
         await this.requisicao(Rotas.apiLimpeza, {}, "POST", pedido)
-            .sucesso(() => {
+            .sucesso(async () => {
+                await this.elementos.dialogo.exibir({
+                    mensagem: "A limpeza foi registrada!",
+                    ok: "Ok"
+                })
                 this.protegerSaida(false)
                 window.location.assign(Rotas.home)
             })
