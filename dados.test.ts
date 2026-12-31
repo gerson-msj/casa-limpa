@@ -1,6 +1,6 @@
 import {describe, expect, test} from "bun:test"
 import { obterSessaoPorId } from "./src/recursos/sessao/sessao.repository"
-import { gerarDataHoraUtc } from "./src/dados"
+import { gerarDataHoraUtc, variacaoDatas } from "./src/servicos/data.service"
 
 describe("dados", () => {
     test("leitura sem dados", async () => {
@@ -23,5 +23,15 @@ describe("dados", () => {
         const result = new Date(dh)
         console.log("Data e Hora:", dh, result)
         expect(result).toBeDate()
+    })
+})
+
+describe("datas", () => {
+    test("variacao de datas", () => {
+        const datainicial = "2024-01-31"
+        const dataFinal = "2024-03-01"
+        const result = variacaoDatas(datainicial, dataFinal)
+        console.log("Variação:", result)
+        expect(result).not.toBeUndefined()
     })
 })
