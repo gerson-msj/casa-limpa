@@ -95,6 +95,7 @@ export async function obterItens(idUsuario: string): Promise<ResultadoObterItens
                 item.datasLimpeza.push(dataLimpeza)
             }
 
+            itens.set(key, item)
             return itens
         },
         new Map<string, ResultadoObterItens>()

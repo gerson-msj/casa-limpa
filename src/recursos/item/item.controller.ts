@@ -5,6 +5,7 @@ import { incluirItem, obterItens, obterItemPorId, obterItemPorNomeNormalizado } 
 import type { ModeloInclusaoItem, PedidoInclusaoItem } from "../home/home.inclusao"
 import type { ModeloItem, RespostaListarItens } from "./item.contracts"
 import type { Item } from "../../dados"
+import { ultimaLimpezaAproximada } from "../../servicos/data.service"
 
 export const postItem: AcaoHttpAutenticada = async (idUsuario, request) => {
     const { modelo } = await lerJson<PedidoInclusaoItem>(request)
@@ -77,7 +78,7 @@ async function realizarInclusao(idUsuario: string, modelo: ModeloInclusaoItem): 
     return undefined
 }
 
-async function listarItens(idUsuario: string): Promise<ModeloItem[]> {
+export async function listarItens(idUsuario: string): Promise<ModeloItem[]> {
     const itens: ModeloItem[] = []
     const itensAgrupados = await obterItens(idUsuario)
 
@@ -88,6 +89,10 @@ async function listarItens(idUsuario: string): Promise<ModeloItem[]> {
             nomeNormalizado: i.nomeNormalizado,
             anotacaoPermanente: i.anotacaoPermanente,
             estado: "semRegistros"
+        }
+
+        if (i.datasLimpeza.length > 0) {
+            item.ultimaLimpeza = ultimaLimpezaAproximada(i.datasLimpeza[0]!)
         }
 
         if (i.datasLimpeza.length === 1) {

@@ -1,6 +1,15 @@
 import {describe, expect, test} from "bun:test"
 import { obterSessaoPorId } from "./src/recursos/sessao/sessao.repository"
 import { gerarDataHoraUtc, variacaoDatas } from "./src/servicos/data.service"
+import { listarItens } from "./src/recursos/item/item.controller"
+
+describe("itens", () => {
+    test("Obter itens", async () => {
+        const idUsuario = "01a29556-02d4-70d2-977b-757b3935fcec"
+        const itens = await listarItens(idUsuario)
+        expect(itens).toBeArray()
+    })
+})
 
 describe("dados", () => {
     test("leitura sem dados", async () => {
