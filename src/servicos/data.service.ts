@@ -70,130 +70,6 @@ function diasNoMes(mes: number, ano: number): number {
     return 30 + ((mes + grupo) % 2)
 }
 
-/**
- * Apresenta quanto tempo passou desde a última limpeza, arredondado para a
- * unidade mais próxima conforme as regras da Home.
- * Retorna undefined se uma das datas não for válida.
- */
-export function ultimaLimpezaAproximada(
-    dataLimpeza: string,
-    dataReferencia: string = obterDataHoje()
-): string | undefined {
-    if (!ehData(dataLimpeza) || !ehData(dataReferencia)) return undefined
-
-    const diasPassados = variacaoDias(dataLimpeza, dataReferencia)
-    if (diasPassados <= 0) return "Hoje"
-    if (diasPassados === 1) return "Ontem"
-    if (diasPassados <= 6) return `Há ${numeroPorExtenso(diasPassados)} dias`
-
-    const primeiroMes = adicionarMesesDeCalendario(dataLimpeza, 1)
-    if (dataReferencia < primeiroMes) {
-        const semanas = Math.round(diasPassados / 7)
-        const aproximada = diasPassados % 7 !== 0
-        return formatarPeriodo("semana", semanas, aproximada)
-    }
-
-    const primeiroAno = adicionarMesesDeCalendario(dataLimpeza, 12)
-    if (dataReferencia < primeiroAno) {
-        let mesesCompletos = diferencaMeses(dataLimpeza, dataReferencia)
-        if (adicionarMesesDeCalendario(dataLimpeza, mesesCompletos) > dataReferencia) {
-            mesesCompletos -= 1
-        }
-
-        const inicioDoMes = adicionarMesesDeCalendario(dataLimpeza, mesesCompletos)
-        const inicioDoProximoMes = adicionarMesesDeCalendario(dataLimpeza, mesesCompletos + 1)
-        const diasDoTrecho = variacaoDias(inicioDoMes, dataReferencia)
-        const diasDoMes = variacaoDias(inicioDoMes, inicioDoProximoMes)
-        const mesesArredondados = mesesCompletos + (diasDoTrecho * 2 >= diasDoMes ? 1 : 0)
-
-        if (mesesArredondados === 12) {
-            return formatarPeriodo("ano", 1, dataReferencia !== primeiroAno)
-        }
-
-        const dataDoMesArredondado = adicionarMesesDeCalendario(dataLimpeza, mesesArredondados)
-        return formatarPeriodo("mês", mesesArredondados, dataReferencia !== dataDoMesArredondado)
-    }
-
-    let anosCompletos = new Date(`${dataReferencia}T00:00:00Z`).getUTCFullYear()
-        - new Date(`${dataLimpeza}T00:00:00Z`).getUTCFullYear()
-    if (adicionarMesesDeCalendario(dataLimpeza, anosCompletos * 12) > dataReferencia) {
-        anosCompletos -= 1
-    }
-
-    const inicioDoAno = adicionarMesesDeCalendario(dataLimpeza, anosCompletos * 12)
-    const inicioDoProximoAno = adicionarMesesDeCalendario(dataLimpeza, (anosCompletos + 1) * 12)
-    const diasDoTrecho = variacaoDias(inicioDoAno, dataReferencia)
-    const diasDoAno = variacaoDias(inicioDoAno, inicioDoProximoAno)
-    const anosArredondados = anosCompletos + (diasDoTrecho * 2 >= diasDoAno ? 1 : 0)
-    const dataDoAnoArredondado = adicionarMesesDeCalendario(dataLimpeza, anosArredondados * 12)
-
-    return formatarPeriodo("ano", anosArredondados, dataReferencia !== dataDoAnoArredondado)
-}
-
-function diferencaMeses(dataInicial: string, dataFinal: string): number {
-    const inicio = new Date(`${dataInicial}T00:00:00Z`)
-    const fim = new Date(`${dataFinal}T00:00:00Z`)
-    return (fim.getUTCFullYear() - inicio.getUTCFullYear()) * 12
-        + fim.getUTCMonth() - inicio.getUTCMonth()
-}
-
-function adicionarMesesDeCalendario(data: string, meses: number): string {
-    const [anoInicial, mesInicial, diaInicial] = data.split("-").map(Number) as [number, number, number]
-    const indiceMes = anoInicial * 12 + mesInicial - 1 + meses
-    const ano = Math.floor(indiceMes / 12)
-    const mes = indiceMes % 12 + 1
-    const dia = Math.min(diaInicial, diasNoMes(mes, ano))
-
-    return `${String(ano).padStart(4, "0")}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`
-}
-
-function formatarPeriodo(unidade: "semana" | "mês" | "ano", quantidade: number, aproximada: boolean): string {
-    const feminino = unidade === "semana"
-    const numero = numeroPorExtenso(quantidade, feminino)
-    const quantidadeTexto = aproximada ? `cerca de ${numero}` : numero
-    const unidadeTexto = unidade === "mês"
-        ? quantidade === 1 ? "mês" : "meses"
-        : quantidade === 1 ? unidade : `${unidade}s`
-
-    return `Há ${quantidadeTexto} ${unidadeTexto}`
-}
-
-function numeroPorExtenso(numero: number, feminino = false): string {
-    const unidades = feminino
-        ? ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"]
-        : ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"]
-    const especiais = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"]
-    const dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"]
-
-    if (numero < 10) return unidades[numero] ?? String(numero)
-    if (numero < 20) return especiais[numero - 10] ?? String(numero)
-    if (numero < 100) {
-        const dezena = Math.floor(numero / 10)
-        const unidade = numero % 10
-        const textoDezena = dezenas[dezena] ?? String(numero)
-        return unidade === 0 ? textoDezena : `${textoDezena} e ${unidades[unidade] ?? unidade}`
-    }
-
-    if (numero < 1000) {
-        const centenas = feminino
-            ? ["", "cento", "duzentas", "trezentas", "quatrocentas", "quinhentas", "seiscentas", "setecentas", "oitocentas", "novecentas"]
-            : ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"]
-        if (numero === 100) return "cem"
-
-        const centena = centenas[Math.floor(numero / 100)] ?? String(numero)
-        const resto = numero % 100
-        return resto === 0 ? centena : `${centena} e ${numeroPorExtenso(resto, feminino)}`
-    }
-
-    const milhares = Math.floor(numero / 1000)
-    const resto = numero % 1000
-    const textoMilhar = milhares === 1 ? "mil" : `${numeroPorExtenso(milhares)} mil`
-    if (resto === 0) return textoMilhar
-
-    const conjuncao = resto < 100 || resto % 100 === 0 ? " e " : " "
-    return `${textoMilhar}${conjuncao}${numeroPorExtenso(resto, feminino)}`
-}
-
 type RetornoVariacaoDatas = {
     anos: number
     meses: number
@@ -257,5 +133,61 @@ export function variacaoDatas(dataInicial: string, dataFinal: string = obterData
         meses: mesSoma - mesInicial,
         dias: diaSoma - diaInicial
     }
+}
+
+type MatrizAproximada = [anos: number, meses: number, dias: number, texto: string]
+
+// Em ordem crescente, cada marco inicia uma faixa que vale até o próximo marco, sem incluí-lo.
+const matrizAproximada: MatrizAproximada[] = [
+    [0, 0, 0, "Hoje"],
+    [0, 0, 1, "Ontem"],
+    [0, 0, 2, "Há dois dias"],
+    [0, 0, 3, "Há três dias"],
+    [0, 0, 4, "Há quatro dias"],
+    [0, 0, 5, "Há cinco dias"],
+    [0, 0, 6, "Há seis dias"],
+
+    [0, 0, 7, "Há cerca de uma semana"],
+    [0, 0, 12, "Há cerca de duas semanas"],
+    [0, 0, 19, "Há cerca de três semanas"],
+
+    [0, 0, 24, "Há cerca de um mês"],
+    [0, 1, 23, "Há cerca de dois meses"],
+    [0, 2, 23, "Há cerca de três meses"],
+    [0, 3, 23, "Há cerca de quatro meses"],
+    [0, 4, 23, "Há cerca de cinco meses"],
+    [0, 5, 23, "Há cerca de seis meses"],
+    [0, 6, 23, "Há cerca de sete meses"],
+    [0, 7, 23, "Há cerca de oito meses"],
+    [0, 8, 23, "Há cerca de nove meses"],
+    [0, 9, 23, "Há cerca de dez meses"],
+    [0, 10, 23, "Há cerca de onze meses"],
+
+    [0, 11, 23, "Há cerca de um ano"],
+    [1, 4, 15, "Há cerca de um ano e meio"],
+    [1, 10, 15, "Há cerca de dois anos"],
+    [2, 0, 1, "Há bastante tempo"],
+]
+
+export function ultimaLimpezaAproximada(data: string): string | undefined {
+    const hoje = obterDataHoje()
+    const variacao = variacaoDatas(data, hoje)
+    if (!variacao) {
+        // Uma limpeza pode parecer futura por diferença de fuso horário.
+        return ehData(data) && data > hoje ? "Hoje" : undefined
+    }
+
+    // Como a matriz está em ordem crescente, findLast percorre os marcos do maior
+    // para o menor. Ao primeiro true, retorna a tupla do maior marco já alcançado.
+    // Comparamos anos, meses e dias nessa ordem. A primeira unidade diferente
+    // decide se o marco é menor que a variação. Se todas forem iguais, o <=
+    // inclui o próprio dia em que a faixa começa.
+    const marco = matrizAproximada.findLast(([anos, meses, dias]) => {
+        if (anos !== variacao.anos) return anos < variacao.anos
+        if (meses !== variacao.meses) return meses < variacao.meses
+        return dias <= variacao.dias
+    })
+
+    return marco?.[3]
 }
 
