@@ -7,23 +7,21 @@ const estados = {
     limpezaSugerida: "Limpeza sugerida"
 } as const
 
-type Estado = keyof typeof estados
+export type ItemEstado = keyof typeof estados
 
-export type ModeloItem = {
+export type ModeloObterItem = {
     id: string,
     nome: string,
     nomeNormalizado: string,
-    anotacaoPermanente: string | null,
+    anotacaoPermanente: string | null
+}
 
-    estado?: Estado,
+export type ModeloObterItens = ModeloObterItem & {
+    estado: ItemEstado,
     ultimaLimpeza?: string
     proximaLimpeza?: string
 }
 
-export type ModeloObterItens = {
-
-}
-
 export type RespostaListarItens = {
-    itens: ModeloItem[]
+    itens: ModeloObterItens[]
 }

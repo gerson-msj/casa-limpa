@@ -4,7 +4,7 @@ import { incluirMensagemErro, MensagemErro } from "../../componentes/mensagem-er
 import { Rotas } from "../../rotas"
 import { obterParametroRota } from "../../servicos/http.client.service"
 import { httpStatus, type ErroHttp } from "../../servicos/http.contracts"
-import type { ModeloItem } from "../item/item.contracts"
+import type { ModeloObterItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 
 const tipos = {
@@ -199,7 +199,7 @@ class Limpeza extends ManipuladorPagina<typeof tipos> {
             return
         }
 
-        await this.requisicao<ModeloItem>(Rotas.apiItemId, { id: this.idItem })
+        await this.requisicao<ModeloObterItens>(Rotas.apiItemId, { id: this.idItem })
             .sucesso(item => {
                 if (item) {
                     this.elementos.nome.textContent = item.nome

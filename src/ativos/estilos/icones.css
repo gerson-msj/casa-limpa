@@ -81,6 +81,51 @@
     mask: url("../icones/sem-registros.svg") center / contain no-repeat;
 }
 
+.conhecendo-o-ritmo {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/conhecendo-o-ritmo.svg") center / contain no-repeat;
+}
+
+.limpeza-recente {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/limpeza-recente.svg") center / contain no-repeat;
+}
+
+.no-ritmo-habitual {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/no-ritmo-habitual.svg") center / contain no-repeat;
+}
+
+.limpeza-em-breve {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/limpeza-em-breve.svg") center / contain no-repeat;
+}
+
+.limpeza-sugerida {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background-color: currentColor;
+    transform: translateY(0);
+    mask: url("../icones/limpeza-sugerida.svg") center / contain no-repeat;
+}
+
 .abrir-calendario {
     width: 20px;
     height: 20px;

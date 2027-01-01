@@ -1,6 +1,6 @@
 import { iniciarPagina } from "../../componentes/carga"
 import { parametrizarRota, Rotas } from "../../rotas"
-import type { ModeloItem, RespostaListarItens } from "../item/item.contracts"
+import type { ItemEstado, ModeloObterItens, RespostaListarItens } from "../item/item.contracts"
 import ManipuladorPagina from "../manipulador-pagina"
 import { HomeInclusao } from "./home.inclusao"
 
@@ -18,7 +18,7 @@ const tipos = {
 class Home extends ManipuladorPagina<typeof tipos> {
 
     /** Pode se tornar desnecessário. */
-    private itens: ModeloItem[] = []
+    private itens: ModeloObterItens[] = []
 
     private cardItens!: cardItens
 
@@ -67,7 +67,7 @@ class cardItens {
         this.listagem.replaceChildren()
     }
 
-    public definirItens(itens: ModeloItem[]) {
+    public definirItens(itens: ModeloObterItens[]) {
         this.cards = itens.map(item => new CardItem(this.templateCardItem, item))
         this.apresentarItens()
     }
@@ -84,10 +84,23 @@ class CardItem {
     private gerenciar: HTMLButtonElement
     private estadoIcone: HTMLSpanElement
     private estadoTexto: HTMLSpanElement
+    private ultimaLimpeza: HTMLDivElement
+    private ultimaLimpezaTexto: HTMLParagraphElement
+
+    private get estados(): Record<ItemEstado, { icone: string, texto: string }> {
+        return {
+            "semRegistros": { icone: "sem-registros", texto: "Sem registros" },
+            "conhecendoRitmo": { icone: "conhecendo-o-ritmo", texto: "Conhecendo o ritmo" },
+            "limpo": { icone: "limpeza-recente", texto: "Limpeza recente" },
+            "normal": { icone: "no-ritmo-habitual", texto: "No ritmo habitual" },
+            "proximoDeUmaLimpeza": { icone: "limpeza-em-breve", texto: "Limpeza em breve" },
+            "limpezaSugerida": { icone: "limpeza-sugerida", texto: "Limpeza sugerida" }
+        }
+    }
 
     constructor(
         templateCardItem: HTMLTemplateElement,
-        public readonly item: ModeloItem
+        public readonly item: ModeloObterItens
     ) {
         const fragmento = templateCardItem.content.cloneNode(true) as DocumentFragment
         this.elemento = fragmento.querySelector("article")!
@@ -95,17 +108,32 @@ class CardItem {
         this.gerenciar = this.elemento.querySelector('[data-item="gerenciar"]')!
         this.estadoIcone = this.elemento.querySelector('[data-item="estadoIcone"]')!
         this.estadoTexto = this.elemento.querySelector('[data-item="estadoTexto"]')!
+        this.ultimaLimpeza = this.elemento.querySelector('[data-item="ultimaLimpeza"]')!
+        this.ultimaLimpezaTexto = this.elemento.querySelector('[data-item="ultimaLimpezaTexto"]')!
 
         this.configurarElemento()
     }
 
     private configurarElemento() {
         this.titulo.replaceChildren(this.item.nome)
-        this.estadoTexto.replaceChildren("Sem registros")
+
+        this.estadoIcone.classList.add(this.estados[this.item.estado].icone)
+        this.estadoTexto.replaceChildren(this.estados[this.item.estado].texto)
+        
+        if(this.item.ultimaLimpeza){
+            this.ultimaLimpeza.hidden = false
+            this.ultimaLimpezaTexto.textContent = this.item.ultimaLimpeza
+        } else {
+            this.ultimaLimpeza.hidden = true
+        }
+
         this.elemento.onclick = () => {
             window.location.href = parametrizarRota(Rotas.limpeza, { idItem: this.item.id })
         }
     }
+
+
+
 }
 
 await iniciarPagina(

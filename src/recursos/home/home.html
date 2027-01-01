@@ -33,19 +33,6 @@
                         </div>
 
                         <div class="listagem transicao" id="listagem" hidden>
-                            <article data-item="cardItem" class="item">
-                                <div class="item-titulo">
-                                    <h4 data-item="titulo">Nome do item</h4>
-                                    <button data-item="gerenciar transicao type=" button">
-                                        <span class="icone gerenciar-item" aria-hidden="true"></span>
-                                    </button>
-                                </div>
-
-                                <p data-item="estado" class="item-estado">
-                                    <span data-item="estadoIcone" class="icone sem-registros" aria-hidden="true"></span>
-                                    <span data-item="estadoTexto">Estado</span>
-                                </p>
-                            </article>
                         </div>
 
                         <div class="inclusao transicao" id="inclusao">
@@ -94,9 +81,15 @@
             </div>
 
             <p data-item="estado" class="item-estado">
-                <span data-item="estadoIcone" class="icone sem-registros" aria-hidden="true"></span>
+                <span data-item="estadoIcone" class="icone" aria-hidden="true"></span>
                 <span data-item="estadoTexto">Estado</span>
             </p>
+
+            <div data-item="ultimaLimpeza" class="item-detalhe" hidden>
+                <p class="item-detalhe-identificador">Última limpeza</p>
+                <p data-item="ultimaLimpezaTexto" class="item-detalhe-texto"></p>
+            </div>
+
         </article>
     </template>
 

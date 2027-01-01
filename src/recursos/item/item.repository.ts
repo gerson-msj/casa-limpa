@@ -1,7 +1,7 @@
 import type { Row, Transaction } from "@libsql/client";
 import { db, type Item } from "../../dados";
 import { normalizarTexto } from "../../servicos/html.service";
-import type { ModeloItem } from "./item.contracts";
+import type { ModeloObterItens } from "./item.contracts";
 
 export async function obterItemPorNomeNormalizado(idUsuario: string, nome: string): Promise<Item | undefined> {
 

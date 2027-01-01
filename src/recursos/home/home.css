@@ -19,6 +19,7 @@ main {
 .bloco-il04 {
     margin: 20px;
     opacity: 0.75;
+
     >img {
         max-width: 450px;
         width: 100%;
@@ -172,7 +173,7 @@ main {
     flex-direction: column;
 
     /* Futuramente, quando houver mais linhas dentro do card, migrar para subgrid */
-    justify-content: space-between;
+    justify-content: flex-start;
 
     /* Avaliar futuramente aplicar transição somente o item adicionado.*/
 
@@ -219,3 +220,25 @@ main {
     line-height: 1.35;
 }
 
+.item-detalhe:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: 10px;
+    padding-left: 8px;
+
+    p {
+        margin: 0;
+    }
+
+    .item-detalhe-identificador {
+        color: var(--cor-texto-complementar);
+        font-size: 14px;
+    }
+
+    .item-detalhe-texto {
+        color: var(--cor-texto);
+        font-size: 16px;
+    }
+
+}
