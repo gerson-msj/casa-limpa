@@ -1,7 +1,6 @@
 import type { Row, Transaction } from "@libsql/client";
 import { db, type Item } from "../../dados";
 import { normalizarTexto } from "../../servicos/html.service";
-import type { ModeloObterItens } from "./item.contracts";
 
 export async function obterItemPorNomeNormalizado(idUsuario: string, nome: string): Promise<Item | undefined> {
 
@@ -45,63 +44,43 @@ type ResultadoObterItens = Item & {
 }
 export async function obterItens(idUsuario: string): Promise<ResultadoObterItens[]> {
 
+    // json_group_array reúne as datas de cada item em um único array JSON,
+    // mantendo uma linha por item. Sem limpezas, retorna o texto "[]".
+    // JSON.parse converte esse texto em um array de strings na aplicação.
+    //
+    // Na subconsulta, DESC com LIMIT 5 seleciona as cinco datas mais recentes.
+    // Em json_group_array, ASC organiza essas datas da mais antiga à mais recente
+    // para calcularIntervaloMedio. A última limpeza fica no fim do array.
+    // Na consulta externa, o rowid automático indica a ordem de inserção dos itens.
     const rs = await db.execute({
         sql: `
-            WITH cteLimpezas AS (
-                SELECT
-                    l.IdItem,
-                    l.Data,
-                    ROW_NUMBER() OVER (
-                        PARTITION BY l.IdItem
-                        ORDER BY l.Data DESC
-                    ) AS linha
-                FROM Limpezas AS l
-            )
             SELECT
                 i.Id,
                 i.Nome,
                 i.NomeNormalizado,
                 i.AnotacaoPermanente,
                 i.IdUsuario,
-                l.Data as DataLimpeza
-            FROM 
-                Itens AS i
-                LEFT JOIN cteLimpezas AS l
-                    ON l.IdItem = i.Id
-                    AND l.linha <= 5
-            WHERE
-                IdUsuario = :idUsuario
+                (
+                    SELECT json_group_array(Data ORDER BY Data ASC)
+                    FROM (
+                        SELECT l.Data
+                        FROM Limpezas AS l
+                        WHERE l.IdItem = i.Id
+                        ORDER BY l.Data DESC
+                        LIMIT 5
+                    )
+                ) AS DatasLimpeza
+            FROM Itens AS i
+            WHERE i.IdUsuario = :idUsuario
+            ORDER BY i.rowid ASC
         `,
         args: { idUsuario }
     })
 
-    const map = rs.rows.reduce<Map<string, ResultadoObterItens>>(
-        (itens, row) => {
-            const key = row.Id as string
-            let item = itens.get(key)
-            if (!item) {
-                item = {
-                    id: key,
-                    nome: row.Nome as string,
-                    nomeNormalizado: row.NomeNormalizado as string,
-                    anotacaoPermanente: row.AnotacaoPermanente as string | null,
-                    idUsuario: row.IdUsuario as string,
-                    datasLimpeza: []
-                }
-            }
-
-            const dataLimpeza = row.DataLimpeza as string | null
-            if (dataLimpeza !== null) {
-                item.datasLimpeza.push(dataLimpeza)
-            }
-
-            itens.set(key, item)
-            return itens
-        },
-        new Map<string, ResultadoObterItens>()
-    )
-
-    return [...map.values()]
+    return rs.rows.map(row => ({
+        ...map(row)!,
+        datasLimpeza: JSON.parse(row.DatasLimpeza as string) as string[]
+    }))
 }
 
 export async function atualizarItem(idUsuario: string, item: Item, tx?: Transaction): Promise<void> {

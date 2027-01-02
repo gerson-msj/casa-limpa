@@ -86,6 +86,9 @@ class CardItem {
     private estadoTexto: HTMLSpanElement
     private ultimaLimpeza: HTMLDivElement
     private ultimaLimpezaTexto: HTMLParagraphElement
+    private proximaLimpeza: HTMLDivElement
+    private proximaLimpezaTexto: HTMLParagraphElement
+
 
     private get estados(): Record<ItemEstado, { icone: string, texto: string }> {
         return {
@@ -110,6 +113,8 @@ class CardItem {
         this.estadoTexto = this.elemento.querySelector('[data-item="estadoTexto"]')!
         this.ultimaLimpeza = this.elemento.querySelector('[data-item="ultimaLimpeza"]')!
         this.ultimaLimpezaTexto = this.elemento.querySelector('[data-item="ultimaLimpezaTexto"]')!
+        this.proximaLimpeza = this.elemento.querySelector('[data-item="proximaLimpeza"]')!
+        this.proximaLimpezaTexto = this.elemento.querySelector('[data-item="proximaLimpezaTexto"]')!
 
         this.configurarElemento()
     }
@@ -119,20 +124,19 @@ class CardItem {
 
         this.estadoIcone.classList.add(this.estados[this.item.estado].icone)
         this.estadoTexto.replaceChildren(this.estados[this.item.estado].texto)
-        
-        if(this.item.ultimaLimpeza){
-            this.ultimaLimpeza.hidden = false
-            this.ultimaLimpezaTexto.textContent = this.item.ultimaLimpeza
-        } else {
-            this.ultimaLimpeza.hidden = true
-        }
+
+        this.configurarDetalhe(this.ultimaLimpeza, this.ultimaLimpezaTexto, this.item.ultimaLimpeza)
+        this.configurarDetalhe(this.proximaLimpeza, this.proximaLimpezaTexto, this.item.proximaLimpeza)
 
         this.elemento.onclick = () => {
             window.location.href = parametrizarRota(Rotas.limpeza, { idItem: this.item.id })
         }
     }
 
-
+    private configurarDetalhe(bloco: HTMLDivElement, paragrafo: HTMLParagraphElement, texto: string | undefined) {
+        bloco.hidden = !texto
+        paragrafo.textContent = texto ?? ""
+    }
 
 }
 

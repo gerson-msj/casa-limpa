@@ -166,13 +166,12 @@ main {
     background-color: var(--cor-superficie);
     border: 1px solid var(--cor-contorno);
     border-radius: 8px;
-    padding: 4px;
+    padding: 4px 4px 12px;
     cursor: pointer;
 
     display: flex;
     flex-direction: column;
 
-    /* Futuramente, quando houver mais linhas dentro do card, migrar para subgrid */
     justify-content: flex-start;
 
     /* Avaliar futuramente aplicar transição somente o item adicionado.*/
@@ -215,9 +214,18 @@ main {
     display: flex;
     align-items: center;
     gap: 4px;
+    padding-bottom: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
+
+    &:has(.limpeza-recente, .no-ritmo-habitual) {
+        color: var(--cor-situacao-normal);
+    }
+
+    &:has(.limpeza-em-breve, .limpeza-sugerida) {
+        color: var(--cor-situacao-limpeza-sugerida);
+    }
 }
 
 .item-detalhe:not([hidden]) {
@@ -225,7 +233,7 @@ main {
     flex-direction: column;
     gap: 1px;
     margin-top: 10px;
-    padding-left: 8px;
+    padding-inline: 8px;
 
     p {
         margin: 0;

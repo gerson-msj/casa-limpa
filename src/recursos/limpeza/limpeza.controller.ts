@@ -51,12 +51,16 @@ async function realizarPostLimpeza(idUsuario: string, modelo: ModeloLimpeza): Pr
     const transacao = await db.transaction("write")
 
     try {
+        const idLimpeza = await incluirLimpeza(modelo, transacao)
+        if (!idLimpeza) {
+            details.data = ["Já existe uma limpeza registrada para este item nessa data."]
+            return { message: "Dados inválidos.", details }
+        }
+
         if (modelo.anotacaoPermanenteAlterada) {
             item.anotacaoPermanente = modelo.anotacaoPermanente ?? null
             await atualizarItem(idUsuario, item, transacao)
         }
-
-        await incluirLimpeza(modelo, transacao)
 
         await transacao.commit()
     } finally {

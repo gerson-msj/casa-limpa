@@ -191,3 +191,55 @@ export function ultimaLimpezaAproximada(data: string): string | undefined {
     return marco?.[3]
 }
 
+/**
+ * Calcula o intervalo médio de dias entre datas.
+ *
+ * A soma das diferenças entre datas consecutivas é uma **soma telescópica**.
+ * Cada data intermediária entra uma vez com sinal positivo e outra com
+ * sinal negativo. Por exemplo, para os dias 1, 5 e 11 do mesmo mês,
+ * (5 - 1) + (11 - 5) = 11 - 1 = 10 dias.
+ * Assim, basta dividir a diferença entre a última e a primeira data
+ * pelo número de intervalos, que é `datas.length - 1`.
+ *
+ * @param datas Lista crescente de datas.
+ * @returns Variação média de dias entre datas, indefinido quando a lista tem menos que duas datas.
+ */
+export function calcularIntervaloMedio(datas: string[]): number | undefined {
+    if (datas.length < 2) {
+        return undefined
+    }
+
+    const msDia = 1000 * 60 * 60 * 24
+    const primeira = new Date(datas[0]!)
+    const ultima = new Date(datas[datas.length - 1]!)
+
+    const variacao = (ultima.getTime() - primeira.getTime()) / msDia
+    const media = variacao / (datas.length - 1)
+
+    return Math.round(media)
+}
+
+type FaixaProximaLimpeza = [
+    diasAte: number,
+    texto: string
+]
+
+
+// Cada marco representa o limite superior da faixa, em dias.
+const faixasProximaLimpeza: FaixaProximaLimpeza[] = [
+    [0, "Quando for conveniente"],
+    [1, "Amanhã"],
+    [2, "Em dois dias"],
+    [4, "Em poucos dias"],
+    [6, "Em alguns dias"],
+    [10, "Em cerca de uma semana"]
+]
+
+export function proximaLimpezaAproximada(diasRestantes: number): string | undefined {
+    // A primeira faixa que comporta os dias restantes define o texto.
+    const faixa = faixasProximaLimpeza.find(
+        ([diasAte]) => diasRestantes <= diasAte
+    )
+
+    return faixa?.[1]
+}

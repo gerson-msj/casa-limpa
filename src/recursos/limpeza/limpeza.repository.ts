@@ -2,13 +2,14 @@ import type { Transaction } from "@libsql/client";
 import { db } from "../../dados";
 import type { ModeloLimpeza } from "./limpeza";
 
-export async function incluirLimpeza(modelo: ModeloLimpeza, tx?: Transaction): Promise<string> {
+export async function incluirLimpeza(modelo: ModeloLimpeza, tx?: Transaction): Promise<string | undefined> {
 
     const id = Bun.randomUUIDv7()
 
-    await (tx ?? db).execute({
+    const resultado = await (tx ?? db).execute({
         sql: `INSERT INTO Limpezas (Id, IdItem, Data, Anotacao)
-              VALUES (:id, :idItem, :data, :anotacao)`,
+              VALUES (:id, :idItem, :data, :anotacao)
+              ON CONFLICT (IdItem, Data) DO NOTHING`,
         args: {
             id,
             idItem: modelo.idItem,
@@ -17,5 +18,5 @@ export async function incluirLimpeza(modelo: ModeloLimpeza, tx?: Transaction): P
         }
     })
 
-    return id
+    return resultado.rowsAffected === 0 ? undefined : id
 }

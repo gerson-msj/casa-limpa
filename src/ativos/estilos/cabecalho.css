@@ -66,6 +66,10 @@
         min-height: 46px;
     }
 
+    .cabecalho .cabecalho-container {
+        grid-template-columns: 1fr auto;
+    }
+
     .cabecalho .cabecalho-logo {
         gap: 6px;
 
